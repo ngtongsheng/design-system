@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
+import { Dots } from "../components/parts/dots.tsx";
 import { Page, Rules } from "../page.tsx";
 import "./motion.css";
 
@@ -40,11 +41,7 @@ export function Motion() {
             <b>Dots: something you pressed is working</b> <small>900ms, repeats</small>
           </p>
           <div className="motion-demo">
-            <Stack as="span" direction="row" gap={8} className="dots">
-              <span />
-              <span />
-              <span />
-            </Stack>
+            <Dots />
           </div>
         </Stack>
       </Grid>

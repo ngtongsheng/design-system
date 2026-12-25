@@ -1,0 +1,51 @@
+/* On a hue, a control's own ground turns white. A white panel on the hue turns it back. */
+
+[data-hue="yellow"] {
+  --hue: var(--yellow);
+  --hue-soft: var(--yellow-soft);
+  --hue-deep: var(--yellow-deep);
+}
+
+[data-hue="green"] {
+  --hue: var(--green);
+  --hue-soft: var(--green-soft);
+  --hue-deep: var(--green-deep);
+}
+
+[data-hue="blue"] {
+  --hue: var(--blue);
+  --hue-soft: var(--blue-soft);
+  --hue-deep: var(--blue-deep);
+}
+
+[data-hue="coral"] {
+  --hue: var(--coral);
+  --hue-soft: var(--coral-soft);
+  --hue-deep: var(--coral-deep);
+}
+
+[data-hue] {
+  --field-edge: var(--surface);
+  --segments-ground: var(--surface);
+  --segments-chosen: var(--neutral);
+  --segments-hover: var(--page);
+  --badge-ground: var(--surface);
+  --progress-track: var(--surface);
+
+  background: var(--hue);
+  color: var(--on-hue);
+}
+
+.panel {
+  --field-edge: var(--track);
+  --segments-ground: var(--neutral);
+  --segments-chosen: var(--surface);
+  --segments-hover: var(--track);
+  --badge-ground: var(--page);
+  --progress-track: var(--track);
+
+  width: 100%;
+  padding: var(--space-16);
+  border-radius: var(--radius-group);
+  background: var(--surface);
+}

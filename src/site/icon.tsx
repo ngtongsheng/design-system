@@ -23,6 +23,9 @@ const paths = {
   tick: "M5 12.5l4.5 4.5L19 7.5",
   play: "M8 5l11 7-11 7z",
   pause: "M7 5h4v14H7zM13 5h4v14h-4z",
+  copy: "M9 9h11v11H9zM5 15V4h11",
+  clock: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2",
+  warning: "M12 4l9 16H3zM12 10v4M12 17v.5",
 };
 
 export type IconName = keyof typeof paths;

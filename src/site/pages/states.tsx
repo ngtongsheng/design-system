@@ -1,4 +1,6 @@
 import { Stack } from "../../layout/stack.tsx";
+import { ProgressBar } from "../components/parts/progress-bar.tsx";
+import { TextField } from "../components/parts/text-field.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import "./states.css";
 
@@ -16,15 +18,14 @@ export function States() {
       <Section title="Loading">
         <Stack direction="row" gap={24} className="stage">
           <div className="state-sample">
-            <progress className="loading-bar" aria-label="working, 62%" max={1} value={0.62} />
+            <ProgressBar label="Working" value={0.62} />
           </div>
         </Stack>
       </Section>
       <Section title="Error">
         <Stack direction="row" gap={24} className="stage">
-          <div className="state-sample refused">
-            <input aria-label="Link, refused" aria-invalid="true" type="text" defaultValue="quarterly report" />
-            <span role="alert">Not a web link</span>
+          <div className="state-sample">
+            <TextField label="Link" defaultValue="quarterly report" error="Not a web link" />
           </div>
         </Stack>
       </Section>

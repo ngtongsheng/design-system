@@ -1,4 +1,15 @@
 import type { ComponentType } from "react";
+import { BadgePage } from "./components/badge.tsx";
+import { ButtonPage } from "./components/button.tsx";
+import { CardPage } from "./components/card.tsx";
+import { DialogPage } from "./components/dialog.tsx";
+import { MenuPage } from "./components/menu.tsx";
+import { NoticePage } from "./components/notice.tsx";
+import { ProgressBarPage } from "./components/progress-bar.tsx";
+import { SegmentsPage } from "./components/segments.tsx";
+import { SliderPage } from "./components/slider.tsx";
+import { SwitchPage } from "./components/switch.tsx";
+import { TextFieldPage } from "./components/text-field.tsx";
 import { Accessibility } from "./pages/accessibility.tsx";
 import { AppScreen } from "./pages/app-screen.tsx";
 import { BlogVoice } from "./pages/blog-voice.tsx";
@@ -40,6 +51,17 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "logo", title: "Logo system", section: "Apps", Page: LogoSystem },
   { id: "screen", title: "App screen", section: "Apps", Page: AppScreen },
   { id: "states", title: "Empty, loading, error", section: "Apps", Page: States },
+  { id: "button", title: "Button", section: "Components", Page: ButtonPage },
+  { id: "text-field", title: "Text field", section: "Components", Page: TextFieldPage },
+  { id: "switch", title: "Switch", section: "Components", Page: SwitchPage },
+  { id: "segments", title: "Segments", section: "Components", Page: SegmentsPage },
+  { id: "slider", title: "Slider", section: "Components", Page: SliderPage },
+  { id: "badge", title: "Badge", section: "Components", Page: BadgePage },
+  { id: "progress-bar", title: "Progress bar", section: "Components", Page: ProgressBarPage },
+  { id: "card", title: "Card", section: "Components", Page: CardPage },
+  { id: "dialog", title: "Dialog", section: "Components", Page: DialogPage },
+  { id: "menu", title: "Menu", section: "Components", Page: MenuPage },
+  { id: "notice", title: "Notice", section: "Components", Page: NoticePage },
   { id: "ui-writing", title: "UI writing", section: "Content", Page: UiWriting },
   { id: "voice", title: "Blog voice", section: "Content", Page: BlogVoice },
   { id: "shape-of-post", title: "Writing a post", section: "Content", Page: WritingAPost },

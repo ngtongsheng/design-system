@@ -1,0 +1,56 @@
+.matrix {
+  grid-template-columns: auto repeat(var(--columns), minmax(0, 1fr));
+  align-items: center;
+}
+
+.matrix[data-compact] {
+  grid-template-columns: auto repeat(var(--columns), minmax(0, 96px));
+}
+
+.matrix[data-align="start"] {
+  align-items: start;
+}
+
+/* The name stands level with a control of normal size. */
+.matrix[data-align="start"] > b {
+  line-height: var(--size-control);
+}
+
+small.matrix-head {
+  text-align: center;
+}
+
+.matrix-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.button-tones {
+  justify-content: center;
+}
+
+.badge-storage {
+  width: 100%;
+}
+
+.sample {
+  justify-content: flex-start;
+}
+
+.row {
+  justify-content: space-between;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .matrix,
+  .matrix[data-compact] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix-head {
+    display: none;
+  }
+}

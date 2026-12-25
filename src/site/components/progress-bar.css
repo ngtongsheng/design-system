@@ -1,0 +1,19 @@
+.progress-beside,
+.progress-above {
+  width: 100%;
+}
+
+.progress-beside {
+  min-height: var(--size-badge);
+}
+
+.progress-beside > b,
+.row:has(> .progress) > b {
+  flex: none;
+  width: 64px;
+}
+
+.progress-end {
+  flex: none;
+  width: 56px;
+}

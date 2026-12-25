@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { Stack } from "../layout/stack.tsx";
 import { BrandMark } from "./brand-mark.tsx";
+import { Segments } from "./components/parts/segments.tsx";
 import { pages, sections } from "./pages.ts";
 
 function subscribeToHash(onChange: () => void) {
@@ -29,25 +30,16 @@ export function App() {
             Design system
           </Stack>
         </a>
-        <Stack as="fieldset" direction="row" gap={8} className="segments" aria-label="Section">
-          {sections.map((section) => {
-            const first = pages.find((candidate) => candidate.section === section);
-            return (
-              <label key={section} className="segment">
-                <input
-                  type="radio"
-                  name="section"
-                  checked={page.section === section}
-                  disabled={!first}
-                  onChange={() => {
-                    if (first) location.hash = first.id;
-                  }}
-                />
-                <span>{section}</span>
-              </label>
-            );
-          })}
-        </Stack>
+        <Segments
+          label="Section"
+          fit
+          choices={sections.map((name) => ({ name }))}
+          chosen={page.section}
+          onChoose={(name) => {
+            const first = pages.find((candidate) => candidate.section === name);
+            if (first) location.hash = first.id;
+          }}
+        />
       </Stack>
       <div className="shell">
         <Stack as="nav" gap={8} align="start" className="side" aria-label="Pages">

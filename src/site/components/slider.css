@@ -1,0 +1,26 @@
+/* One width, so the track does not move while the value changes. */
+.slider-value {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: var(--size-badge);
+  border-radius: var(--radius-bar);
+  background: var(--page);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-label);
+}
+
+.slider-rows > .row > b {
+  flex: none;
+  width: 56px;
+}
+
+.slider-named {
+  width: 100%;
+}
+
+.slider-names {
+  justify-content: space-between;
+}

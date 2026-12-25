@@ -1,0 +1,116 @@
+import { useRef } from "react";
+import { Grid } from "../../layout/grid.tsx";
+import { Stack } from "../../layout/stack.tsx";
+import { Page, Rules, Section } from "../page.tsx";
+import { Button } from "./parts/button.tsx";
+import { Dialog, DialogSurface } from "./parts/dialog.tsx";
+import { LabelledField } from "./parts/text-field.tsx";
+import "./dialog.css";
+
+const confirm = { title: "Delete this item?", detail: <p>Its files are removed.</p> };
+
+function Quality({ name, detail }: { name: string; detail: string }) {
+  return (
+    <button type="button" className="dialog-option">
+      <Stack as="span" gap={8}>
+        <b>{name}</b>
+        <small>{detail}</small>
+      </Stack>
+    </button>
+  );
+}
+
+function LiveDialog() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => dialog.current?.close();
+  return (
+    <Stack direction="row" gap={24} className="stage">
+      <Button label="Open dialog" onClick={() => dialog.current?.showModal()} />
+      <Dialog
+        ref={dialog}
+        {...confirm}
+        answers={
+          <>
+            <Button label="Keep" tone="quiet" onClick={close} />
+            <Button label="Delete" tone="danger" onClick={close} />
+          </>
+        }
+      />
+    </Stack>
+  );
+}
+
+export function DialogPage() {
+  return (
+    <Page title="Dialog" lead="Only when we cannot decide for you.">
+      <Stack direction="row" gap={24} className="stage dialog-stage">
+        <DialogSurface
+          {...confirm}
+          answers={
+            <>
+              <Button label="Keep" tone="quiet" />
+              <Button label="Delete" tone="danger" />
+            </>
+          }
+        />
+      </Stack>
+      <Section title="With a field">
+        <Stack direction="row" gap={24} className="stage dialog-stage">
+          <DialogSurface
+            title="Rename"
+            answers={
+              <>
+                <Button label="Cancel" tone="quiet" />
+                <Button label="Save" />
+              </>
+            }
+          >
+            <LabelledField label="Name" placeholder="Quarterly report" />
+          </DialogSurface>
+        </Stack>
+      </Section>
+      <Section title="In a hue">
+        <Stack direction="row" gap={24} className="stage dialog-stage">
+          <DialogSurface
+            title="Choose a quality"
+            hue="yellow"
+            detail={
+              <Grid min={120} gap={8}>
+                <Quality name="Fast" detail="Ready in a minute" />
+                <Quality name="Best" detail="Takes longer" />
+              </Grid>
+            }
+            answers={<Button label="Cancel" tone="white" />}
+          />
+        </Stack>
+      </Section>
+      <Section title="Width">
+        <Stack direction="row" gap={24} className="stage dialog-stage">
+          <DialogSurface
+            {...confirm}
+            narrow
+            answers={
+              <>
+                <Button label="Keep" tone="quiet" wide />
+                <Button label="Delete" tone="danger" wide />
+              </>
+            }
+          />
+        </Stack>
+      </Section>
+      <Section title="Motion">
+        <LiveDialog />
+      </Section>
+      <Rules
+        items={[
+          "The title is the question. The buttons are the answers.",
+          "An answer names the act: Delete, not OK.",
+          "The safe answer is quiet. Esc gives it.",
+          "Say what will be lost.",
+          "White by default. A hue only shows which thing it belongs to.",
+          "Narrow window: answers stack at full width, the act on top.",
+        ]}
+      />
+    </Page>
+  );
+}

@@ -1,0 +1,84 @@
+.progress {
+  --progress-fill: var(--blue);
+
+  display: block;
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-bar);
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-bar);
+  background: var(--progress-track, var(--track));
+}
+
+.progress[data-small] {
+  height: var(--size-bar-small);
+}
+
+.progress[data-state="done"] {
+  --progress-fill: var(--green);
+}
+
+.progress[data-state="failed"] {
+  --progress-fill: var(--coral);
+}
+
+.progress[data-state="saving"] {
+  --progress-fill: var(--ink);
+}
+
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progress::-webkit-progress-value {
+  border-radius: var(--radius-bar);
+  background: var(--progress-fill);
+  transition: inline-size var(--motion-slide) var(--motion-ease);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: var(--radius-bar);
+  background: var(--progress-fill);
+}
+
+.progress[data-state="working"]::-webkit-progress-value {
+  animation: progress-breathe var(--motion-sweep) ease-in-out infinite;
+}
+
+/* A third of the bar passes over the track. With reduced motion it rests in the middle. */
+.progress:indeterminate {
+  background:
+    linear-gradient(var(--progress-fill), var(--progress-fill)) 50% 0 / 33% 100% no-repeat
+    var(--progress-track, var(--track));
+  animation: progress-sweep var(--motion-sweep) linear infinite;
+}
+
+.progress:indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes progress-breathe {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes progress-sweep {
+  from {
+    background-position-x: -50%;
+  }
+
+  to {
+    background-position-x: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress:indeterminate,
+  .progress[data-state="working"]::-webkit-progress-value {
+    animation: none;
+  }
+}

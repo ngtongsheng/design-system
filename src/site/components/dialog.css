@@ -1,0 +1,34 @@
+.dialog-stage {
+  background: var(--scrim);
+}
+
+.dialog-option {
+  padding: var(--space-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  text-align: left;
+  transition:
+    background-color var(--motion-press) var(--motion-ease),
+    transform var(--motion-press) var(--motion-ease);
+}
+
+.dialog-option b {
+  font-size: var(--text-large);
+  line-height: var(--leading-heading);
+}
+
+.dialog-option:hover {
+  transform: translateY(-2px);
+}
+
+.dialog-option:active {
+  background: var(--neutral);
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-option:is(:hover, :active) {
+    transform: none;
+  }
+}

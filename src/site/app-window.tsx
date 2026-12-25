@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Stack } from "../layout/stack.tsx";
+import { Badge } from "./components/parts/badge.tsx";
 import { Icon, type IconName } from "./icon.tsx";
 import "./app-window.css";
 
 export type Row = { name: string; state: "Done" | "Working" | "Failed" };
 
-const hueByState = { Done: "var(--green)", Working: "var(--blue)", Failed: "var(--coral)" };
+const badgeByState = { Done: "done", Working: "working", Failed: "failed" } as const;
 
 function IconButton({ icon, label }: { icon: IconName; label: string }) {
   return (
@@ -33,9 +34,9 @@ export function AppWindow({ rows, actions }: { rows: Row[]; actions?: ReactNode 
           {rows.map(({ name, state }) => (
             <Stack key={name} direction="row" gap={8} align="center" className="app-row">
               <b>{name}</b>
-              <span className="badge" style={{ background: hueByState[state] }}>
+              <Badge state={badgeByState[state]} fixed>
                 {state}
-              </span>
+              </Badge>
               <IconButton icon="trash" label="Delete" />
             </Stack>
           ))}

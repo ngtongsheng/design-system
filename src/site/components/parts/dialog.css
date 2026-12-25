@@ -1,0 +1,82 @@
+.dialog {
+  width: 100%;
+  max-width: 380px;
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+  text-align: left;
+}
+
+.dialog:not([data-hue]) {
+  background: var(--surface);
+}
+
+.dialog[data-narrow] {
+  max-width: 280px;
+}
+
+.dialog-title {
+  font-size: var(--text-title);
+  line-height: var(--leading-heading);
+}
+
+.dialog-answers {
+  justify-content: flex-end;
+}
+
+.dialog[data-narrow] .dialog-answers {
+  flex-direction: column-reverse;
+}
+
+/* The shadow falls outside the window's box, so nothing may clip it. */
+.dialog-window {
+  position: fixed;
+  inset: 0;
+  width: min(380px, 100% - 2 * var(--space-16));
+  height: fit-content;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--pop-rise))) scale(var(--pop-scale));
+  transition:
+    opacity var(--motion-pop) var(--motion-ease),
+    transform var(--motion-pop) var(--motion-ease),
+    overlay var(--motion-pop) allow-discrete,
+    display var(--motion-pop) allow-discrete;
+}
+
+.dialog-window[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialog-window[open] {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--pop-rise))) scale(var(--pop-scale));
+  }
+}
+
+.dialog-window::backdrop {
+  background: var(--scrim);
+}
+
+@media (max-width: 480px) {
+  .dialog-answers {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-answers .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-window {
+    transform: none;
+  }
+}

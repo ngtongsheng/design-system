@@ -1,0 +1,87 @@
+.menu {
+  --menu-item: 36px;
+  --menu-width: 176px;
+
+  position: relative;
+  flex: none;
+}
+
+.menu[data-small] {
+  --menu-item: 26px;
+}
+
+.menu[data-wide] {
+  width: 100%;
+}
+
+.menu-choice svg {
+  transition: transform var(--motion-press) var(--motion-ease);
+}
+
+.menu-choice[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Out of the flow, so opening it moves nothing. */
+.menu-list {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  left: calc(50% - var(--menu-width) / 2);
+  z-index: 4;
+  width: var(--menu-width);
+  padding: 4px;
+  border-radius: var(--radius-group);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  animation: menu-pop var(--motion-pop) var(--motion-ease);
+}
+
+.menu[data-align="start"] .menu-list {
+  left: 0;
+}
+
+.menu[data-wide] .menu-list {
+  left: 0;
+  width: 100%;
+}
+
+.menu[data-pinned] .menu-list {
+  position: static;
+  animation: none;
+}
+
+.menu-item {
+  flex: none;
+  height: var(--menu-item);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-weight: var(--weight-label);
+  text-align: left;
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+.menu-item:hover {
+  background: var(--page);
+}
+
+.menu-item[aria-checked="true"] {
+  background: var(--neutral);
+}
+
+.menu-item[data-danger] {
+  color: var(--danger);
+}
+
+.menu-item-name {
+  flex: 1;
+}
+
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-rise)) scale(var(--pop-scale));
+  }
+}

@@ -1,0 +1,90 @@
+.switch {
+  --knob: 24px;
+  --knob-pressed: 28px;
+  --knob-room: 3px;
+
+  flex: none;
+  width: 52px;
+  height: calc(var(--knob) + 2 * var(--knob-room));
+  padding: var(--knob-room);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--track-off);
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+.switch[data-small] {
+  --knob: 18px;
+  --knob-pressed: 20px;
+  --knob-room: 2px;
+
+  width: 36px;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--ink);
+}
+
+.switch:hover {
+  filter: brightness(0.95);
+}
+
+.switch-knob {
+  position: relative;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  transition:
+    left var(--motion-slide) var(--motion-ease),
+    width var(--motion-press) var(--motion-ease);
+}
+
+.switch:disabled .switch-knob {
+  background: var(--track-off);
+}
+
+.switch[aria-checked="true"] .switch-knob {
+  left: calc(100% - var(--knob));
+}
+
+/* The knob stretches towards the middle and stays inside its track. */
+.switch:active:not(:disabled) .switch-knob {
+  width: var(--knob-pressed);
+}
+
+.switch[aria-checked="true"]:active:not(:disabled) .switch-knob {
+  left: calc(100% - var(--knob-pressed));
+}
+
+.switch:disabled {
+  background: var(--page);
+  filter: none;
+}
+
+.switch[aria-busy="true"] {
+  pointer-events: none;
+}
+
+.switch[aria-busy="true"] .switch-knob::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+  animation: dot var(--motion-dots) ease-in-out infinite;
+}
+
+.switch[data-small][aria-busy="true"] .switch-knob::after {
+  width: 6px;
+  height: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch[aria-busy="true"] .switch-knob::after {
+    animation: none;
+  }
+}

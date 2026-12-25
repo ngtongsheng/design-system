@@ -1,0 +1,23 @@
+/* It keeps its room while hidden, so showing it moves nothing. */
+.notice-pop {
+  width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--pop-rise))) scale(var(--pop-scale));
+  transition:
+    opacity var(--motion-pop) var(--motion-ease),
+    transform var(--motion-pop) var(--motion-ease),
+    visibility var(--motion-pop);
+}
+
+.notice-pop[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-pop {
+    transform: none;
+  }
+}

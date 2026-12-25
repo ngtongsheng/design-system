@@ -1,0 +1,77 @@
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-badge);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-bar);
+  background: var(--badge-hue);
+  color: var(--on-hue);
+  font-size: var(--text-small);
+  font-weight: var(--weight-label);
+  white-space: nowrap;
+}
+
+.badge[data-fixed] {
+  flex: 0 1 112px;
+}
+
+.badge[data-state="ready"] {
+  --badge-hue: var(--track);
+  --badge-mark: var(--neutral-mark);
+}
+
+.badge[data-state="waiting"] {
+  --badge-hue: var(--yellow);
+  --badge-mark: var(--yellow-mark);
+}
+
+.badge[data-state="working"] {
+  --badge-hue: var(--blue);
+  --badge-mark: var(--blue-mark);
+}
+
+.badge[data-state="done"] {
+  --badge-hue: var(--green);
+  --badge-mark: var(--green-mark);
+}
+
+.badge[data-state="failed"] {
+  --badge-hue: var(--coral);
+  --badge-mark: var(--danger);
+}
+
+.badge[data-white] {
+  background: var(--surface);
+}
+
+.badge[data-dot="grey"] {
+  background: var(--badge-ground, var(--page));
+}
+
+.badge-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--badge-mark);
+}
+
+.badge[data-state="working"] .badge-dot {
+  animation: dot var(--motion-dots) ease-in-out infinite;
+}
+
+.badge[data-dot="grey"] .badge-dot {
+  background: var(--badge-hue);
+}
+
+.badge[data-dot="grey"][data-state="ready"] .badge-dot {
+  background: var(--ink-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge[data-state="working"] .badge-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,125 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-control);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  font-size: var(--text-body);
+  font-weight: var(--weight-label);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-press) var(--motion-ease),
+    color var(--motion-press) var(--motion-ease),
+    transform var(--motion-press) var(--motion-ease);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button-small {
+  height: var(--size-control-small);
+  border-radius: var(--radius-pill);
+}
+
+.button-wide {
+  flex-shrink: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.button-icon {
+  width: var(--size-control);
+  padding: 0;
+}
+
+.button-icon.button-small {
+  width: var(--size-control-small);
+}
+
+.button-black {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.button-black:hover {
+  background: var(--ink-soft);
+}
+
+.button-black:active {
+  background: var(--ink-pressed);
+}
+
+.button-quiet {
+  background: var(--neutral);
+}
+
+.button-quiet:hover {
+  background: var(--track);
+}
+
+.button-quiet:active {
+  background: var(--track-off);
+}
+
+.button-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.button-danger:hover {
+  background: var(--danger-hover);
+}
+
+.button-danger:active {
+  background: var(--danger-pressed);
+}
+
+.button-white {
+  background: var(--surface);
+}
+
+.button-white:hover {
+  background: var(--page);
+}
+
+.button-white:active {
+  background: var(--neutral);
+}
+
+.button:disabled {
+  background: var(--page);
+  color: var(--ink-disabled);
+  transform: none;
+}
+
+/* The label keeps its place, so the width does not change. */
+.button[aria-busy="true"] {
+  pointer-events: none;
+}
+
+.button[aria-busy="true"] .button-content {
+  visibility: hidden;
+}
+
+.button-dots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:is(:hover, :active) {
+    transform: none;
+  }
+}

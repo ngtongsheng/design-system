@@ -18,59 +18,6 @@
   text-decoration: none;
 }
 
-.segments {
-  min-width: 0;
-  padding: 4px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--neutral);
-}
-
-.segment {
-  position: relative;
-  flex: 1 0 auto;
-}
-
-.segment input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.segment span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  padding: 0 18px;
-  border-radius: 8px;
-  color: var(--ink-soft);
-  font-weight: var(--weight-label);
-  pointer-events: none;
-  transition:
-    background-color var(--motion-press) var(--motion-ease),
-    color var(--motion-press) var(--motion-ease);
-}
-
-.segment input:checked + span {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.segment input:disabled {
-  cursor: default;
-}
-
-.segment input:focus-visible + span {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-
-.segment input:hover:not(:checked, :disabled) + span {
-  background: var(--track);
-}
-
 .shell {
   display: flex;
   max-width: 1040px;
@@ -156,11 +103,11 @@
     padding-left: 0;
   }
 
-  .segments {
+  .bar .segments[data-fit] {
     width: 100%;
   }
 
-  .segment span {
+  .bar .segments[data-fit] .segment-face {
     padding: 0 4px;
   }
 
