@@ -51,6 +51,12 @@ The Tauri window then needs `"decorations": false` and four permissions: `core:w
 `core:window:allow-minimize`, `core:window:allow-toggle-maximize` and `core:window:allow-start-dragging`. Put a
 `Dialog` in the body: in the bar, a press on its text drags the window.
 
+`Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
+
+A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.
+
+`Grid` takes `min`, the smallest column width, or `columns`, a number of equal columns.
+
 Space between things comes from the `gap` of `Stack` and `Grid` (8, 16 or 24), not from margins. Every part and its
 props are exported by [`src/index.ts`](src/index.ts); the types are the reference.
 
@@ -90,6 +96,8 @@ const sprout = <Drawing path="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6" size={16
 
 <Button label="Sow" icon={sprout} />;
 ```
+
+An app's own part that takes such an icon draws it with `PartIcon`: a shared icon by name, or the element as it is.
 
 ## Contributing
 - A shared component is used by two or more apps. A part that only one app uses stays in that app.

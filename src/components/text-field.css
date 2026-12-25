@@ -19,6 +19,12 @@
     background-color var(--motion-press) var(--motion-ease);
 }
 
+.ds-field input::placeholder {
+  color: var(--ink-placeholder);
+  /* Firefox fades it otherwise. */
+  opacity: 1;
+}
+
 .ds-field[data-small] input {
   height: var(--size-control-small);
   border-radius: var(--radius-pill);

@@ -22,6 +22,7 @@ import {
   Message,
   Notice,
   type NoticeTone,
+  PartIcon,
   ProgressBar,
   type SegmentOption,
   Segments,
@@ -159,10 +160,14 @@ export function App() {
         </Card>
 
         <Card title="Icons">
-          <Stack direction="row" gap={8} wrap>
+          <Grid columns={8} gap={8}>
             {iconNames.map((icon) => (
               <Icon key={icon} name={icon} />
             ))}
+          </Grid>
+          <Stack direction="row" gap={8} align="center">
+            <PartIcon icon={addIcon} />
+            <Button label="Harvest" aria-disabled />
           </Stack>
         </Card>
       </Stack>

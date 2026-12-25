@@ -14,7 +14,7 @@ const tones: { tone: ButtonTone; label: string; icon: IconName }[] = [
 // Stands for a drawing only one app needs.
 const star = "M12 4l2.4 5.1 5.6.7-4.1 3.9 1 5.5-4.9-2.7-4.9 2.7 1-5.5L4 9.8l5.6-.7z";
 
-type State = { size?: "small"; busy?: boolean; disabled?: boolean };
+type State = { size?: "small"; busy?: boolean; disabled?: boolean; "aria-disabled"?: boolean };
 
 function Tones(state: State) {
   return (
@@ -47,6 +47,7 @@ export function ButtonPage() {
           { name: "Default", cells: sizes({}) },
           { name: "Loading", cells: sizes({ busy: true }) },
           { name: "Disabled", cells: sizes({ disabled: true }) },
+          { name: "Disabled, keeps focus", cells: sizes({ "aria-disabled": true }) },
         ]}
       />
       <Section title="With an icon">
@@ -106,6 +107,7 @@ export function ButtonPage() {
         items={[
           "One black button in a group.",
           "A button fits its label. It fills the width only in a narrow window or panel.",
+          "A button that must keep the focus takes aria-disabled, not disabled. It looks the same.",
           "Words first. An icon alone only when it cannot mean two things.",
           "Red only inside a confirm.",
           "No hues. Colour is for things, not actions.",

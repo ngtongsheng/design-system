@@ -73,6 +73,7 @@ Pixel notes say where the value changes. An app may have gained tokens since: ma
 | `--ink` | `--ink` | |
 | `--ink-soft` | `--ink-soft` | |
 | `--ink-inverse` | `--on-ink` | |
+| `--ink-placeholder` | `--ink-placeholder` | |
 | `--neutral` | `--neutral` | |
 | `--track` | `--track` | |
 | `--focus-ring` | `--focus-ring` | was a colour, now the whole outline |

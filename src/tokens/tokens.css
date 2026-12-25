@@ -5,6 +5,7 @@
   --ink: #16211e;
   --ink-soft: #4a5854; /* secondary text, and an ink button under the pointer */
   --ink-disabled: #8b9691;
+  --ink-placeholder: #757575; /* the example in an empty field */
   --ink-pressed: #000000;
   --on-ink: #ffffff;
   --on-hue: #16211e;

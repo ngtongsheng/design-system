@@ -86,11 +86,16 @@ export function Spacing() {
           <Block />
         </Grid>
       </Section>
+      <Grid columns={3} gap={16} className="layout-demo">
+        <Block />
+        <Block />
+        <Block />
+      </Grid>
       <Rules
         items={[
           "Space between things comes from a Stack or a Grid. Never from margin.",
           "The gap is 8, 16 or 24.",
-          "A Stack is one row or one column. A Grid drops columns when the window narrows.",
+          "A Stack is one row or one column. A Grid drops columns when the window narrows, or keeps a set number of equal ones.",
         ]}
       />
     </Page>

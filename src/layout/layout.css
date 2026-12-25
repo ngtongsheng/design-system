@@ -39,6 +39,11 @@
   grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
 }
 
+/* minmax(0, 1fr), so a long word cannot widen its column. */
+:where(.ds-grid[data-columns]) {
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+}
+
 :where(.ds-stack, .ds-grid):where([data-gap="8"]) {
   gap: var(--space-8);
 }

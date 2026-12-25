@@ -96,9 +96,11 @@
   background: var(--neutral);
 }
 
-.ds-button:disabled {
+/* A busy button is aria-disabled too, but keeps its own look. */
+.ds-button:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
   background: var(--page);
   color: var(--ink-disabled);
+  cursor: not-allowed;
   transform: none;
 }
 

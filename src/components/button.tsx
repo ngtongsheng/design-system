@@ -30,6 +30,7 @@ export function Button({
   iconOnly = false,
   className,
   onClick,
+  "aria-disabled": ariaDisabled,
   ...rest
 }: ButtonProps) {
   const classes = ["ds-button", `ds-button-${tone}`];
@@ -38,6 +39,8 @@ export function Button({
   if (wide) classes.push("ds-button-wide");
   if (iconOnly) classes.push("ds-button-icon");
   if (className) classes.push(className);
+  // Unlike `disabled`, the button keeps the focus, so the click has to be stopped here.
+  const inert = busy || ariaDisabled === true || ariaDisabled === "true";
   const dots = iconOnly ? (small ? 1 : 2) : 3;
 
   return (
@@ -49,9 +52,9 @@ export function Button({
       // The busy content is hidden, so the name has to be set here.
       aria-label={iconOnly || busy ? label : rest["aria-label"]}
       aria-busy={busy || undefined}
-      aria-disabled={busy || undefined}
-      // A busy submit button must not send its form either.
-      onClick={busy ? (event) => event.preventDefault() : onClick}
+      aria-disabled={busy || ariaDisabled}
+      // A submit button must not send its form either.
+      onClick={inert ? (event) => event.preventDefault() : onClick}
     >
       <Stack as="span" direction="row" gap={8} align="center" className="ds-button-content">
         {icon && <PartIcon icon={icon} />}
