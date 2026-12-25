@@ -71,6 +71,7 @@ export function MessagePage() {
           "Many lines scroll. The title and the buttons stay.",
           "It sits on neutral ground, never on a hue.",
           "A failed message is read out at once.",
+          "Inside a live region of the page, turn off its own announcement, so it is not read twice.",
         ]}
       />
     </Page>

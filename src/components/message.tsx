@@ -14,12 +14,15 @@ type MessageProps = {
   lines: string[];
   /** Small white buttons. */
   children?: ReactNode;
+  /** false renders no role, for a page whose own live region reads the message. */
+  announce?: boolean;
 };
 
 /** What came of something, when one line does not say it. */
-export function Message({ tone, title, lines, children }: MessageProps) {
+export function Message({ tone, title, lines, children, announce = true }: MessageProps) {
+  const role = tone === "failed" ? "alert" : "status";
   return (
-    <div role={tone === "failed" ? "alert" : "status"} className="ds-message">
+    <div role={announce ? role : undefined} className="ds-message">
       <Card hue={hueByTone[tone]} title={title}>
         {lines.length > 0 && (
           <Stack gap={8} className="ds-message-lines">
