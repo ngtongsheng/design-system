@@ -1,0 +1,49 @@
+/* What every page starts from. */
+
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-app);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+}
+
+/* Space comes from the layout around a thing, never from the thing. */
+:is(body, h1, h2, h3, h4, p, ul, ol, figure, fieldset) {
+  margin: 0;
+}
+
+:is(h1, h2, h3, h4) {
+  font-size: inherit;
+  font-weight: var(--weight-title);
+  line-height: var(--leading-heading);
+}
+
+:is(button, input) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:is(button, input):disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}

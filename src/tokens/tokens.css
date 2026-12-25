@@ -1,0 +1,106 @@
+/* Every shared visual value, named by role. Light only. A value that one app needs stays in that app. */
+
+:root {
+  /* Text */
+  --ink: #16211e;
+  --ink-soft: #4a5854; /* secondary text, and an ink button under the pointer */
+  --ink-disabled: #8b9691;
+  --ink-pressed: #000000;
+  --on-ink: #ffffff;
+  --on-hue: #16211e;
+  --on-danger: #ffffff;
+
+  /* Grounds, from the back to the front */
+  --page: #f1f3f1; /* also a group on a card, and a disabled control */
+  --surface: #ffffff;
+  --neutral: #e6ebe8; /* quiet buttons, the chosen row */
+  --track: #dfe5e1; /* bars, field edges, a quiet button under the pointer */
+  --track-off: #c2ccc7; /* a switch that is off, a quiet button being pressed */
+  --neutral-mark: #6b7873;
+
+  /* Hues. Soft and deep are the hover, ground and edge of the base. A mark is the dot on a base ground. */
+  --yellow: #ffcb52;
+  --yellow-soft: #ffdb86;
+  --yellow-deep: #e0b348;
+  --yellow-mark: #a87400;
+  --green: #93d3bd;
+  --green-soft: #b3e0d1;
+  --green-deep: #81baa6;
+  --green-mark: #237a5c;
+  --blue: #a9c6f5;
+  --blue-soft: #c3d7f8;
+  --blue-deep: #95aed8;
+  --blue-mark: #3564b8;
+  --coral: #f3b0a2;
+  --coral-soft: #f7c8be;
+  --coral-deep: #d69b8f;
+
+  /* Harm and errors only */
+  --danger: #b3341a;
+  --danger-hover: #9c2d16;
+  --danger-pressed: #822512;
+
+  /* Type */
+  --font-app: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --text-small: 12px;
+  --text-body: 14px;
+  --text-large: 18px;
+  --text-title: 22px;
+  --text-display: 36px;
+  --weight-body: 500; /* small and body */
+  --weight-label: 700; /* labels and large */
+  --weight-title: 800; /* title and display */
+  --leading-heading: 1.2;
+
+  /* Space */
+  --space-8: 8px; /* belongs together */
+  --space-16: 16px; /* separates, and pads a card or a block */
+  --space-24: 24px; /* starts a section, or keeps off the edge */
+
+  /* Corners */
+  --radius-bar: 4px; /* also a badge */
+  --radius-control: 12px; /* also a block on a card */
+  --radius-group: 16px; /* also a menu and a notice */
+  --radius-card: 20px;
+  --radius-pill: 999px; /* also every small control */
+
+  /* Sizes */
+  --size-control: 44px;
+  --size-control-small: 34px;
+  --size-badge: 22px;
+  --size-bar: 10px;
+  --size-bar-small: 4px;
+  --border-control: 2px;
+
+  /* Focus */
+  --focus-ring: 2px solid var(--ink);
+  --focus-offset: 2px;
+
+  /* Depth. A shadow means the thing will go away. */
+  --shadow-float: 0 12px 32px rgb(22 33 30 / 20%);
+  --scrim: rgb(22 33 30 / 40%);
+  --halo-hover: 0 0 0 6px rgb(22 33 30 / 8%); /* round a slider's knob */
+  --halo-pressed: 0 0 0 10px rgb(22 33 30 / 12%);
+
+  /* Motion */
+  --motion-press: 160ms; /* a control answers the pointer */
+  --motion-slide: 220ms; /* a value or knob moves */
+  --motion-tile: 200ms; /* a state changes colour */
+  --motion-pop: 160ms; /* a popup or dialog arrives */
+  --motion-sweep: 1400ms; /* one pass of work of unknown length */
+  --motion-dots: 900ms; /* one round of the loading dots */
+  --motion-ease: ease-out;
+  --pop-rise: -6px;
+  --pop-scale: 0.98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press: 0ms;
+    --motion-slide: 0ms;
+    --motion-tile: 0ms;
+    --motion-pop: 0ms;
+    --motion-sweep: 0ms;
+    --motion-dots: 0ms;
+  }
+}
