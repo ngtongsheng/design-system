@@ -1,17 +1,11 @@
-import { type ComponentProps, useState } from "react";
+import { useState } from "react";
 import { Button } from "../../components/button.tsx";
 import { Slider } from "../../components/slider.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveSlider } from "./parts/live.tsx";
 import { Matrix, OnHue, Pair, Panel, Row } from "./parts/specimen.tsx";
 import "./slider.css";
-
-type LiveSliderProps = Omit<ComponentProps<typeof Slider>, "value" | "onChange"> & { start: number };
-
-function LiveSlider({ start, ...rest }: LiveSliderProps) {
-  const [value, setValue] = useState(start);
-  return <Slider {...rest} value={value} onChange={setValue} />;
-}
 
 function LevelRow({ start }: { start: number }) {
   const [level, setLevel] = useState(start);
@@ -50,7 +44,7 @@ function SpeedNames() {
 
 const sizes = (state: { start: number; step?: number; disabled?: boolean }) => [
   <LiveSlider key="normal" label="Value" {...state} />,
-  <LiveSlider key="small" label="Value, small" small {...state} />,
+  <LiveSlider key="small" label="Value, small" size="small" {...state} />,
 ];
 
 export function SliderPage() {
@@ -97,8 +91,8 @@ export function SliderPage() {
           <OnHue hue="green">
             <Panel>
               <Stack direction="row" gap={8} align="center">
-                <Button label="Play" icon="play" iconOnly small />
-                <LiveSlider label="Position" start={30} small />
+                <Button label="Play" icon="play" iconOnly size="small" />
+                <LiveSlider label="Position" start={30} size="small" />
               </Stack>
             </Panel>
           </OnHue>
@@ -110,7 +104,7 @@ export function SliderPage() {
           <OnHue hue="coral">
             <Panel>
               <LiveSlider label="Quality" start={75} step={25} />
-              <LiveSlider label="Delay" start={45} small disabled />
+              <LiveSlider label="Delay" start={45} size="small" disabled />
             </Panel>
           </OnHue>
         </Pair>

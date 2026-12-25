@@ -33,9 +33,9 @@ export function App() {
         <Segments
           label="Section"
           fit
-          choices={sections.map((name) => ({ name }))}
-          chosen={page.section}
-          onChoose={(name) => {
+          options={sections.map((name) => ({ id: name, label: name }))}
+          value={page.section}
+          onPick={(name) => {
             const first = pages.find((candidate) => candidate.section === name);
             if (first) location.hash = first.id;
           }}

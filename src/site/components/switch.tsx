@@ -1,12 +1,12 @@
-import { Switch } from "../../components/switch.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveSwitch } from "./parts/live.tsx";
 import { Matrix, OnHue, Pair, Panel, Row } from "./parts/specimen.tsx";
 
-type State = { defaultOn?: boolean; busy?: boolean; disabled?: boolean };
+type State = { start?: boolean; busy?: boolean; disabled?: boolean };
 
 const sizes = (name: string, state: State) => [
-  <Switch key="normal" label={name} {...state} />,
-  <Switch key="small" label={`${name}, small`} small {...state} />,
+  <LiveSwitch key="normal" label={name} {...state} />,
+  <LiveSwitch key="small" label={`${name}, small`} size="small" {...state} />,
 ];
 
 export function SwitchPage() {
@@ -15,10 +15,10 @@ export function SwitchPage() {
       <Matrix
         columns={["Normal", "Small"]}
         rows={[
-          { name: "On", cells: sizes("On", { defaultOn: true }) },
+          { name: "On", cells: sizes("On", { start: true }) },
           { name: "Off", cells: sizes("Off", {}) },
-          { name: "Loading", cells: sizes("Loading", { defaultOn: true, busy: true }) },
-          { name: "Disabled", cells: sizes("Disabled", { defaultOn: true, disabled: true }) },
+          { name: "Loading", cells: sizes("Loading", { start: true, busy: true }) },
+          { name: "Disabled", cells: sizes("Disabled", { start: true, disabled: true }) },
         ]}
       />
       <Section title="On colour">
@@ -26,34 +26,34 @@ export function SwitchPage() {
           <OnHue hue="yellow">
             <Panel>
               <Row name="Keep a copy">
-                <Switch label="Keep a copy" defaultOn />
+                <LiveSwitch label="Keep a copy" start />
               </Row>
               <Row name="Preview only">
-                <Switch label="Preview only" />
+                <LiveSwitch label="Preview only" />
               </Row>
             </Panel>
           </OnHue>
           <OnHue hue="green">
             <Panel>
               <Row name="Sync">
-                <Switch label="Sync" defaultOn small />
+                <LiveSwitch label="Sync" start size="small" />
               </Row>
               <Row name="Notify">
-                <Switch label="Notify" small disabled />
+                <LiveSwitch label="Notify" size="small" disabled />
               </Row>
             </Panel>
           </OnHue>
           <OnHue hue="blue">
             <Panel>
               <Row name="Publish">
-                <Switch label="Publish" defaultOn busy />
+                <LiveSwitch label="Publish" start busy />
               </Row>
             </Panel>
           </OnHue>
           <OnHue hue="coral">
             <Panel>
               <Row name="Start at login">
-                <Switch label="Start at login" />
+                <LiveSwitch label="Start at login" />
               </Row>
             </Panel>
           </OnHue>

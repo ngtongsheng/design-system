@@ -85,8 +85,8 @@ export function LogoMaker() {
             ))}
           </Stack>
           <Stack direction="row" gap={8}>
-            <Button label="Undo" small tone="quiet" onClick={() => replace(strokes.slice(0, -1))} />
-            <Button label="Clear" small tone="quiet" onClick={() => replace([])} />
+            <Button label="Undo" size="small" tone="quiet" onClick={() => replace(strokes.slice(0, -1))} />
+            <Button label="Clear" size="small" tone="quiet" onClick={() => replace([])} />
           </Stack>
         </Stack>
       </Stack>
@@ -108,7 +108,7 @@ export function LogoMaker() {
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
-          <Button label={copyLabel} small onClick={copy} />
+          <Button label={copyLabel} size="small" onClick={copy} />
         </Stack>
         <div hidden>
           <LogoSvg ref={exported} strokes={strokes} size={1024} />

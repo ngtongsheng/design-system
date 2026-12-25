@@ -1,27 +1,26 @@
-import type { ReactNode } from "react";
 import { Stack } from "../layout/stack.tsx";
 import "./badge.css";
 // For the keyframes of the dot.
 import "./dots.css";
 
-export type BadgeState = "ready" | "waiting" | "working" | "done" | "failed";
+export type BadgeTone = "ready" | "waiting" | "working" | "done" | "failed";
 
 type BadgeProps = {
-  state: BadgeState;
-  /** `hue` darkens the mark on a ground of the state's hue; `grey` puts the hue in the mark. */
+  tone: BadgeTone;
+  /** `hue` darkens the mark on a ground of the tone's hue; `grey` puts the hue in the mark. */
   dot?: "hue" | "grey";
   /** Plain white, for a block of a hue. */
   white?: boolean;
   /** One width for every badge of a list. */
   fixed?: boolean;
-  children: ReactNode;
+  children: string;
 };
 
-export function Badge({ state, dot, white = false, fixed = false, children }: BadgeProps) {
+export function Badge({ tone, dot, white = false, fixed = false, children }: BadgeProps) {
   return (
     <span
       className="ds-badge"
-      data-state={state}
+      data-tone={tone}
       data-dot={dot}
       data-white={white || undefined}
       data-fixed={fixed || undefined}

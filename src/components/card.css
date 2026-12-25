@@ -8,12 +8,22 @@
 }
 
 .ds-card[data-pressed] {
-  background: var(--hue-deep);
+  background: var(--hue-deep, var(--neutral));
 }
 
 .ds-card-title {
   font-size: var(--text-large);
   line-height: var(--leading-heading);
+}
+
+.ds-card .ds-card-hint {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+/* Text on a hue is black. */
+.ds-card[data-hue] .ds-card-hint {
+  color: inherit;
 }
 
 /* It takes the press at once and lets go slowly, so a quick tap is seen. */
@@ -26,16 +36,12 @@
     transform var(--motion-tile) var(--motion-ease);
 }
 
-.ds-card-button small {
-  color: inherit;
-}
-
 .ds-card-button:hover {
   transform: translateY(-2px);
 }
 
 .ds-card-button:active {
-  background: var(--hue-deep);
+  background: var(--hue-deep, var(--neutral));
   transform: scale(0.97);
   transition-duration: 0ms;
 }

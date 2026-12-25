@@ -1,4 +1,5 @@
 import { Button, type ButtonTone } from "../../components/button.tsx";
+import { Drawing } from "../../icons/drawing.tsx";
 import type { IconName } from "../../icons/icon.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
@@ -10,7 +11,10 @@ const tones: { tone: ButtonTone; label: string; icon: IconName }[] = [
   { tone: "danger", label: "Delete", icon: "trash" },
 ];
 
-type State = { small?: boolean; busy?: boolean; disabled?: boolean };
+// Stands for a drawing only one app needs.
+const star = "M12 4l2.4 5.1 5.6.7-4.1 3.9 1 5.5-4.9-2.7-4.9 2.7 1-5.5L4 9.8l5.6-.7z";
+
+type State = { size?: "small"; busy?: boolean; disabled?: boolean };
 
 function Tones(state: State) {
   return (
@@ -22,15 +26,15 @@ function Tones(state: State) {
   );
 }
 
-const sizes = (state: State) => [<Tones key="normal" {...state} />, <Tones key="small" small {...state} />];
+const sizes = (state: State) => [<Tones key="normal" {...state} />, <Tones key="small" size="small" {...state} />];
 
-function icons(small: boolean) {
+function icons(size?: "small") {
   return [
     ...tones.map(({ tone, label, icon }) => (
-      <Button key={tone} tone={tone} label={label} icon={icon} iconOnly small={small} />
+      <Button key={tone} tone={tone} label={label} icon={icon} iconOnly size={size} />
     )),
-    <Button key="busy" label="Add item" icon="plus" iconOnly small={small} busy />,
-    <Button key="disabled" label="Add item" icon="plus" iconOnly small={small} disabled />,
+    <Button key="busy" label="Add item" icon="plus" iconOnly size={size} busy />,
+    <Button key="disabled" label="Add item" icon="plus" iconOnly size={size} disabled />,
   ];
 }
 
@@ -46,9 +50,10 @@ export function ButtonPage() {
         ]}
       />
       <Section title="With an icon">
-        <Stack direction="row" gap={24} align="center" className="stage">
+        <Stack direction="row" gap={24} align="center" wrap className="stage">
           <Button label="Add item" icon="plus" />
-          <Button label="Add" icon="plus" small />
+          <Button label="Add" icon="plus" size="small" />
+          <Button label="Favourite" tone="quiet" icon={<Drawing path={star} size={16} />} />
         </Stack>
       </Section>
       <Section title="Icon only">
@@ -56,8 +61,8 @@ export function ButtonPage() {
           compact
           columns={["Primary", "Quiet", "Danger", "Loading", "Disabled"]}
           rows={[
-            { name: "Normal", cells: icons(false) },
-            { name: "Small", cells: icons(true) },
+            { name: "Normal", cells: icons() },
+            { name: "Small", cells: icons("small") },
           ]}
         />
       </Section>
@@ -80,20 +85,20 @@ export function ButtonPage() {
             <Button label="Cancel" tone="white" />
           </OnHue>
           <OnHue hue="green">
-            <Button label="Undo" icon="undo" iconOnly small tone="white" />
-            <Button label="Redo" icon="redo" iconOnly small tone="white" />
-            <Button label="Save" small />
+            <Button label="Undo" icon="undo" iconOnly size="small" tone="white" />
+            <Button label="Redo" icon="redo" iconOnly size="small" tone="white" />
+            <Button label="Save" size="small" />
           </OnHue>
           <OnHue hue="blue">
             <Button label="Download" icon="download" tone="white" wide />
             <Button label="Search" icon="search" iconOnly tone="white" />
           </OnHue>
           <OnHue hue="coral">
-            <Button label="Edit" icon="edit" iconOnly small tone="white" />
-            <Button label="Upload" icon="upload" iconOnly small tone="white" />
-            <Button label="Download" icon="download" iconOnly small tone="white" busy />
-            <Button label="Search" icon="search" iconOnly small tone="white" />
-            <Button label="Settings" icon="settings" iconOnly small tone="white" />
+            <Button label="Edit" icon="edit" iconOnly size="small" tone="white" />
+            <Button label="Upload" icon="upload" iconOnly size="small" tone="white" />
+            <Button label="Download" icon="download" iconOnly size="small" tone="white" busy />
+            <Button label="Search" icon="search" iconOnly size="small" tone="white" />
+            <Button label="Settings" icon="settings" iconOnly size="small" tone="white" />
           </OnHue>
         </Pair>
       </Section>

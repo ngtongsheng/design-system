@@ -7,11 +7,11 @@ import { Page, Rules, Section } from "../page.tsx";
 import { Matrix, OnHue, Pair, Panel, Row, Sample } from "./parts/specimen.tsx";
 import "./progress-bar.css";
 
-type Bar = { state?: "working" | "done" | "failed"; value?: number };
+type Bar = { tone?: "working" | "done" | "failed"; value?: number };
 
 const sizes = (label: string, bar: Bar) => [
   <ProgressBar key="normal" label={label} {...bar} />,
-  <ProgressBar key="small" label={`${label}, small`} small {...bar} />,
+  <ProgressBar key="small" label={`${label}, small`} size="small" {...bar} />,
 ];
 
 /** Without a badge the last column stays empty, so the bars of a list end level. */
@@ -25,11 +25,13 @@ function Beside({ name, children, ...bar }: Bar & { name: string; children?: Rea
   );
 }
 
-function Above({ name, children, small, ...bar }: Bar & { name: string; small?: boolean; children?: ReactNode }) {
+type AboveProps = Bar & { name: string; size?: "small"; children?: ReactNode };
+
+function Above({ name, children, size, ...bar }: AboveProps) {
   return (
     <Stack gap={8} className="progress-above">
       <Row name={name}>{children}</Row>
-      <ProgressBar label={name} small={small} {...bar} />
+      <ProgressBar label={name} size={size} {...bar} />
     </Stack>
   );
 }
@@ -41,8 +43,8 @@ export function ProgressBarPage() {
         columns={["Normal", "Small"]}
         rows={[
           { name: "Working", cells: sizes("Working", { value: 0.62 }) },
-          { name: "Done", cells: sizes("Done", { state: "done", value: 1 }) },
-          { name: "Failed", cells: sizes("Failed", { state: "failed", value: 0.4 }) },
+          { name: "Done", cells: sizes("Done", { tone: "done", value: 1 }) },
+          { name: "Failed", cells: sizes("Failed", { tone: "failed", value: 0.4 }) },
           { name: "Unknown", cells: sizes("Unknown length", {}) },
         ]}
       />
@@ -50,17 +52,17 @@ export function ProgressBarPage() {
         <Pair>
           <Sample name="Beside" gap={16}>
             <Beside name="Upload" value={0.62} />
-            <Beside name="Archive" state="failed" value={0.4}>
-              <Badge state="failed">Failed</Badge>
+            <Beside name="Archive" tone="failed" value={0.4}>
+              <Badge tone="failed">Failed</Badge>
             </Beside>
-            <Beside name="Photos" state="done" value={1} />
+            <Beside name="Photos" tone="done" value={1} />
           </Sample>
           <Sample name="Above" gap={16}>
             <Above name="Quarterly report" value={0.62} />
-            <Above name="Invoice" state="failed" value={0.4}>
-              <Badge state="failed">Failed</Badge>
+            <Above name="Invoice" tone="failed" value={0.4}>
+              <Badge tone="failed">Failed</Badge>
             </Above>
-            <Above name="Site backup" state="done" value={1} />
+            <Above name="Site backup" tone="done" value={1} />
           </Sample>
         </Pair>
       </Section>
@@ -75,26 +77,26 @@ export function ProgressBarPage() {
           </OnHue>
           <OnHue hue="green">
             <Panel>
-              <Above name="Archive" state="failed" value={0.3}>
+              <Above name="Archive" tone="failed" value={0.3}>
                 <Stack as="span" direction="row" gap={8} align="center">
-                  <Badge state="failed">Failed</Badge>
-                  <Button label="Retry" small />
+                  <Badge tone="failed">Failed</Badge>
+                  <Button label="Retry" size="small" />
                 </Stack>
               </Above>
             </Panel>
           </OnHue>
           <OnHue hue="blue">
             <Panel>
-              <Above name="Looking for files" small />
+              <Above name="Looking for files" size="small" />
             </Panel>
           </OnHue>
           <OnHue hue="coral">
             <Panel>
               <Row name="Photos">
-                <ProgressBar label="Photos" state="done" value={1} small />
+                <ProgressBar label="Photos" tone="done" value={1} size="small" />
               </Row>
               <Row name="Videos">
-                <ProgressBar label="Videos" value={0.2} small />
+                <ProgressBar label="Videos" value={0.2} size="small" />
               </Row>
             </Panel>
           </OnHue>

@@ -1,5 +1,5 @@
 import { Button } from "../../components/button.tsx";
-import { LabelledField, TextField } from "../../components/text-field.tsx";
+import { TextField } from "../../components/text-field.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
@@ -8,7 +8,7 @@ type State = { defaultValue?: string; error?: string; busy?: boolean; disabled?:
 
 const sizes = (state: State) => [
   <TextField key="normal" label="Link" placeholder="Paste a link" {...state} />,
-  <TextField key="small" label="Link" placeholder="Paste a link" small {...state} />,
+  <TextField key="small" label="Link" placeholder="Paste a link" size="small" {...state} />,
 ];
 
 const link = "example.com/report";
@@ -29,20 +29,20 @@ export function TextFieldPage() {
       <Section title="With a label">
         <Pair>
           <Sample gap={16}>
-            <LabelledField label="Name" defaultValue="Quarterly report" />
-            <LabelledField label="Link" defaultValue="report" error="Not a web link" />
-            <LabelledField label="Folder" defaultValue="Documents" disabled />
+            <TextField captioned label="Name" defaultValue="Quarterly report" />
+            <TextField captioned label="Link" defaultValue="report" error="Not a web link" />
+            <TextField captioned label="Folder" defaultValue="Documents" disabled />
           </Sample>
           <Sample gap={16}>
-            <LabelledField label="Name" placeholder="Quarterly report" small />
-            <LabelledField label="Link" placeholder="example.com" small />
+            <TextField captioned label="Name" placeholder="Quarterly report" size="small" />
+            <TextField captioned label="Link" placeholder="example.com" size="small" />
           </Sample>
         </Pair>
       </Section>
       <Section title="With an icon">
         <Stack gap={24} className="stage">
           <TextField label="Search" icon="search" placeholder="Search" />
-          <TextField label="Search" icon="search" placeholder="Search" small />
+          <TextField label="Search" icon="search" placeholder="Search" size="small" />
         </Stack>
       </Section>
       <Section title="With a button">
@@ -52,8 +52,8 @@ export function TextFieldPage() {
             <Button label="Add" />
           </Stack>
           <Stack direction="row" gap={8}>
-            <TextField label="Link" placeholder="Paste a link" small />
-            <Button label="Add" small />
+            <TextField label="Link" placeholder="Paste a link" size="small" />
+            <Button label="Add" size="small" />
           </Stack>
         </Stack>
       </Section>
@@ -64,16 +64,16 @@ export function TextFieldPage() {
             <Button label="Add" />
           </OnHue>
           <OnHue hue="green">
-            <TextField label="Search" icon="search" placeholder="Search" small />
-            <Button label="Settings" icon="settings" iconOnly small tone="white" />
+            <TextField label="Search" icon="search" placeholder="Search" size="small" />
+            <Button label="Settings" icon="settings" iconOnly size="small" tone="white" />
           </OnHue>
           <OnHue hue="blue">
             <TextField label="Link" defaultValue={link} busy />
             <Button label="Cancel" icon="close" iconOnly tone="white" />
           </OnHue>
           <OnHue hue="coral">
-            <TextField label="Link" defaultValue="report" error="Not a web link" small />
-            <Button label="Retry" small />
+            <TextField label="Link" defaultValue="report" error="Not a web link" size="small" />
+            <Button label="Retry" size="small" />
           </OnHue>
         </Pair>
       </Section>

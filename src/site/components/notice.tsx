@@ -6,17 +6,17 @@ import { Page, Rules, Section } from "../page.tsx";
 import { Matrix, Pair, Sample } from "./parts/specimen.tsx";
 import "./notice.css";
 
-const slower = { state: "waiting", text: "Low power: this will be slower" } as const;
-const saved = { state: "done", text: "Saved to Documents" } as const;
-const notOpened = { state: "failed", text: "The link could not be opened" } as const;
+const slower = { tone: "waiting", text: "Low power: this will be slower" } as const;
+const saved = { tone: "done", text: "Saved to Documents" } as const;
+const notOpened = { tone: "failed", text: "The link could not be opened" } as const;
 
 const sizes = (notice: typeof slower | typeof saved | typeof notOpened) => [
   <Notice key="normal" {...notice} />,
-  <Notice key="small" {...notice} small />,
+  <Notice key="small" {...notice} size="small" />,
 ];
 
 function Dismiss({ onClick }: { onClick?: () => void }) {
-  return <Button label="Dismiss" icon="close" iconOnly small tone="white" onClick={onClick} />;
+  return <Button label="Dismiss" icon="close" iconOnly size="small" tone="white" onClick={onClick} />;
 }
 
 function LiveNotice() {
@@ -53,17 +53,17 @@ export function NoticePage() {
       <Section title="With an action">
         <Stack gap={16} className="stage">
           <Notice {...notOpened}>
-            <Button label="Retry" small tone="white" />
+            <Button label="Retry" size="small" tone="white" />
           </Notice>
           <Notice {...notOpened}>
-            <Button label="Retry" small tone="white" busy />
+            <Button label="Retry" size="small" tone="white" busy />
           </Notice>
           <Notice {...saved}>
-            <Button label="Open" small tone="white" />
+            <Button label="Open" size="small" tone="white" />
             <Dismiss />
           </Notice>
-          <Notice state="waiting" text="Signed out">
-            <Button label="Sign in" small tone="white" />
+          <Notice tone="waiting" text="Signed out">
+            <Button label="Sign in" size="small" tone="white" />
             <Dismiss />
           </Notice>
         </Stack>
@@ -71,16 +71,16 @@ export function NoticePage() {
       <Section title="Width">
         <Pair>
           <Sample name="Fit to content">
-            <Notice state="done" text="Saved" fit />
-            <Notice state="failed" text="No connection" fit>
-              <Button label="Retry" small tone="white" />
+            <Notice tone="done" text="Saved" fit />
+            <Notice tone="failed" text="No connection" fit>
+              <Button label="Retry" size="small" tone="white" />
             </Notice>
           </Sample>
           <Sample name="Fit to width">
-            <Notice state="done" text="Saved">
+            <Notice tone="done" text="Saved">
               <Dismiss />
             </Notice>
-            <Notice state="waiting" text="This line is long and ends where the room does">
+            <Notice tone="waiting" text="This line is long and ends where the room does">
               <Dismiss />
             </Notice>
           </Sample>

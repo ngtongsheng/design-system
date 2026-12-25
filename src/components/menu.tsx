@@ -82,7 +82,7 @@ export function Menu({
         <Button
           ref={trigger}
           tone={tone}
-          small={small}
+          size={small ? "small" : undefined}
           wide={wide}
           disabled={disabled}
           label={chosen ?? "More"}

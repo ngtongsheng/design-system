@@ -3,22 +3,22 @@ import { Icon, type IconName } from "../icons/icon.tsx";
 import { Stack } from "../layout/stack.tsx";
 import "./notice.css";
 
-export type NoticeState = "waiting" | "done" | "failed";
+export type NoticeTone = "waiting" | "done" | "failed";
 
-const iconByState: Record<NoticeState, IconName> = { waiting: "clock", done: "tick", failed: "warning" };
+const iconByTone: Record<NoticeTone, IconName> = { waiting: "clock", done: "tick", failed: "warning" };
 
 type NoticeProps = {
-  state: NoticeState;
+  tone: NoticeTone;
   /** One line. */
   text: string;
-  small?: boolean;
+  size?: "small";
   /** Fits its line instead of filling the width. */
   fit?: boolean;
-  /** Small white buttons. */
+  /** One action, a small white button. A button that dismisses may follow it. */
   children?: ReactNode;
 };
 
-export function Notice({ state, text, small = false, fit = false, children }: NoticeProps) {
+export function Notice({ tone, text, size, fit = false, children }: NoticeProps) {
   return (
     <Stack
       direction="row"
@@ -26,11 +26,11 @@ export function Notice({ state, text, small = false, fit = false, children }: No
       align="center"
       role="status"
       className="ds-notice"
-      data-state={state}
-      data-small={small || undefined}
+      data-tone={tone}
+      data-small={size === "small" || undefined}
       data-fit={fit || undefined}
     >
-      <Icon name={iconByState[state]} size={16} />
+      <Icon name={iconByTone[tone]} size={16} />
       <span className="ds-notice-text">{text}</span>
       {children}
     </Stack>

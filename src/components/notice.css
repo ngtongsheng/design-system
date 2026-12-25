@@ -22,15 +22,15 @@
   max-width: 100%;
 }
 
-.ds-notice[data-state="waiting"] {
+.ds-notice[data-tone="waiting"] {
   background: var(--yellow);
 }
 
-.ds-notice[data-state="done"] {
+.ds-notice[data-tone="done"] {
   background: var(--green);
 }
 
-.ds-notice[data-state="failed"] {
+.ds-notice[data-tone="failed"] {
   background: var(--coral);
 }
 

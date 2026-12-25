@@ -31,7 +31,7 @@ export function Spacing() {
           <Stack gap={16} className="demo-body">
             <Stack direction="row" gap={8} align="center" className="demo-head">
               <b>Items</b>
-              <Button label="Add" small />
+              <Button label="Add" size="small" />
             </Stack>
             <div className="demo-card">
               <Stack gap={8} className="demo-group">

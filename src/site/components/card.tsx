@@ -1,27 +1,50 @@
+import { useState } from "react";
 import { Badge } from "../../components/badge.tsx";
 import { Block } from "../../components/block.tsx";
 import { Button } from "../../components/button.tsx";
-import { Card, CardButton } from "../../components/card.tsx";
+import { Card } from "../../components/card.tsx";
 import type { Hue } from "../../components/hue.ts";
 import { ProgressBar } from "../../components/progress-bar.tsx";
-import { Switch } from "../../components/switch.tsx";
 import { TextField } from "../../components/text-field.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveSwitch } from "./parts/live.tsx";
 import { Matrix, Row } from "./parts/specimen.tsx";
 import "./card.css";
 
 const hues: Hue[] = ["yellow", "green", "blue", "coral"];
 
-function Options({ small }: { small?: boolean }) {
+const choices: { title: string; hint: string; hue: Hue }[] = [
+  { title: "Reports", hint: "12 items", hue: "yellow" },
+  { title: "Backups", hint: "Yesterday", hue: "green" },
+  { title: "Archive", hint: "Empty", hue: "blue" },
+];
+
+function Choices() {
+  const [picked, setPicked] = useState<string>();
+  return (
+    <Grid min={240} gap={16}>
+      {choices.map((choice) => (
+        <Card
+          key={choice.title}
+          {...choice}
+          pressed={picked === choice.title}
+          onClick={() => setPicked(choice.title)}
+        />
+      ))}
+    </Grid>
+  );
+}
+
+function Options({ size }: { size?: "small" }) {
   return (
     <Block>
       <Row name="Keep a copy">
-        <Switch label="Keep a copy" defaultOn small={small} />
+        <LiveSwitch label="Keep a copy" start size={size} />
       </Row>
       <Row name="Preview only">
-        <Switch label="Preview only" small={small} />
+        <LiveSwitch label="Preview only" size={size} />
       </Row>
     </Block>
   );
@@ -36,8 +59,8 @@ export function CardPage() {
         </Card>
         <Card title="Add">
           <Stack direction="row" gap={8}>
-            <TextField label="Link" placeholder="Paste a link" small />
-            <Button label="Add" small />
+            <TextField label="Link" placeholder="Paste a link" size="small" />
+            <Button label="Add" size="small" />
           </Stack>
         </Card>
       </Grid>
@@ -64,42 +87,38 @@ export function CardPage() {
           <Card title="Saving" hue="yellow">
             <Block>
               <Row name="Quarterly report">
-                <Badge state="working" white>
+                <Badge tone="working" white>
                   Working
                 </Badge>
               </Row>
-              <ProgressBar label="Quarterly report" state="saving" value={0.6} small />
+              <ProgressBar label="Quarterly report" tone="saving" value={0.6} size="small" />
             </Block>
           </Card>
           <Card title="Options" hue="green">
-            <Options small />
+            <Options size="small" />
           </Card>
           <Card title="Add" hue="blue">
-            <TextField label="Link" placeholder="Paste a link" small />
+            <TextField label="Link" placeholder="Paste a link" size="small" />
             <Stack direction="row" gap={8} className="end-actions">
-              <Button label="Add" small />
+              <Button label="Add" size="small" />
             </Stack>
           </Card>
           <Card title="Storage" hue="coral">
             <Block>
               <Row name="Documents">
-                <Badge state="ready" white>
+                <Badge tone="ready" white>
                   3 left
                 </Badge>
               </Row>
             </Block>
             <Stack direction="row" gap={8} className="end-actions">
-              <Button label="Open" small tone="white" />
+              <Button label="Open" size="small" tone="white" />
             </Stack>
           </Card>
         </Grid>
       </Section>
       <Section title="Can be pressed">
-        <Grid min={240} gap={16}>
-          <CardButton title="Reports" detail="12 items" hue="yellow" />
-          <CardButton title="Backups" detail="Yesterday" hue="green" />
-          <CardButton title="Archive" detail="Empty" hue="blue" />
-        </Grid>
+        <Choices />
       </Section>
       <Rules
         items={[

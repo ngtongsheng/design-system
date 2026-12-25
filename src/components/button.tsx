@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Icon, type IconName } from "../icons/icon.tsx";
+import { type IconSlot, PartIcon } from "../icons/part-icon.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { Dots } from "./dots.tsx";
 import "./button.css";
@@ -9,12 +9,12 @@ export type ButtonTone = "black" | "quiet" | "danger" | "white";
 type ButtonProps = Omit<ComponentProps<"button">, "children"> & {
   label: string;
   tone?: ButtonTone;
-  small?: boolean;
+  size?: "small";
   /** Fills the width it is given. */
   wide?: boolean;
   busy?: boolean;
-  icon?: IconName;
-  iconAfter?: IconName;
+  icon?: IconSlot;
+  iconAfter?: IconSlot;
   /** The icon stands alone and the label is its name. */
   iconOnly?: boolean;
 };
@@ -22,7 +22,7 @@ type ButtonProps = Omit<ComponentProps<"button">, "children"> & {
 export function Button({
   label,
   tone = "black",
-  small = false,
+  size,
   wide = false,
   busy = false,
   icon,
@@ -33,6 +33,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const classes = ["ds-button", `ds-button-${tone}`];
+  const small = size === "small";
   if (small) classes.push("ds-button-small");
   if (wide) classes.push("ds-button-wide");
   if (iconOnly) classes.push("ds-button-icon");
@@ -44,16 +45,18 @@ export function Button({
       type="button"
       {...rest}
       className={classes.join(" ")}
-      title={iconOnly ? label : undefined}
-      aria-label={busy ? `${label}, loading` : iconOnly ? label : undefined}
+      title={iconOnly ? label : rest.title}
+      // The busy content is hidden, so the name has to be set here.
+      aria-label={iconOnly || busy ? label : rest["aria-label"]}
       aria-busy={busy || undefined}
       aria-disabled={busy || undefined}
-      onClick={busy ? undefined : onClick}
+      // A busy submit button must not send its form either.
+      onClick={busy ? (event) => event.preventDefault() : onClick}
     >
       <Stack as="span" direction="row" gap={8} align="center" className="ds-button-content">
-        {icon && <Icon name={icon} size={16} />}
+        {icon && <PartIcon icon={icon} />}
         {!iconOnly && <span>{label}</span>}
-        {iconAfter && <Icon name={iconAfter} size={16} />}
+        {iconAfter && <PartIcon icon={iconAfter} />}
       </Stack>
       {busy && (
         <span className="ds-button-dots">

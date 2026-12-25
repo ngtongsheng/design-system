@@ -17,27 +17,27 @@
   flex: 0 1 112px;
 }
 
-.ds-badge[data-state="ready"] {
+.ds-badge[data-tone="ready"] {
   --badge-hue: var(--track);
   --badge-mark: var(--neutral-mark);
 }
 
-.ds-badge[data-state="waiting"] {
+.ds-badge[data-tone="waiting"] {
   --badge-hue: var(--yellow);
   --badge-mark: var(--yellow-mark);
 }
 
-.ds-badge[data-state="working"] {
+.ds-badge[data-tone="working"] {
   --badge-hue: var(--blue);
   --badge-mark: var(--blue-mark);
 }
 
-.ds-badge[data-state="done"] {
+.ds-badge[data-tone="done"] {
   --badge-hue: var(--green);
   --badge-mark: var(--green-mark);
 }
 
-.ds-badge[data-state="failed"] {
+.ds-badge[data-tone="failed"] {
   --badge-hue: var(--coral);
   --badge-mark: var(--danger);
 }
@@ -58,7 +58,7 @@
   background: var(--badge-mark);
 }
 
-.ds-badge[data-state="working"] .ds-badge-dot {
+.ds-badge[data-tone="working"] .ds-badge-dot {
   animation: ds-dot var(--motion-dots) ease-in-out infinite;
 }
 
@@ -66,12 +66,12 @@
   background: var(--badge-hue);
 }
 
-.ds-badge[data-dot="grey"][data-state="ready"] .ds-badge-dot {
+.ds-badge[data-dot="grey"][data-tone="ready"] .ds-badge-dot {
   background: var(--ink-disabled);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-badge[data-state="working"] .ds-badge-dot {
+  .ds-badge[data-tone="working"] .ds-badge-dot {
     animation: none;
   }
 }

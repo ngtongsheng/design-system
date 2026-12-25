@@ -16,9 +16,9 @@ export function AppWindow({ rows, actions }: { rows: Row[]; actions?: ReactNode 
         <Stack direction="row" gap={8} align="center" className="app-title">
           <b>Items</b>
           <Stack as="span" direction="row" gap={8}>
-            <Button label="Minimise" icon="minimise" iconOnly small tone="quiet" />
-            <Button label="Maximise" icon="maximise" iconOnly small tone="quiet" />
-            <Button label="Close" icon="close" iconOnly small tone="quiet" />
+            <Button label="Minimise" icon="minimise" iconOnly size="small" tone="quiet" />
+            <Button label="Maximise" icon="maximise" iconOnly size="small" tone="quiet" />
+            <Button label="Close" icon="close" iconOnly size="small" tone="quiet" />
           </Stack>
         </Stack>
         {actions}
@@ -26,10 +26,10 @@ export function AppWindow({ rows, actions }: { rows: Row[]; actions?: ReactNode 
           {rows.map(({ name, state }) => (
             <Stack key={name} direction="row" gap={8} align="center" className="app-row">
               <b>{name}</b>
-              <Badge state={badgeByState[state]} fixed>
+              <Badge tone={badgeByState[state]} fixed>
                 {state}
               </Badge>
-              <Button label="Delete" icon="trash" iconOnly small tone="quiet" />
+              <Button label="Delete" icon="trash" iconOnly size="small" tone="quiet" />
             </Stack>
           ))}
         </Stack>

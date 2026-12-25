@@ -1,26 +1,32 @@
 import { type ComponentProps, useId } from "react";
-import { Icon, type IconName } from "../icons/icon.tsx";
+import { type IconSlot, PartIcon } from "../icons/part-icon.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { Dots } from "./dots.tsx";
 import "./text-field.css";
 
-type TextFieldProps = ComponentProps<"input"> & {
+type TextFieldProps = Omit<ComponentProps<"input">, "size"> & {
   label: string;
-  small?: boolean;
-  icon?: IconName;
+  /** Shows the label above the field. */
+  captioned?: boolean;
+  size?: "small";
+  icon?: IconSlot;
   /** A few words, shown in the field. */
   error?: string;
   busy?: boolean;
 };
 
-export function TextField({ label, small = false, icon, error, busy = false, ...rest }: TextFieldProps) {
+export function TextField({ label, captioned = false, size, icon, error, busy = false, id, ...rest }: TextFieldProps) {
   const errorId = useId();
-  return (
+  const ownId = useId();
+  const inputId = id ?? (captioned ? ownId : undefined);
+  const small = size === "small";
+  const field = (
     <span className="ds-field" data-small={small || undefined} data-icon={icon ? true : undefined}>
-      {icon && <Icon name={icon} size={16} />}
+      {icon && <PartIcon icon={icon} />}
       <input
         type="text"
         {...rest}
+        id={inputId}
         aria-label={label}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
@@ -39,15 +45,12 @@ export function TextField({ label, small = false, icon, error, busy = false, ...
       )}
     </span>
   );
-}
-
-export function LabelledField(props: TextFieldProps) {
-  const id = useId();
+  if (!captioned) return field;
   return (
-    <label htmlFor={id} className="ds-field-label">
+    <label htmlFor={inputId} className="ds-field-label">
       <Stack as="span" gap={8}>
-        <b>{props.label}</b>
-        <TextField {...props} id={id} />
+        <b>{label}</b>
+        {field}
       </Stack>
     </label>
   );

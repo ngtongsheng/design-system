@@ -23,7 +23,7 @@ function MotionCard({ kind, title, spec }: (typeof motions)[number]) {
       <div className="motion-demo">
         <div key={run} className={`motion-box motion-${kind}`} />
       </div>
-      <Button label="Replay" small tone="quiet" onClick={() => setRun(run + 1)} />
+      <Button label="Replay" size="small" tone="quiet" onClick={() => setRun(run + 1)} />
     </Stack>
   );
 }

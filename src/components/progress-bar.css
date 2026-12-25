@@ -17,15 +17,15 @@
   height: var(--size-bar-small);
 }
 
-.ds-progress[data-state="done"] {
+.ds-progress[data-tone="done"] {
   --progress-fill: var(--green);
 }
 
-.ds-progress[data-state="failed"] {
+.ds-progress[data-tone="failed"] {
   --progress-fill: var(--coral);
 }
 
-.ds-progress[data-state="saving"] {
+.ds-progress[data-tone="saving"] {
   --progress-fill: var(--ink);
 }
 
@@ -44,7 +44,7 @@
   background: var(--progress-fill);
 }
 
-.ds-progress[data-state="working"]::-webkit-progress-value {
+.ds-progress[data-tone="working"]::-webkit-progress-value {
   animation: ds-progress-breathe var(--motion-sweep) ease-in-out infinite;
 }
 
@@ -78,7 +78,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ds-progress:indeterminate,
-  .ds-progress[data-state="working"]::-webkit-progress-value {
+  .ds-progress[data-tone="working"]::-webkit-progress-value {
     animation: none;
   }
 }

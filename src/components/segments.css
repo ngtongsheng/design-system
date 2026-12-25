@@ -81,7 +81,7 @@
   outline-offset: var(--focus-offset);
 }
 
-.ds-segments:has(input:disabled) {
+.ds-segments[data-disabled] {
   background: var(--page);
 }
 

@@ -1,4 +1,5 @@
 import { type CSSProperties, useState } from "react";
+import { sliderShare, sliderStops } from "./slider-math.ts";
 import "./slider.css";
 
 type SliderProps = {
@@ -7,12 +8,12 @@ type SliderProps = {
   onChange: (value: number) => void;
   min?: number;
   max?: number;
-  step?: number;
-  small?: boolean;
+  step?: number | "any";
+  /** Read out instead of the number. */
+  text?: string;
+  size?: "small";
   disabled?: boolean;
 };
-
-const mostDots = 5;
 
 export function Slider({
   label,
@@ -21,20 +22,20 @@ export function Slider({
   min = 0,
   max = 100,
   step = 1,
-  small = false,
+  text,
+  size,
   disabled = false,
 }: SliderProps) {
   const [dragging, setDragging] = useState(false);
-  const share = (value - min) / (max - min);
-  const stops = Math.round((max - min) / step) + 1;
-  const dots = stops <= mostDots ? Array.from({ length: stops }, (_, index) => index / (stops - 1)) : [];
+  const share = sliderShare(value, min, max);
+  const dots = sliderStops(min, max, step);
   const position: CSSProperties & Record<"--share", number> = { "--share": share };
 
   return (
     <span
       className="ds-slider"
       style={position}
-      data-small={small || undefined}
+      data-small={size === "small" || undefined}
       data-disabled={disabled || undefined}
       data-dragging={(dragging && dots.length === 0) || undefined}
     >
@@ -49,6 +50,7 @@ export function Slider({
       <input
         type="range"
         aria-label={label}
+        aria-valuetext={text}
         min={min}
         max={max}
         step={step}

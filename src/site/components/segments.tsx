@@ -1,20 +1,29 @@
 import { Button } from "../../components/button.tsx";
-import { type Choice, Segments } from "../../components/segments.tsx";
+import type { SegmentOption } from "../../components/segments.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveSegments } from "./parts/live.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
 
-const two: Choice[] = [{ name: "Day" }, { name: "Week" }];
-const four: Choice[] = [...two, { name: "Month" }, { name: "Year" }];
-const views: Choice[] = [
-  { name: "List", icon: "list" },
-  { name: "Grid", icon: "grid" },
+const option = (label: string): SegmentOption => ({ id: label, label });
+const two = ["Day", "Week"].map(option);
+const four = [...two, ...["Month", "Year"].map(option)];
+const views: SegmentOption[] = [
+  { id: "List", label: "List", icon: "list" },
+  { id: "Grid", label: "Grid", icon: "grid" },
 ];
 
-type State = { choices: Choice[]; defaultChosen: string; busy?: string; disabled?: boolean; iconOnly?: boolean };
+type State = {
+  options: SegmentOption[];
+  start: string;
+  unavailable?: string[];
+  busy?: string;
+  disabled?: boolean;
+  iconOnly?: boolean;
+};
 
 const sizes = (state: State) => [
-  <Segments key="normal" label="Choice" {...state} />,
-  <Segments key="small" label="Choice, small" small {...state} />,
+  <LiveSegments key="normal" label="Choice" {...state} />,
+  <LiveSegments key="small" label="Choice, small" size="small" {...state} />,
 ];
 
 export function SegmentsPage() {
@@ -23,48 +32,49 @@ export function SegmentsPage() {
       <Matrix
         columns={["Normal", "Small"]}
         rows={[
-          { name: "Two", cells: sizes({ choices: two, defaultChosen: "Day" }) },
-          { name: "Four", cells: sizes({ choices: four, defaultChosen: "Year" }) },
-          { name: "Loading", cells: sizes({ choices: two, defaultChosen: "Week", busy: "Week" }) },
-          { name: "Disabled", cells: sizes({ choices: two, defaultChosen: "Day", disabled: true }) },
+          { name: "Two", cells: sizes({ options: two, start: "Day" }) },
+          { name: "Four", cells: sizes({ options: four, start: "Year" }) },
+          { name: "Loading", cells: sizes({ options: two, start: "Week", busy: "Week" }) },
+          { name: "Disabled", cells: sizes({ options: two, start: "Day", disabled: true }) },
+          { name: "Unavailable", cells: sizes({ options: four, start: "Day", unavailable: ["Month"] }) },
         ]}
       />
       <Section title="With an icon">
         <Matrix
           columns={["Normal", "Small"]}
           rows={[
-            { name: "Icon and word", cells: sizes({ choices: views, defaultChosen: "List" }) },
-            { name: "Icon only", cells: sizes({ choices: views, defaultChosen: "Grid", iconOnly: true }) },
+            { name: "Icon and word", cells: sizes({ options: views, start: "List" }) },
+            { name: "Icon only", cells: sizes({ options: views, start: "Grid", iconOnly: true }) },
           ]}
         />
       </Section>
       <Section title="Width">
         <Pair>
           <Sample name="Fit to content" gap={16}>
-            <Segments label="Range" choices={two} defaultChosen="Day" fit />
-            <Segments label="Range, small" choices={four} defaultChosen="Year" fit small />
+            <LiveSegments label="Range" options={two} start="Day" fit />
+            <LiveSegments label="Range, small" options={four} start="Year" fit size="small" />
           </Sample>
           <Sample name="Fit to width" gap={16}>
-            <Segments label="Range" choices={two} defaultChosen="Day" />
-            <Segments label="Range, small" choices={four} defaultChosen="Year" small />
+            <LiveSegments label="Range" options={two} start="Day" />
+            <LiveSegments label="Range, small" options={four} start="Year" size="small" />
           </Sample>
         </Pair>
       </Section>
       <Section title="On colour">
         <Pair>
           <OnHue hue="yellow">
-            <Segments label="View" choices={views} defaultChosen="List" fit />
+            <LiveSegments label="View" options={views} start="List" fit />
           </OnHue>
           <OnHue hue="green">
-            <Segments label="View" choices={views} defaultChosen="Grid" fit small iconOnly />
-            <Button label="Add" small />
+            <LiveSegments label="View" options={views} start="Grid" fit size="small" iconOnly />
+            <Button label="Add" size="small" />
           </OnHue>
           <OnHue hue="blue">
-            <Segments label="Range" choices={four} defaultChosen="Month" />
+            <LiveSegments label="Range" options={four} start="Month" />
           </OnHue>
           <OnHue hue="coral">
-            <Segments label="Range" choices={two} defaultChosen="Week" busy="Week" fit small />
-            <Button label="Search" icon="search" iconOnly small tone="white" />
+            <LiveSegments label="Range" options={two} start="Week" busy="Week" fit size="small" />
+            <Button label="Search" icon="search" iconOnly size="small" tone="white" />
           </OnHue>
         </Pair>
       </Section>

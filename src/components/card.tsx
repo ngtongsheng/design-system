@@ -4,26 +4,45 @@ import type { Hue } from "./hue.ts";
 import "./card.css";
 import "./hue.css";
 
-type CardProps = { title?: string; hue?: Hue; pressed?: boolean; children?: ReactNode };
+type CardProps = {
+  title?: string;
+  /** A quieter line under the title. */
+  hint?: string;
+  hue?: Hue;
+  pressed?: boolean;
+  /** Makes the whole card one button. It then holds no other control. */
+  onClick?: () => void;
+  children?: ReactNode;
+};
 
 /** A card, white or in a hue. */
-export function Card({ title, hue, pressed = false, children }: CardProps) {
+export function Card({ title, hint, hue, pressed, onClick, children }: CardProps) {
+  const content = (
+    <>
+      {title && <b className="ds-card-title">{title}</b>}
+      {hint && <small className="ds-card-hint">{hint}</small>}
+      {children}
+    </>
+  );
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        className="ds-card ds-card-button"
+        data-hue={hue}
+        data-pressed={pressed || undefined}
+        aria-pressed={pressed}
+        onClick={onClick}
+      >
+        <Stack as="span" gap={8}>
+          {content}
+        </Stack>
+      </button>
+    );
+  }
   return (
     <Stack gap={8} className="ds-card" data-hue={hue} data-pressed={pressed || undefined}>
-      {title && <b className="ds-card-title">{title}</b>}
-      {children}
+      {content}
     </Stack>
-  );
-}
-
-/** A card that is one choice. */
-export function CardButton({ title, detail, hue }: { title: string; detail: string; hue: Hue }) {
-  return (
-    <button type="button" className="ds-card ds-card-button" data-hue={hue}>
-      <Stack as="span" gap={8}>
-        <b className="ds-card-title">{title}</b>
-        <small>{detail}</small>
-      </Stack>
-    </button>
   );
 }

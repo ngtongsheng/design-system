@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Button } from "../../components/button.tsx";
 import { Dialog, DialogSurface } from "../../components/dialog.tsx";
-import { LabelledField } from "../../components/text-field.tsx";
+import { TextField } from "../../components/text-field.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
@@ -65,7 +65,7 @@ export function DialogPage() {
               </>
             }
           >
-            <LabelledField label="Name" placeholder="Quarterly report" />
+            <TextField captioned label="Name" placeholder="Quarterly report" />
           </DialogSurface>
         </Stack>
       </Section>
