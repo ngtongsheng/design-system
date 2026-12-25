@@ -39,7 +39,7 @@ export function Segments({
     <Stack
       as="fieldset"
       direction="row"
-      gap={8}
+      gap="segments"
       className="segments"
       aria-label={label}
       aria-busy={busy ? true : undefined}
@@ -64,7 +64,7 @@ export function Segments({
             </Stack>
             {busy === name && (
               <span className="segment-dots">
-                <Dots count={small ? 1 : 2} />
+                <Dots count={small ? 1 : 2} tight />
               </span>
             )}
           </span>

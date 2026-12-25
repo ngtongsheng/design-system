@@ -95,7 +95,7 @@ export function Menu({
           onClick={() => setOpened(!opened)}
         />
         {open && (
-          <Stack gap={8} role="menu" className="menu-list" onKeyDown={onKeyDown}>
+          <Stack gap="menu-rows" role="menu" className="menu-list" onKeyDown={onKeyDown}>
             {items.map(({ name, icon, danger }) => (
               <button
                 key={name}

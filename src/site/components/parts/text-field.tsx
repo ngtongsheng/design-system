@@ -34,7 +34,7 @@ export function TextField({ label, small = false, icon, error, busy = false, ...
       )}
       {busy && (
         <span className="field-end">
-          <Dots count={small ? 1 : 2} />
+          <Dots count={small ? 1 : 2} tight />
         </span>
       )}
     </span>

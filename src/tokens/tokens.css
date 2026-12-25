@@ -56,6 +56,11 @@
   --space-8: 8px; /* belongs together */
   --space-16: 16px; /* separates, and pads a card or a block */
   --space-24: 24px; /* starts a section, or keeps off the edge */
+  /* The only gaps off that scale, each for one part */
+  --space-dots: 6px; /* loading dots on a button with a label */
+  --space-dots-tight: 4px; /* loading dots on an icon button, in a field or in a segment */
+  --space-segments: 4px; /* between the buttons of a segmented control */
+  --space-menu-rows: 4px; /* between the rows of a menu */
 
   /* Corners */
   --radius-bar: 4px; /* also a badge */

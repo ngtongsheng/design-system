@@ -57,7 +57,7 @@ export function Button({
       </Stack>
       {busy && (
         <span className="button-dots">
-          <Dots count={dots} />
+          <Dots count={dots} tight={iconOnly} />
         </span>
       )}
     </button>
