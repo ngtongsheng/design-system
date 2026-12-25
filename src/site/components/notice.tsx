@@ -92,6 +92,7 @@ export function NoticePage() {
       <Rules
         items={[
           "One line, and at most one action.",
+          "Take a message when it needs a title, a second line or more than one action.",
           "A small notice carries no action.",
           "A notice is one of the hues, never white or grey.",
           "It sits on neutral ground, never on a hue.",

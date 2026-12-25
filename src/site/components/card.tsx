@@ -69,22 +69,25 @@ export function CardPage() {
           gap={8}
           columns={["Yellow", "Green", "Blue", "Coral"]}
           rows={[
-            { name: "Default", cells: hues.map((hue) => <Card key={hue} title="Reports" hue={hue} />) },
+            { name: "Default", cells: hues.map((hue) => <Card key={hue} title="Reports" titleLevel={3} hue={hue} />) },
             {
               name: "With a block",
               cells: hues.map((hue) => (
-                <Card key={hue} title="Reports" hue={hue}>
+                <Card key={hue} title="Reports" titleLevel={3} hue={hue}>
                   <Block>12 items</Block>
                 </Card>
               )),
             },
-            { name: "Pressed", cells: hues.map((hue) => <Card key={hue} title="Reports" hue={hue} pressed />) },
+            {
+              name: "Pressed",
+              cells: hues.map((hue) => <Card key={hue} title="Reports" titleLevel={3} hue={hue} pressed />),
+            },
           ]}
         />
       </Section>
       <Section title="Shades together">
         <Grid min={300} gap={16} className="own-height">
-          <Card title="Saving" hue="yellow">
+          <Card title="Saving" titleLevel={3} hue="yellow">
             <Block>
               <Row name="Quarterly report">
                 <Badge tone="working" white>
@@ -94,16 +97,16 @@ export function CardPage() {
               <ProgressBar label="Quarterly report" tone="saving" value={0.6} size="small" />
             </Block>
           </Card>
-          <Card title="Options" hue="green">
+          <Card title="Options" titleLevel={3} hue="green">
             <Options size="small" />
           </Card>
-          <Card title="Add" hue="blue">
+          <Card title="Add" titleLevel={3} hue="blue">
             <TextField label="Link" placeholder="Paste a link" size="small" />
             <Stack direction="row" gap={8} className="end-actions">
               <Button label="Add" size="small" />
             </Stack>
           </Card>
-          <Card title="Storage" hue="coral">
+          <Card title="Storage" titleLevel={3} hue="coral">
             <Block>
               <Row name="Documents">
                 <Badge tone="ready" white>
@@ -113,6 +116,22 @@ export function CardPage() {
             </Block>
             <Stack direction="row" gap={8} className="end-actions">
               <Button label="Open" size="small" tone="white" />
+            </Stack>
+          </Card>
+        </Grid>
+      </Section>
+      <Section title="Gap and size">
+        <Grid min={300} gap={16}>
+          <Card title="Export" titleLevel={3} hint="Parts that stand apart" gap={16}>
+            <TextField label="Name" placeholder="Name the file" size="small" />
+            <Options size="small" />
+            <Stack direction="row" gap={8} className="end-actions">
+              <Button label="Export" size="small" />
+            </Stack>
+          </Card>
+          <Card title="Preview" titleLevel={3} hint="As wide as its class says" className="sized-card">
+            <Stack gap={8} align="center" className="fill-card">
+              Its content fills the height
             </Stack>
           </Card>
         </Grid>
@@ -127,6 +146,8 @@ export function CardPage() {
           "A card you can press is one choice. It holds no buttons.",
           "One level inside a card, never two.",
           "Card and block pad 16 on every side.",
+          "Parts sit 8 apart, or 16 when they stand on their own.",
+          "A class places and sizes a card. It never changes the look.",
           "Corners step down going in: card 20, block 12.",
           "Space and ground separate. Never frames or shadows.",
         ]}

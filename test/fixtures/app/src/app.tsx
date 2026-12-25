@@ -19,6 +19,7 @@ import {
   type LayoutElement,
   Menu,
   type MenuOption,
+  Message,
   Notice,
   type NoticeTone,
   ProgressBar,
@@ -113,6 +114,10 @@ export function App() {
         <Notice tone={message.tone} text={message.text}>
           <Button label="Clear" size="small" tone="white" onClick={() => say("Nothing to report")} />
         </Notice>
+
+        <Message tone="failed" title="Two packets are lost" lines={["Ember chilli got wet.", "Moon radish was eaten."]}>
+          <Button label="Sow again" size="small" tone="white" onClick={() => say("Sown again")} />
+        </Message>
 
         <Grid min={240} gap={16}>
           {packets.map((packet) => (

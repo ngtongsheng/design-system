@@ -1,0 +1,40 @@
+import type { ReactNode } from "react";
+import { Stack } from "../layout/stack.tsx";
+import { Card } from "./card.tsx";
+import type { Hue } from "./hue.ts";
+import type { NoticeTone } from "./notice.tsx";
+import "./message.css";
+
+const hueByTone: Record<NoticeTone, Hue> = { waiting: "yellow", done: "green", failed: "coral" };
+
+type MessageProps = {
+  tone: NoticeTone;
+  title?: string;
+  /** They scroll when there are many. */
+  lines: string[];
+  /** Small white buttons. */
+  children?: ReactNode;
+};
+
+/** What came of something, when one line does not say it. */
+export function Message({ tone, title, lines, children }: MessageProps) {
+  return (
+    <div role={tone === "failed" ? "alert" : "status"} className="ds-message">
+      <Card hue={hueByTone[tone]} title={title}>
+        {lines.length > 0 && (
+          <Stack gap={8} className="ds-message-lines">
+            {/* The place is the key, because two lines can say the same. */}
+            {Object.entries(lines).map(([place, line]) => (
+              <p key={place}>{line}</p>
+            ))}
+          </Stack>
+        )}
+        {children && (
+          <Stack direction="row" gap={8} wrap>
+            {children}
+          </Stack>
+        )}
+      </Card>
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import { ButtonPage } from "./components/button.tsx";
 import { CardPage } from "./components/card.tsx";
 import { DialogPage } from "./components/dialog.tsx";
 import { MenuPage } from "./components/menu.tsx";
+import { MessagePage } from "./components/message.tsx";
 import { NoticePage } from "./components/notice.tsx";
 import { ProgressBarPage } from "./components/progress-bar.tsx";
 import { SegmentsPage } from "./components/segments.tsx";
@@ -62,6 +63,7 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "dialog", title: "Dialog", section: "Components", Page: DialogPage },
   { id: "menu", title: "Menu", section: "Components", Page: MenuPage },
   { id: "notice", title: "Notice", section: "Components", Page: NoticePage },
+  { id: "message", title: "Message", section: "Components", Page: MessagePage },
   { id: "ui-writing", title: "UI writing", section: "Content", Page: UiWriting },
   { id: "voice", title: "Blog voice", section: "Content", Page: BlogVoice },
   { id: "shape-of-post", title: "Writing a post", section: "Content", Page: WritingAPost },

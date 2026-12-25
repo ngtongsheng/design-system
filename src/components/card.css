@@ -11,8 +11,10 @@
   background: var(--hue-deep, var(--neutral));
 }
 
-.ds-card-title {
+/* Two classes, so that an app's own rule for its headings does not reach it. */
+.ds-card .ds-card-title {
   font-size: var(--text-large);
+  font-weight: var(--weight-label);
   line-height: var(--leading-heading);
 }
 
@@ -34,6 +36,12 @@
   transition:
     background-color var(--motion-tile) var(--motion-ease),
     transform var(--motion-tile) var(--motion-ease);
+}
+
+/* As high as the card, so that a child can fill it. Without one, the content stands in the middle. */
+.ds-card-button-content {
+  justify-content: center;
+  height: 100%;
 }
 
 .ds-card-button:hover {

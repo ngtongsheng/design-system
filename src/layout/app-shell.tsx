@@ -14,6 +14,7 @@ export type WindowActions = Record<WindowAction, () => void> & {
 };
 
 type AppShellProps = {
+  /** The `h1` of the app. Its screens start at `h2`. */
   name: string;
   logo?: ReactElement;
   /** Makes the logo and the name one button. */
@@ -33,12 +34,6 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
   // Tauri reads the attribute. "deep" drags from everything but controls, an empty value from the element alone.
   const dragBar = windowActions && "deep";
   const dragSelf = windowActions && "";
-  const brand = (
-    <>
-      {logo}
-      <b className="ds-app-shell-name">{name}</b>
-    </>
-  );
 
   return (
     <div className={className ? `ds-app-shell ${className}` : "ds-app-shell"}>
@@ -52,14 +47,18 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
           data-tauri-drag-region={dragBar}
         >
           {onHome ? (
-            <button type="button" className="ds-app-shell-brand ds-app-shell-home" onClick={onHome}>
-              <Stack as="span" direction="row" gap={8} align="center">
-                {brand}
-              </Stack>
-            </button>
+            <h1 className="ds-app-shell-brand ds-app-shell-heading">
+              <button type="button" className="ds-app-shell-home" onClick={onHome}>
+                <Stack as="span" direction="row" gap={8} align="center">
+                  {logo}
+                  <span className="ds-app-shell-name">{name}</span>
+                </Stack>
+              </button>
+            </h1>
           ) : (
             <Stack direction="row" gap={8} align="center" className="ds-app-shell-brand">
-              {brand}
+              {logo}
+              <h1 className="ds-app-shell-heading ds-app-shell-name">{name}</h1>
             </Stack>
           )}
           {tools && (

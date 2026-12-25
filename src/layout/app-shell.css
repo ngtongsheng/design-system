@@ -33,7 +33,14 @@
   flex: none;
 }
 
-.ds-app-shell-name {
+/* Two classes, so that an app's own rule for its headings does not reach the name. */
+.ds-app-shell .ds-app-shell-heading {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.ds-app-shell .ds-app-shell-name {
   overflow: hidden;
   min-width: 0;
   font-size: var(--text-title);
@@ -43,6 +50,8 @@
 }
 
 .ds-app-shell-home {
+  display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   border-radius: var(--radius-bar);

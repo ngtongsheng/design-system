@@ -7,6 +7,17 @@
   justify-content: flex-end;
 }
 
+.sized-card {
+  max-width: 280px;
+}
+
+.fill-card {
+  flex: 1;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background: var(--page);
+}
+
 .matrix-cell > .ds-card {
   width: 100%;
 }

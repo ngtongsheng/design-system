@@ -6,6 +6,7 @@ export { Dialog } from "./components/dialog.tsx";
 export { Dots } from "./components/dots.tsx";
 export type { Hue } from "./components/hue.ts";
 export { Menu, type MenuOption } from "./components/menu.tsx";
+export { Message } from "./components/message.tsx";
 export { Notice, type NoticeTone } from "./components/notice.tsx";
 export { ProgressBar } from "./components/progress-bar.tsx";
 export { type SegmentOption, Segments } from "./components/segments.tsx";

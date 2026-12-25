@@ -65,3 +65,19 @@ the window; its children scroll, and the title and the answers stay.
 
 Why: an app lists hundreds of rows in a dialog.
 Rejected: a part of its own in the app.
+
+## 2026-12-26 · Message, for more than one line
+`Message` is a hued card with an optional title, lines and small white buttons: waiting is yellow, done green, failed
+coral. Lines wrap anywhere, are about 70 characters wide and scroll above 150px. A failed one is an `alert`, the others
+are a `status`. `Notice` stays the part for one line.
+
+Why: three apps built this card themselves.
+Rejected: a second line in `Notice`.
+
+## 2026-12-26 · Headings in AppShell and Card
+The name in `AppShell` is the `h1`, and the screens of an app start at `h2`. With `onHome` the `h1` holds the button.
+The title of a `Card` is an `h2`, or an `h3` with `titleLevel={3}`. In a card that is one button it stays a `b`. The
+looks do not change.
+
+Why: a screen reader moves by headings, and a button holds no heading.
+Rejected: a free level on both.
