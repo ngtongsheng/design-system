@@ -75,11 +75,13 @@
   --size-badge: 22px;
   --size-bar: 10px;
   --size-bar-small: 4px;
+  --size-side: 200px; /* the side of an app */
   --border-control: 2px;
 
   /* Focus */
   --focus-ring: 2px solid var(--ink);
   --focus-offset: 2px;
+  --focus-room: 4px; /* the ring and its offset, kept free inside a part that scrolls */
 
   /* Depth. A shadow means the thing will go away. */
   --shadow-float: 0 12px 32px rgb(22 33 30 / 20%);

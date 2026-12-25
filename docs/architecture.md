@@ -5,12 +5,17 @@ A shared library that apps install from this repo as source, and a static Vite s
 
 ## Parts
 - `src/tokens/`: `tokens.css` holds every shared value, `base.css` the font and page defaults. `docs/token-map.md` lists what each app token becomes.
-- `src/layout/`: `Stack` and `Grid`, the only source of space between things (gap 8, 16 or 24, plus the named exceptions in `docs/decisions.md`).
+- `src/layout/`: `Stack` and `Grid`, the only source of space between things (gap 8, 16 or 24, plus the named exceptions in `docs/decisions.md`). `AppShell` is the frame of every app: bar, optional side, body. It fills the window and only side and body scroll.
 - `src/components/`: the shared parts, one exported component per file with its CSS beside it. Every class starts with `ds-`, so it cannot clash with a class of an app.
 - `src/icons/`: `Icon` draws a shared icon by name; `Drawing` draws any path the same way, for an icon only one app needs.
 - `src/index.ts`: what an app imports by package name. `package.json` also exports `tokens.css` and `base.css`. A part that needs a style or keyframes imports the CSS itself, because apps drop modules they do not use.
 - `src/site/`: the documentation site, built from the library by relative path. Entry: `index.html`. `app.tsx` is the shell, `pages.ts` the page list, one file per page in `pages/` and, for the shared components, in `components/`; the URL hash picks the page. `components/parts/` holds the specimen layout those pages use.
 - `.github/workflows/pages.yml`: a push to `main` builds the site and publishes it to GitHub Pages under `/design-system/`.
+
+## Window of an app
+`AppShell` does not import Tauri. The app passes `windowActions`; without them there are no window buttons and no drag places, so the same shell runs in a browser.
+- Buttons: at the right, in the order minimise, maximise, close, on every OS.
+- Drag: the bar has `data-tauri-drag-region="deep"`, which drags from everything in it except controls. The edge and the space between the parts have the empty value, which drags only from the element itself. Side and body have none, so a card never drags the window. A dialog belongs in the body: opened inside the bar, a press on its text would drag.
 
 ## Data and files
 None. The site is static.

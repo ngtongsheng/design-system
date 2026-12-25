@@ -1,0 +1,93 @@
+import type { ReactElement, ReactNode } from "react";
+import { Button } from "../components/button.tsx";
+import { Stack } from "./stack.tsx";
+import "./app-shell.css";
+
+const actions = ["minimise", "maximise", "close"] as const;
+const english = { minimise: "Minimise", maximise: "Maximise", close: "Close" };
+
+type WindowAction = (typeof actions)[number];
+
+export type WindowActions = Record<WindowAction, () => void> & {
+  /** For an app in another language. */
+  labels?: Record<WindowAction, string>;
+};
+
+type AppShellProps = {
+  name: string;
+  logo?: ReactElement;
+  /** Makes the logo and the name one button. */
+  onHome?: () => void;
+  /** The app's own controls in the bar. They end at the window buttons, or fill the bar if one of them grows. */
+  tools?: ReactNode;
+  /** The app's own `nav` or list. */
+  side?: ReactNode;
+  /** Only for an app that draws its own window: adds the window buttons and the places that drag it. */
+  windowActions?: WindowActions;
+  /** The shell is as high as the window, unless a class here says otherwise. */
+  className?: string;
+  children: ReactNode;
+};
+
+export function AppShell({ name, logo, onHome, tools, side, windowActions, className, children }: AppShellProps) {
+  // Tauri reads the attribute. "deep" drags from everything but controls, an empty value from the element alone.
+  const dragBar = windowActions && "deep";
+  const dragSelf = windowActions && "";
+  const brand = (
+    <>
+      {logo}
+      <b className="ds-app-shell-name">{name}</b>
+    </>
+  );
+
+  return (
+    <div className={className ? `ds-app-shell ${className}` : "ds-app-shell"}>
+      <Stack gap={8} className="ds-app-shell-frame" data-tauri-drag-region={dragSelf}>
+        <Stack
+          as="header"
+          direction="row"
+          gap={8}
+          align="center"
+          className="ds-app-shell-bar"
+          data-tauri-drag-region={dragBar}
+        >
+          {onHome ? (
+            <button type="button" className="ds-app-shell-brand ds-app-shell-home" onClick={onHome}>
+              <Stack as="span" direction="row" gap={8} align="center">
+                {brand}
+              </Stack>
+            </button>
+          ) : (
+            <Stack direction="row" gap={8} align="center" className="ds-app-shell-brand">
+              {brand}
+            </Stack>
+          )}
+          {tools && (
+            <Stack direction="row" gap={8} align="center" className="ds-app-shell-tools">
+              {tools}
+            </Stack>
+          )}
+          {windowActions && (
+            <Stack direction="row" gap={8} className="ds-app-shell-window">
+              {actions.map((action) => (
+                <Button
+                  key={action}
+                  label={(windowActions.labels ?? english)[action]}
+                  icon={action}
+                  iconOnly
+                  size="small"
+                  tone="quiet"
+                  onClick={() => windowActions[action]()}
+                />
+              ))}
+            </Stack>
+          )}
+        </Stack>
+        <Stack direction="row" gap={8} className="ds-app-shell-main" data-tauri-drag-region={dragSelf}>
+          {side && <div className="ds-app-shell-side">{side}</div>}
+          <main className="ds-app-shell-body">{children}</main>
+        </Stack>
+      </Stack>
+    </div>
+  );
+}

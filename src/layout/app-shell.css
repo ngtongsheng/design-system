@@ -1,0 +1,105 @@
+/* Bar, side and body each keep room for a focus ring inside their own box, because a part that scrolls cuts off what
+   leaves it. So the edge is that much smaller, and a gap of 8 with the room on both sides shows as 16. */
+
+/* No specificity, so a class can set another height. */
+:where(.ds-app-shell) {
+  height: 100dvh;
+}
+
+.ds-app-shell {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.ds-app-shell-frame {
+  height: 100%;
+  padding: calc(var(--space-24) - var(--focus-room));
+}
+
+.ds-app-shell-bar {
+  flex: none;
+  justify-content: space-between;
+  padding: var(--focus-room);
+}
+
+/* The name gives way long before the tools do, but the logo and an ellipsis stay. */
+.ds-app-shell-brand {
+  flex: 0 9999 auto;
+  min-width: calc(2 * var(--size-control));
+}
+
+.ds-app-shell-brand svg,
+.ds-app-shell-brand img {
+  flex: none;
+}
+
+.ds-app-shell-name {
+  overflow: hidden;
+  min-width: 0;
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-app-shell-home {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-bar);
+  background: transparent;
+  transition: color var(--motion-press) var(--motion-ease);
+}
+
+.ds-app-shell-home:hover {
+  color: var(--ink-soft);
+}
+
+.ds-app-shell-home:active {
+  color: var(--ink-pressed);
+}
+
+.ds-app-shell-tools {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.ds-app-shell-window {
+  flex: none;
+}
+
+.ds-app-shell-main {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Positioned, so hidden inputs inside scroll with the part and never stretch the document. */
+.ds-app-shell-side,
+.ds-app-shell-body {
+  position: relative;
+  overflow: auto;
+  padding: var(--focus-room);
+  scrollbar-width: thin;
+  scrollbar-color: var(--track-off) transparent;
+}
+
+.ds-app-shell-side {
+  flex: none;
+  width: var(--size-side);
+  max-width: 40%;
+}
+
+.ds-app-shell-body {
+  flex: 1;
+  min-width: 0;
+}
+
+@container (width < 480px) {
+  .ds-app-shell-frame {
+    padding: calc(var(--space-16) - var(--focus-room));
+  }
+
+  /* Rather a second row than controls under the window buttons. */
+  .ds-app-shell-tools {
+    flex-wrap: wrap;
+  }
+}

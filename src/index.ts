@@ -15,6 +15,7 @@ export { TextField } from "./components/text-field.tsx";
 export { Drawing } from "./icons/drawing.tsx";
 export { Icon, type IconName, iconNames } from "./icons/icon.tsx";
 export type { IconSlot } from "./icons/part-icon.tsx";
+export { AppShell, type WindowActions } from "./layout/app-shell.tsx";
 export type { Gap, LayoutElement } from "./layout/gap.ts";
 export { Grid } from "./layout/grid.tsx";
 export { Stack } from "./layout/stack.tsx";
