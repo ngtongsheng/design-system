@@ -119,6 +119,29 @@ describe("lengths", () => {
     ]);
   });
 
+  it("finds one in an object that satisfies the type, and one set on an element", () => {
+    const ts = [
+      'const box = { width: 170, height: "3px" } satisfies CSSProperties;',
+      "box.style.width = 12;",
+      `box.style.height = \`\${size}px\`;`,
+    ].join("\n");
+    expect(findStrays(ts, "a.ts")).toEqual([
+      { line: 1, value: "width: 170" },
+      { line: 1, value: "3px" },
+      { line: 2, value: "width: 12" },
+      { line: 3, value: "px" },
+    ]);
+  });
+
+  it("accepts tokens and unitless values there", () => {
+    const ts = [
+      'const box = { width: "var(--size-control)", opacity: 0.4 } satisfies CSSProperties;',
+      'box.style.width = "50%";',
+      "box.style.zIndex = 3;",
+    ].join("\n");
+    expect(values(ts, "a.ts")).toEqual([]);
+  });
+
   it("accepts percentages, tokens, unitless values and numbers outside a style", () => {
     const tsx = [
       `<span style={{ width: \`\${share * 100}%\`, height: 0, flex: 1, opacity: 0.4, zIndex: 3 }} />`,

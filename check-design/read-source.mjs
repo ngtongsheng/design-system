@@ -2,6 +2,10 @@
 
 const CSS_DECLARATION = /(?<=^|[{};])(\s*)([-\w]+)\s*:([^{};]*)(?=[;}]|$)/g;
 const STYLE_OBJECT = /(?<![\w-])style=\{|:[^=;{}()]*\bCSSProperties\b[^={;]*=\s*\{/g;
+/** The end of `{…} satisfies CSSProperties`, which may also name a type around it, such as a Record. */
+const STYLE_SATISFIES = /(?<=\})\s*(?:as\s+const\s+)?satisfies\s[^:;={}()]*\bCSSProperties\b/g;
+/** `element.style.marginTop = `, and `+=` and its like, but no comparison. */
+const STYLE_ASSIGNMENT = /(?<=\.style\.)([a-zA-Z]+)\s*(?:[-+*/]|\|\||&&|\?\?)?=(?![=>])\s*/g;
 /** A key, or the short form of `{ gap: gap }`. */
 const STYLE_KEY = /(?<=[{,]\s*)([a-zA-Z]+)\s*(?=[:,}])/g;
 
@@ -70,8 +74,8 @@ export function valueEnd(code, start) {
   return code.length;
 }
 
-/** Where what starts at `start` ends: the next unmatched closing bracket, or `separator` outside brackets. */
-function expressionEnd(code, start, separator) {
+/** Where what starts at `start` ends: the next unmatched closing bracket, or one of `separators` outside brackets. */
+function expressionEnd(code, start, separators = "") {
   let depth = 0;
   for (let at = start; at < code.length; at++) {
     const char = code[at];
@@ -79,7 +83,7 @@ function expressionEnd(code, start, separator) {
     else if (char === "}" || char === ")" || char === "]") {
       if (depth === 0) return at;
       depth -= 1;
-    } else if (depth === 0 && char === separator) return at;
+    } else if (depth === 0 && separators.includes(char)) return at;
   }
   return code.length;
 }
@@ -119,34 +123,49 @@ export function cssDeclarations({ code, bare }) {
   });
 }
 
-/** Whether the innermost bracket around `index` is a brace, so that a name there is a key and not an argument. */
-function insideBraces(code, index) {
+/** The bracket that is open at `index`, or -1. */
+function openBracket(code, index) {
   let depth = 0;
   for (let at = index - 1; at >= 0; at--) {
     const char = code[at];
     if (char === "}" || char === ")" || char === "]") depth += 1;
     else if (char === "{" || char === "(" || char === "[") {
-      if (depth === 0) return char === "{";
+      if (depth === 0) return at;
       depth -= 1;
     }
   }
-  return false;
+  return -1;
 }
 
-/** Every `key: value` of the style objects in a script, nested ones too. */
-export function styleEntries({ code, bare }) {
-  const found = [];
-  for (const { 0: opening, index } of bare.matchAll(STYLE_OBJECT)) {
+/** Whether the innermost bracket around `index` is a brace, so that a name there is a key and not an argument. */
+const insideBraces = (code, index) => code[openBracket(code, index)] === "{";
+
+/** Where each style object of a script starts and ends. */
+function styleObjects(bare) {
+  const typed = [...bare.matchAll(STYLE_OBJECT)].map(({ 0: opening, index }) => {
     const inside = index + opening.length;
     // An attribute holds an expression with the object in it; after a type the brace is the object's own.
-    const from = opening.startsWith("style") ? inside : inside - 1;
-    const block = bare.slice(from, expressionEnd(bare, inside));
+    return { from: opening.startsWith("style") ? inside : inside - 1, to: expressionEnd(bare, inside) };
+  });
+  const satisfying = [...bare.matchAll(STYLE_SATISFIES)].map(({ index }) => ({
+    from: openBracket(bare, index - 1),
+    to: index - 1,
+  }));
+  return [...typed, ...satisfying.filter(({ from }) => from >= 0)];
+}
+
+/** Every `key: value` of the style objects in a script, nested ones too, and every `element.style.key = value`. */
+export function styleEntries({ code, bare }) {
+  // By place, because one object can be inside another or say its type twice.
+  const found = new Map();
+  for (const { from, to } of styleObjects(bare)) {
+    const block = bare.slice(from, to);
     for (const match of block.matchAll(STYLE_KEY)) {
       if (!insideBraces(block, match.index)) continue;
       const after = match.index + match[0].length;
       const start = block[after] === ":" ? after + 1 : match.index;
       const end = expressionEnd(block, start, ",");
-      found.push({
+      found.set(from + match.index, {
         index: from + match.index,
         key: match[1],
         value: block.slice(start, end).trim(),
@@ -154,5 +173,10 @@ export function styleEntries({ code, bare }) {
       });
     }
   }
-  return found;
+  for (const { 0: target, 1: key, index } of bare.matchAll(STYLE_ASSIGNMENT)) {
+    const start = index + target.length;
+    const end = expressionEnd(bare, start, ",;");
+    found.set(index, { index, key, value: bare.slice(start, end).trim(), written: code.slice(start, end).trim() });
+  }
+  return [...found.values()];
 }

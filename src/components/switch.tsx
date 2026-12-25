@@ -6,7 +6,7 @@ type SwitchProps = {
   label: string;
   on: boolean;
   onFlip: () => void;
-  size?: "small";
+  size?: "small" | undefined;
   busy?: boolean;
   disabled?: boolean;
 };

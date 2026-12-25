@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type Ref, useLayoutEffect, useRef, useState } from "react";
+import { type KeyboardEvent, type Ref, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../icons/icon.tsx";
 import { type IconSlot, PartIcon } from "../icons/part-icon.tsx";
 import { Stack } from "../layout/stack.tsx";
@@ -20,11 +20,9 @@ type MenuLookProps<Id extends string | number> = {
   label: string;
   options: readonly MenuOption<Id>[];
   /** The current choice. Without it the options are actions behind a More button. */
-  value?: Id;
+  value?: Id | undefined;
   tone?: "quiet" | "white";
-  size?: "small";
-  /** Where the list stands under its button. It moves when the window would cut it off. */
-  align?: "center" | "start";
+  size?: "small" | undefined;
   /** Fills the width it is given. */
   wide?: boolean;
   disabled?: boolean;
@@ -34,7 +32,7 @@ type MenuSurfaceProps<Id extends string | number> = MenuLookProps<Id> & {
   /** A picture of the open menu: it takes its room and cannot be used. */
   pinned?: boolean;
   opened?: boolean;
-  place?: MenuPlace;
+  place?: MenuPlace | undefined;
   root?: Ref<HTMLDivElement>;
   trigger?: Ref<HTMLButtonElement>;
   onPress?: () => void;
@@ -49,12 +47,11 @@ export function MenuSurface<Id extends string | number>({
   value,
   tone = "quiet",
   size,
-  align = "center",
   wide = false,
   disabled = false,
   pinned = false,
   opened = pinned,
-  place = { side: "down", align },
+  place,
   root,
   trigger,
   onPress,
@@ -68,8 +65,7 @@ export function MenuSurface<Id extends string | number>({
       ref={root}
       className="ds-menu"
       data-small={size === "small" || undefined}
-      data-side={place.side}
-      data-align={place.align}
+      data-side={place?.side}
       data-wide={wide || undefined}
       data-pinned={pinned || undefined}
       inert={pinned}
@@ -98,7 +94,10 @@ export function MenuSurface<Id extends string | number>({
             aria-label={label}
             // A press beside the rows keeps the focus, and so the keys, in the menu.
             tabIndex={-1}
+            // In the top layer, where no scrolling parent cuts it off. Manual, because Menu decides what closes it.
+            popover={pinned ? undefined : "manual"}
             className="ds-menu-list"
+            style={place && { top: place.top, left: place.left, width: place.width }}
             onKeyDown={onKeyDown}
           >
             {options.map((option) => (
@@ -126,30 +125,53 @@ export function MenuSurface<Id extends string | number>({
   );
 }
 
-type MenuProps<Id extends string | number> = MenuLookProps<Id> & { onPick: (id: Id) => void };
+type MenuProps<Id extends string | number> = MenuLookProps<Id> & {
+  /** Where the list stands under its button. It moves when the window would cut it off. */
+  align?: "center" | "start";
+  onPick: (id: Id) => void;
+};
+
+/** The box of the button without the motion of a hover or a press, which moves and scales it. */
+function restingBox(button: HTMLElement) {
+  // Only the button gives its row a height, and a scale keeps the middle.
+  const { top, bottom } = (button.parentElement ?? button).getBoundingClientRect();
+  const { left, right } = button.getBoundingClientRect();
+  const middle = (left + right) / 2;
+  const width = Number.parseFloat(getComputedStyle(button).width);
+  return { top, bottom, left: middle - width / 2, right: middle + width / 2 };
+}
 
 /** With a `value` it is a choice, without one a list of actions. */
-export function Menu<Id extends string | number>({ onPick, align = "center", ...look }: MenuProps<Id>) {
+export function Menu<Id extends string | number>({ onPick, align = "center", wide = false, ...look }: MenuProps<Id>) {
   const [opened, setOpened] = useState(false);
-  const [place, setPlace] = useState<MenuPlace>({ side: "down", align });
+  const [place, setPlace] = useState<MenuPlace>();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     const list = root.current?.querySelector<HTMLElement>(".ds-menu-list");
     if (!opened || !list || !trigger.current) return;
+    // Before the focus moves in: a list that is not shown cannot take it.
+    list.togglePopover(true);
+    const button = restingBox(trigger.current);
     const { clientWidth, clientHeight } = document.documentElement;
     setPlace(
       menuPlace(
-        trigger.current.getBoundingClientRect(),
+        button,
         // Not its rectangle, which the opening motion moves.
-        { width: list.offsetWidth, height: list.offsetHeight },
+        { width: wide ? button.right - button.left : list.offsetWidth, height: list.offsetHeight },
         { width: clientWidth, height: clientHeight },
         Number.parseFloat(getComputedStyle(list).getPropertyValue("--space-8")),
         align,
       ),
     );
-  }, [opened, align]);
+  }, [opened, align, wide]);
+
+  // The list has fixed coordinates, so it cannot follow its button.
+  const closeOnScroll = useEffectEvent((event: Event) => {
+    if (event.target instanceof Node && event.target.contains(trigger.current)) close();
+  });
+  const closeOnResize = useEffectEvent(() => close());
 
   useLayoutEffect(() => {
     if (!opened) return;
@@ -162,8 +184,17 @@ export function Menu<Id extends string | number>({ onPick, align = "center", ...
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !root.current?.contains(event.target)) setOpened(false);
     };
+    const onScroll = (event: Event) => closeOnScroll(event);
+    const onResize = () => closeOnResize();
     document.addEventListener("pointerdown", closeOutside);
-    return () => document.removeEventListener("pointerdown", closeOutside);
+    // A scroll does not bubble.
+    document.addEventListener("scroll", onScroll, true);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("resize", onResize);
+    };
   }, [opened]);
 
   function close() {
@@ -193,6 +224,7 @@ export function Menu<Id extends string | number>({ onPick, align = "center", ...
   return (
     <MenuSurface
       {...look}
+      wide={wide}
       opened={opened}
       place={place}
       root={root}

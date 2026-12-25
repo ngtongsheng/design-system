@@ -8,7 +8,7 @@ export type BadgeTone = "ready" | "waiting" | "working" | "done" | "failed";
 type BadgeProps = {
   tone: BadgeTone;
   /** `hue` darkens the mark on a ground of the tone's hue; `grey` puts the hue in the mark. */
-  dot?: "hue" | "grey";
+  dot?: "hue" | "grey" | undefined;
   /** Plain white, for a block of a hue. */
   white?: boolean;
   /** One width for every badge of a list. */

@@ -37,6 +37,6 @@ export const iconNames = Object.keys(paths) as IconName[];
 /** Only play and pause are filled; every other drawing is a 2px line. */
 const filled: IconName[] = ["play", "pause"];
 
-export function Icon({ name, size }: { name: IconName; size?: number }) {
+export function Icon({ name, size }: { name: IconName; size?: number | undefined }) {
   return <Drawing path={paths[name]} size={size} filled={filled.includes(name)} />;
 }

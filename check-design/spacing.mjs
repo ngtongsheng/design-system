@@ -8,6 +8,8 @@ const STYLE_MARGIN = /^margin(?:Top|Right|Bottom|Left|(?:Block|Inline)(?:Start|E
 const STYLE_GAP = /^(?:gap|rowGap|columnGap|gridGap|gridRowGap|gridColumnGap)$/;
 /** `0` clears the browser's margin and `auto` places a thing; neither puts a chosen space between two. */
 const ZERO_OR_AUTO = /^(?:auto|[-+]?(?:0+(?:\.0*)?|\.0+)(?:[a-z]+|%)?)$/i;
+/** Leaves a style out, or clears it: `element.style.gap = ""`. */
+const NO_VALUE = /^(?:undefined|(["'`])\1)$/;
 
 const NAMED_GAP = "(?:dots-tight|dots|segments|menu-rows)";
 const NAMED_GAP_VALUE = new RegExp(`^${NAMED_GAP}$`);
@@ -39,13 +41,15 @@ function scriptAddsNoSpace(written) {
   const values = choice < 0 ? [written] : written.slice(choice + 1).split(":");
   return values.every((value) => {
     const text = value.trim();
-    return text === "undefined" || addsNoSpace(text.replace(/^(["'`])(.*)\1$/, "$2"));
+    return NO_VALUE.test(text) || addsNoSpace(text.replace(/^(["'`])(.*)\1$/, "$2"));
   });
 }
 
 export function scriptSpacing(script) {
   return styleEntries(script)
-    .filter(({ key, written }) => STYLE_GAP.test(key) || (STYLE_MARGIN.test(key) && !scriptAddsNoSpace(written)))
+    .filter(({ key, written }) =>
+      STYLE_GAP.test(key) ? !NO_VALUE.test(written) : STYLE_MARGIN.test(key) && !scriptAddsNoSpace(written),
+    )
     .map(({ index, key, written }) => ({ index, value: instead(`${key}: ${written}`) }));
 }
 

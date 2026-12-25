@@ -1,7 +1,7 @@
 type DrawingProps = {
   /** On a 24 by 24 grid. */
   path: string;
-  size?: number;
+  size?: number | undefined;
   /** A solid shape instead of a 2px line. */
   filled?: boolean;
 };

@@ -3,7 +3,6 @@
   --menu-width: 176px;
   --menu-from: var(--menu-rise);
 
-  position: relative;
   flex: none;
 }
 
@@ -23,14 +22,16 @@
   transform: rotate(180deg);
 }
 
-/* Out of the flow, so opening it moves nothing. */
+/* Out of the flow, so opening it moves nothing. Menu sets where it stands; the resets undo the browser's popover. */
 .ds-menu-list {
-  position: absolute;
-  top: calc(100% + var(--space-8));
-  left: calc(50% - var(--menu-width) / 2);
-  z-index: 4;
+  position: fixed;
+  inset: auto;
   width: var(--menu-width);
+  max-height: 100%;
+  margin: 0;
   padding: 4px;
+  overflow: auto;
+  border: 0;
   border-radius: var(--radius-group);
   background: var(--surface);
   color: var(--ink);
@@ -38,32 +39,19 @@
   animation: ds-menu-pop var(--motion-pop) var(--motion-ease);
 }
 
-.ds-menu[data-align="start"] .ds-menu-list {
-  left: 0;
-}
-
-.ds-menu[data-align="end"] .ds-menu-list {
-  right: 0;
-  left: auto;
-}
-
 .ds-menu[data-side="up"] {
   --menu-from: calc(-1 * var(--menu-rise));
 }
 
-.ds-menu[data-side="up"] .ds-menu-list {
-  top: auto;
-  bottom: calc(100% + var(--space-8));
-}
-
-.ds-menu[data-wide] .ds-menu-list {
-  left: 0;
-  width: 100%;
-}
-
+/* In the flow, but its shadow still falls on what is around it. */
 .ds-menu[data-pinned] .ds-menu-list {
   position: static;
+  z-index: 1;
   animation: none;
+}
+
+.ds-menu[data-pinned][data-wide] .ds-menu-list {
+  width: 100%;
 }
 
 .ds-menu-item {

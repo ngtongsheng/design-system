@@ -9,12 +9,12 @@ export type ButtonTone = "black" | "quiet" | "danger" | "white";
 type ButtonProps = Omit<ComponentProps<"button">, "children"> & {
   label: string;
   tone?: ButtonTone;
-  size?: "small";
+  size?: "small" | undefined;
   /** Fills the width it is given. */
   wide?: boolean;
   busy?: boolean;
-  icon?: IconSlot;
-  iconAfter?: IconSlot;
+  icon?: IconSlot | undefined;
+  iconAfter?: IconSlot | undefined;
   /** The icon stands alone and the label is its name. */
   iconOnly?: boolean;
 };

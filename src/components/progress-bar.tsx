@@ -6,7 +6,7 @@ type ProgressBarProps = {
   tone?: "working" | "done" | "failed" | "saving";
   /** From 0 to 1. Absent when the length is unknown. */
   value?: number;
-  size?: "small";
+  size?: "small" | undefined;
 };
 
 export function ProgressBar({ label, tone = "working", value, size }: ProgressBarProps) {

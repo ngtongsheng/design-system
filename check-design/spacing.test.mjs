@@ -96,9 +96,63 @@ describe("margin and gap in a style object", () => {
     expect(written(scriptSpacing(readScript(source)))).toEqual(["gap: gap", "margin: 4", "gap: 8", "marginTop: 8"]);
   });
 
+  it("finds them in an object that satisfies the type, once", () => {
+    const source = [
+      "const a = <i style={{ margin: 4 } satisfies CSSProperties} />;",
+      "const b = { gap: 8 } satisfies CSSProperties;",
+      "const c = { row: { marginTop: 8 } } as const satisfies Record<string, CSSProperties>;",
+      "const d = { row: { marginLeft: 2 } satisfies CSSProperties } satisfies Record<string, CSSProperties>;",
+    ].join("\n");
+    expect(written(scriptSpacing(readScript(source)))).toEqual([
+      "margin: 4",
+      "gap: 8",
+      "marginTop: 8",
+      "marginLeft: 2",
+    ]);
+  });
+
+  it("accepts resets there, and objects that satisfy another type", () => {
+    const source = [
+      'const a = { margin: "0 auto", color: ink } satisfies CSSProperties;',
+      "const b = { gap: 8 } satisfies Layout;",
+      "const c = { gap: 8 }; const d = { margin: 0 } satisfies CSSProperties;",
+    ].join("\n");
+    expect(scriptSpacing(readScript(source))).toEqual([]);
+  });
+
   it("leaves props and other objects alone", () => {
     const source = "<Stack gap={8} />; const gap = 8; const box = { gap: 8, margin: 4 };";
     expect(scriptSpacing(readScript(source))).toEqual([]);
+  });
+});
+
+describe("margin and gap set on an element", () => {
+  const inScript = (source) => written(scriptSpacing(readScript(source)));
+
+  it("finds each assignment", () => {
+    const source = [
+      'row.style.marginTop = "8px";',
+      'ref.current!.style.gap = "var(--space-8)";',
+      "const open = () => (row.style.marginLeft = wide ? size : 0);",
+      'row.style.margin += "8px", next();',
+    ].join("\n");
+    expect(inScript(source)).toEqual([
+      'marginTop: "8px"',
+      'gap: "var(--space-8)"',
+      "marginLeft: wide ? size : 0",
+      'margin: "8px"',
+    ]);
+  });
+
+  it("accepts resets, clearing, comparisons and other objects", () => {
+    const source = [
+      'row.style.marginTop = "0";',
+      'row.style.margin = wide ? "auto" : "";',
+      'row.style.gap = "";',
+      'if (row.style.marginTop === "8px" || row.style.gap == gap) stop();',
+      "layout.gap = 8;",
+    ].join("\n");
+    expect(inScript(source)).toEqual([]);
   });
 });
 
