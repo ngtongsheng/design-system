@@ -1,7 +1,7 @@
 # design-system
 
 Design tokens, React primitives, a design check and a blog guide shared by my apps. Plain CSS with tokens, light only.
-The library ships as source: there is no npm package and no build step for users.
+The library ships as source: there is no npm package, and the library has no build step of its own.
 
 ## Install
 ```sh
@@ -10,14 +10,86 @@ pnpm add github:ngtongsheng/design-system#v<x.y.z>
 `v<x.y.z>` is a release tag of this repo.
 
 ## Use
-Import the tokens once, at the root of the app's styles, then use the custom properties instead of raw values:
+Import the base styles once, where the app starts. They bring the tokens, the font and the page defaults the parts
+count on:
 
-```css
-@import "@ngtongsheng/design-system/src/tokens/tokens.css";
+```ts
+import "@ngtongsheng/design-system/base.css";
 ```
 
-All tokens are in [`src/tokens/tokens.css`](src/tokens/tokens.css). The app's bundler must compile TSX from a
-dependency, as Vite does.
+A stylesheet then uses the custom properties instead of raw values. All of them are in
+[`src/tokens/tokens.css`](src/tokens/tokens.css), also exported on its own as
+`@ngtongsheng/design-system/tokens.css`.
+
+`AppShell` frames the app: a bar, an optional side and the body. A Tauri app passes `windowActions`, which adds the
+window buttons and the places that drag the window. Leave it out in a browser.
+
+```tsx
+import { AppShell, Button, Card, Stack, type WindowActions } from "@ngtongsheng/design-system";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+
+const windowActions: WindowActions = {
+  minimise: () => getCurrentWindow().minimize(),
+  maximise: () => getCurrentWindow().toggleMaximize(),
+  close: () => getCurrentWindow().close(),
+};
+
+export function App() {
+  return (
+    <AppShell name="Seed shelf" windowActions={windowActions} tools={<Button label="New packet" icon="plus" size="small" />}>
+      <Stack gap={24}>
+        <Card title="Lantern beans" hint="Sown 3 March">
+          The body is the app's own.
+        </Card>
+      </Stack>
+    </AppShell>
+  );
+}
+```
+
+The Tauri window then needs `"decorations": false` and four permissions: `core:window:allow-close`,
+`core:window:allow-minimize`, `core:window:allow-toggle-maximize` and `core:window:allow-start-dragging`. Put a
+`Dialog` in the body: in the bar, a press on its text drags the window.
+
+Space between things comes from the `gap` of `Stack` and `Grid` (8, 16 or 24), not from margins. Every part and its
+props are exported by [`src/index.ts`](src/index.ts); the types are the reference.
+
+## App settings
+The library ships as TSX source, so the app compiles it. It needs React 19.3 and, in the app's `tsconfig`:
+
+| Setting | Value |
+|---|---|
+| `jsx` | `"react-jsx"` |
+| `moduleResolution` | `"bundler"` |
+| `allowImportingTsExtensions` | `true`, which also needs `noEmit` |
+| `types` | includes `"vite/client"`, for the CSS imports |
+
+Vite and Vitest need no setting. An app whose content security policy allows no `data:` URLs sets
+`build.assetsInlineLimit: 0`. A small app with all of this is in [`test/fixtures/app`](test/fixtures/app).
+
+## Check the app
+```sh
+pnpm exec check-design src
+```
+It expects the app's own parts in `src/design/`, each with a CSS file and `ui-` classes, and its own values in
+`src/design/tokens.css`. It reports, by file and line:
+
+- margins other than `0` and `auto`, and a `gap` written by hand
+- colours outside `tokens.css`; in screens also fonts, sizes and plain form controls
+- selectors on the library's `ds-` classes, and tokens that nothing declares
+
+There are no ignore comments: a value that is needed becomes a token. It exits 0 with nothing found, 1 with findings
+and 2 for a wrong call.
+
+## Own icons
+An icon only one app needs stays in that app. `Drawing` draws its path like the shared ones, and every `icon` prop
+takes the element:
+
+```tsx
+const sprout = <Drawing path="M12 21v-9M12 12C12 8 9 6 4 6c0 4 3 6 8 6" size={16} />;
+
+<Button label="Sow" icon={sprout} />;
+```
 
 ## Contributing
 - A shared component is used by two or more apps. A part that only one app uses stays in that app.
@@ -34,5 +106,6 @@ dependency, as Vite does.
 | `pnpm check` | Lint and format check |
 | `pnpm typecheck` | Type check |
 | `pnpm test` | Tests |
+| `bash scripts/smoke.sh [spec]` | Installs the library in a clean app and checks it there. Needs the network |
 
 `bash scripts/check.sh` runs all checks.

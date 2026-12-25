@@ -1,0 +1,11 @@
+@import "./tokens.css";
+
+/* The mark and the words of one seed packet. */
+.ui-packet-label-mark {
+  display: grid;
+  place-items: center;
+  width: var(--packet-label-mark);
+  height: var(--packet-label-mark);
+  border-radius: 50%;
+  background: var(--page);
+}
