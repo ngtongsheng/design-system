@@ -1,0 +1,18 @@
+# Written by Copier. Do not edit by hand; change an answer with `copier update -d name=value`.
+_commit: v1.2.0
+_src_path: gh:ngtongsheng/project-template
+app: false
+audience: personal
+ci_os: ubuntu-latest
+ci_tag_os: []
+copyright_holder: Tong Sheng Ng
+copyright_year: 2026
+default_branch: main
+languages:
+- node
+licence: mit
+node_dir: .
+project_name: design-system
+summary: Design tokens, React primitives, a design check and a blog guide shared by
+    my apps.
+visibility: public
