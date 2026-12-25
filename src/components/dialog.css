@@ -54,6 +54,11 @@
   transform: none;
 }
 
+/* It holds the focus only until the first Tab. */
+.ds-dialog-window:focus-visible {
+  outline: none;
+}
+
 @starting-style {
   .ds-dialog-window[open] {
     opacity: 0;

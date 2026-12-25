@@ -1,37 +1,30 @@
-import { type ReactNode, type Ref, useId } from "react";
+import { type ReactNode, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
 import { Stack } from "../layout/stack.tsx";
 import type { Hue } from "./hue.ts";
 import "./dialog.css";
 import "./hue.css";
 
-type DialogProps = {
+type DialogSurfaceProps = {
   title: string;
+  titleId?: string;
   /** Sits close under the title. */
-  detail?: ReactNode;
+  hint?: ReactNode;
   /** The safe answer first, the act last. */
   answers: ReactNode;
   hue?: Hue;
-  narrow?: boolean;
+  size?: "narrow";
   children?: ReactNode;
 };
 
 /** The surface of a dialog, without the window behind it. */
-export function DialogSurface({
-  title,
-  titleId,
-  detail,
-  answers,
-  hue,
-  narrow = false,
-  children,
-}: DialogProps & { titleId?: string }) {
+export function DialogSurface({ title, titleId, hint, answers, hue, size, children }: DialogSurfaceProps) {
   return (
-    <Stack gap={16} className="ds-dialog" data-hue={hue} data-narrow={narrow || undefined}>
+    <Stack gap={16} className="ds-dialog" data-hue={hue} data-narrow={size === "narrow" || undefined}>
       <Stack gap={8}>
         <b id={titleId} className="ds-dialog-title">
           {title}
         </b>
-        {detail}
+        {hint}
       </Stack>
       {children}
       <Stack direction="row" gap={8} className="ds-dialog-answers">
@@ -41,11 +34,62 @@ export function DialogSurface({
   );
 }
 
-/** Opens with `showModal()` on its ref. The browser keeps focus inside and closes it on Esc. */
-export function Dialog({ ref, ...surface }: DialogProps & { ref: Ref<HTMLDialogElement> }) {
+type DialogProps = Omit<DialogSurfaceProps, "titleId"> & {
+  /** Escape. The dialog stays until the app closes it. */
+  onClose: () => void;
+  /** Escape does nothing, for work that closing would not stop. */
+  locked?: boolean;
+  /** Mounting opens it. Kept mounted, turning this off plays the closing motion. */
+  open?: boolean;
+};
+
+/** Oldest first: Escape belongs to the last one. */
+const openDialogs: HTMLDialogElement[] = [];
+
+/** A modal window. The rest of the app is inert while it is open, and whatever had the focus gets it back. */
+export function Dialog({ onClose, locked = false, open = true, ...surface }: DialogProps) {
   const titleId = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+    if (openDialogs.at(-1) !== dialog.current) return;
+    event.preventDefault();
+    // A key held down asks once.
+    if (!locked && !event.repeat) onClose();
+  });
+
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!open || !element) return;
+    element.showModal();
+    // Not on a button: a ring there would be the first thing seen.
+    element.focus({ preventScroll: true });
+    openDialogs.push(element);
+    // On the document, because the focus is on the body after a focused button goes away.
+    const listener = (event: KeyboardEvent) => onKeyDown(event);
+    document.addEventListener("keydown", listener);
+    return () => {
+      document.removeEventListener("keydown", listener);
+      openDialogs.splice(openDialogs.indexOf(element), 1);
+      // Closing while still in the page is what hands the focus back.
+      element.close();
+    };
+  }, [open]);
+
   return (
-    <dialog ref={ref} className="ds-dialog-window" aria-labelledby={titleId}>
+    <dialog
+      ref={dialog}
+      className="ds-dialog-window"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      // No answer can be pressed again while it fades out.
+      inert={!open}
+      // The browser would close it on a second Escape, whatever the app decides.
+      closedby="none"
+      // For a browser that does not know `closedby`.
+      onCancel={(event) => event.preventDefault()}
+    >
       <DialogSurface {...surface} titleId={titleId} />
     </dialog>
   );

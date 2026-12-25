@@ -1,22 +1,34 @@
-import { Menu, type MenuItem } from "../../components/menu.tsx";
+import { type MenuOption, MenuSurface } from "../../components/menu.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveMenu } from "./parts/live.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
 
-const orders: MenuItem[] = [{ name: "Newest" }, { name: "Oldest" }, { name: "Name" }];
-const views: MenuItem[] = [
-  { name: "List", icon: "list" },
-  { name: "Grid", icon: "grid" },
+const orders: MenuOption[] = [
+  { id: "newest", label: "Newest" },
+  { id: "oldest", label: "Oldest" },
+  { id: "name", label: "Name" },
 ];
-const actions: MenuItem[] = [
-  { name: "Rename", icon: "edit" },
-  { name: "Copy", icon: "copy" },
-  { name: "Delete", icon: "trash", danger: true },
+const views: MenuOption[] = [
+  { id: "list", label: "List", icon: "list" },
+  { id: "grid", label: "Grid", icon: "grid" },
+];
+const actions: MenuOption[] = [
+  { id: "rename", label: "Rename", icon: "edit" },
+  { id: "copy", label: "Copy", icon: "copy" },
+  { id: "delete", label: "Delete", icon: "trash", danger: true },
 ];
 
-const sizes = (state: { disabled?: boolean; pinned?: boolean }) => [
-  <Menu key="normal" items={orders} defaultChosen="Newest" {...state} />,
-  <Menu key="small" items={orders} defaultChosen="Newest" small {...state} />,
+const order = { label: "Order", options: orders };
+const more = { label: "More", options: actions };
+
+const closed = (disabled: boolean) => [
+  <LiveMenu key="normal" {...order} start="newest" disabled={disabled} />,
+  <LiveMenu key="small" {...order} start="newest" size="small" disabled={disabled} />,
+];
+const open = [
+  <MenuSurface key="normal" {...order} value="newest" pinned />,
+  <MenuSurface key="small" {...order} value="newest" size="small" pinned />,
 ];
 
 export function MenuPage() {
@@ -26,50 +38,50 @@ export function MenuPage() {
         align="start"
         columns={["Normal", "Small"]}
         rows={[
-          { name: "Closed", cells: sizes({}) },
-          { name: "Open", cells: sizes({ pinned: true }) },
-          { name: "Disabled", cells: sizes({ disabled: true }) },
+          { name: "Closed", cells: closed(false) },
+          { name: "Open", cells: open },
+          { name: "Disabled", cells: closed(true) },
         ]}
       />
       <Section title="With icons">
         <Stack direction="row" gap={24} className="stage">
-          <Menu items={views} defaultChosen="List" pinned />
+          <MenuSurface label="View" options={views} value="list" pinned />
         </Stack>
       </Section>
       <Section title="Actions">
         <Stack direction="row" gap={24} className="stage">
-          <Menu items={actions} pinned />
+          <MenuSurface {...more} pinned />
         </Stack>
       </Section>
       <Section title="Width">
         <Pair>
           <Sample name="Fit to content">
-            <Menu items={orders} defaultChosen="Newest" align="start" />
+            <LiveMenu {...order} start="newest" align="start" />
           </Sample>
           <Sample name="Fit to width">
-            <Menu items={orders} defaultChosen="Newest" wide />
+            <LiveMenu {...order} start="newest" wide />
           </Sample>
         </Pair>
       </Section>
       <Section title="Motion">
         <Stack direction="row" gap={16} className="stage">
-          <Menu items={orders} defaultChosen="Newest" />
-          <Menu items={actions} />
+          <LiveMenu {...order} start="newest" />
+          <LiveMenu {...more} />
         </Stack>
       </Section>
       <Section title="On colour">
         <Pair>
           <OnHue hue="yellow">
-            <Menu items={orders} defaultChosen="Newest" tone="white" />
+            <LiveMenu {...order} start="newest" tone="white" />
           </OnHue>
           <OnHue hue="green">
-            <Menu items={actions} tone="white" />
+            <LiveMenu {...more} tone="white" />
           </OnHue>
           <OnHue hue="blue">
-            <Menu items={orders} defaultChosen="Newest" tone="white" small />
+            <LiveMenu {...order} start="newest" tone="white" size="small" />
           </OnHue>
           <OnHue hue="coral">
-            <Menu items={actions} tone="white" small />
+            <LiveMenu {...more} tone="white" size="small" />
           </OnHue>
         </Pair>
       </Section>

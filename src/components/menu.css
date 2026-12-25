@@ -1,6 +1,7 @@
 .ds-menu {
   --menu-item: 36px;
   --menu-width: 176px;
+  --menu-from: var(--menu-rise);
 
   position: relative;
   flex: none;
@@ -41,6 +42,20 @@
   left: 0;
 }
 
+.ds-menu[data-align="end"] .ds-menu-list {
+  right: 0;
+  left: auto;
+}
+
+.ds-menu[data-side="up"] {
+  --menu-from: calc(-1 * var(--menu-rise));
+}
+
+.ds-menu[data-side="up"] .ds-menu-list {
+  top: auto;
+  bottom: calc(100% + var(--space-8));
+}
+
 .ds-menu[data-wide] .ds-menu-list {
   left: 0;
   width: 100%;
@@ -75,6 +90,11 @@
   color: var(--danger);
 }
 
+.ds-menu-item:disabled {
+  background: transparent;
+  color: var(--ink-disabled);
+}
+
 .ds-menu-item-name {
   flex: 1;
 }
@@ -82,6 +102,6 @@
 @keyframes ds-menu-pop {
   from {
     opacity: 0;
-    transform: translateY(var(--menu-rise));
+    transform: translateY(var(--menu-from));
   }
 }

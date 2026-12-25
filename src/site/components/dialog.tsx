@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useState } from "react";
 import { Button } from "../../components/button.tsx";
 import { Dialog, DialogSurface } from "../../components/dialog.tsx";
 import { TextField } from "../../components/text-field.tsx";
@@ -7,7 +7,7 @@ import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import "./dialog.css";
 
-const confirm = { title: "Delete this item?", detail: <p>Its files are removed.</p> };
+const confirm = { title: "Delete this item?", hint: <p>Its files are removed.</p> };
 
 function Quality({ name, detail }: { name: string; detail: string }) {
   return (
@@ -21,14 +21,15 @@ function Quality({ name, detail }: { name: string; detail: string }) {
 }
 
 function LiveDialog() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const close = () => dialog.current?.close();
+  const [shown, setShown] = useState(false);
+  const close = () => setShown(false);
   return (
     <Stack direction="row" gap={24} className="stage">
-      <Button label="Open dialog" onClick={() => dialog.current?.showModal()} />
+      <Button label="Open dialog" onClick={() => setShown(true)} />
       <Dialog
-        ref={dialog}
         {...confirm}
+        open={shown}
+        onClose={close}
         answers={
           <>
             <Button label="Keep" tone="quiet" onClick={close} />
@@ -74,7 +75,7 @@ export function DialogPage() {
           <DialogSurface
             title="Choose a quality"
             hue="yellow"
-            detail={
+            hint={
               <Grid min={120} gap={8}>
                 <Quality name="Fast" detail="Ready in a minute" />
                 <Quality name="Best" detail="Takes longer" />
@@ -88,7 +89,7 @@ export function DialogPage() {
         <Stack direction="row" gap={24} className="stage scrim-stage">
           <DialogSurface
             {...confirm}
-            narrow
+            size="narrow"
             answers={
               <>
                 <Button label="Keep" tone="quiet" wide />
