@@ -1,10 +1,19 @@
+/* Its three parts each keep room for a focus ring, because the body scrolls and cuts off what leaves it. So the edge
+   is that much smaller, and a gap of 8 with the room on both sides shows as 16. */
 .ds-dialog {
   width: 100%;
   max-width: 380px;
-  padding: var(--space-16);
+  max-height: 100%;
+  /* Only for a window too low for the title and the answers alone. */
+  overflow: auto;
+  padding: calc(var(--space-16) - var(--focus-room));
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-float);
   text-align: left;
+}
+
+.ds-dialog > * {
+  padding: var(--focus-room);
 }
 
 .ds-dialog:not([data-hue]) {
@@ -15,9 +24,32 @@
   max-width: 280px;
 }
 
+.ds-dialog[data-wide] {
+  max-width: 620px;
+}
+
 .ds-dialog-title {
+  overflow-wrap: anywhere;
   font-size: var(--text-title);
   line-height: var(--leading-heading);
+}
+
+.ds-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  /* A row that gets the focus stops short of the edge, so its ring stays whole. */
+  scroll-padding: var(--focus-room);
+  scrollbar-width: thin;
+  scrollbar-color: var(--track-off) transparent;
+}
+
+/* They scroll; none is squeezed to fit, whatever its own class says. */
+.ds-dialog > .ds-dialog-body > * {
+  flex-shrink: 0;
+}
+
+.ds-dialog-body:empty {
+  display: none;
 }
 
 .ds-dialog-answers {
@@ -32,8 +64,10 @@
 .ds-dialog-window {
   position: fixed;
   inset: 0;
+  flex-direction: column;
   width: min(380px, 100% - 2 * var(--space-16));
   height: fit-content;
+  max-height: calc(100% - 2 * var(--space-24));
   margin: auto;
   padding: 0;
   overflow: visible;
@@ -49,7 +83,13 @@
     display var(--motion-dialog) allow-discrete;
 }
 
+.ds-dialog-window[data-wide] {
+  width: min(620px, 100% - 2 * var(--space-16));
+}
+
+/* A column, so the surface gives way to the height of the window. */
 .ds-dialog-window[open] {
+  display: flex;
   opacity: 1;
   transform: none;
 }

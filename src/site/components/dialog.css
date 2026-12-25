@@ -2,6 +2,11 @@
   background: var(--scrim);
 }
 
+/* Lower than its dialog, so the content scrolls. */
+.low-stage {
+  height: 420px;
+}
+
 .quality-option {
   padding: var(--space-16);
   border: 0;

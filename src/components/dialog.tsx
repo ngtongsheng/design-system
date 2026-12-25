@@ -12,21 +12,30 @@ type DialogSurfaceProps = {
   /** The safe answer first, the act last. */
   answers: ReactNode;
   hue?: Hue;
-  size?: "narrow";
+  size?: "narrow" | "wide";
+  /** Scrolls when the window is too low for the whole dialog; the title and the answers stay. */
   children?: ReactNode;
 };
 
 /** The surface of a dialog, without the window behind it. */
 export function DialogSurface({ title, titleId, hint, answers, hue, size, children }: DialogSurfaceProps) {
   return (
-    <Stack gap={16} className="ds-dialog" data-hue={hue} data-narrow={size === "narrow" || undefined}>
+    <Stack
+      gap={8}
+      className="ds-dialog"
+      data-hue={hue}
+      data-narrow={size === "narrow" || undefined}
+      data-wide={size === "wide" || undefined}
+    >
       <Stack gap={8}>
         <b id={titleId} className="ds-dialog-title">
           {title}
         </b>
         {hint}
       </Stack>
-      {children}
+      <Stack gap={16} className="ds-dialog-body">
+        {children}
+      </Stack>
       <Stack direction="row" gap={8} className="ds-dialog-answers">
         {answers}
       </Stack>
@@ -81,6 +90,7 @@ export function Dialog({ onClose, locked = false, open = true, ...surface }: Dia
     <dialog
       ref={dialog}
       className="ds-dialog-window"
+      data-wide={surface.size === "wide" || undefined}
       aria-labelledby={titleId}
       tabIndex={-1}
       // No answer can be pressed again while it fades out.

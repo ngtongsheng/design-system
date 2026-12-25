@@ -1,5 +1,12 @@
 /* On a hue, a control's own ground turns white. A white panel on the hue turns it back. */
 
+/* A hue looks the same in every theme, so what lies on one of these takes its light value. */
+[data-hue],
+.ds-notice,
+.ds-badge {
+  color-scheme: light;
+}
+
 [data-hue="yellow"] {
   --hue: var(--yellow);
   --hue-soft: var(--yellow-soft);

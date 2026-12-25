@@ -81,7 +81,7 @@ Pixel notes say where the value changes. An app may have gained tokens since: ma
 | `--status-held` | `--coral` | |
 | `--status-done` | `--green` | |
 | `--ink-on-state` | `--on-hue` | |
-| `--ink-on-action` | stays in app | white in both themes, unlike `--on-ink` |
+| `--ink-on-action` | `--on-ink` | a hue is always light, so `--on-ink` on one is white in both themes |
 | `--wash-group` | `--yellow-soft`, `--green-soft`, `--blue-soft`, `--coral-soft` | the soft shade of the hue it lies on |
 | `--wash-idle` | stays in app | |
 | `--curve-fill` | stays in app | |

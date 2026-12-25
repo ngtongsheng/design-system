@@ -2,6 +2,8 @@ import { Stack } from "../layout/stack.tsx";
 import "./badge.css";
 // For the keyframes of the dot.
 import "./dots.css";
+// For the light colour scheme.
+import "./hue.css";
 
 export type BadgeTone = "ready" | "waiting" | "working" | "done" | "failed";
 

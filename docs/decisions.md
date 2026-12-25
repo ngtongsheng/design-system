@@ -43,3 +43,25 @@ of tokens is required. It takes the `src` folder, prints to stdout and exits 0, 
 standard do not change until an app uses the library.
 
 Why: space between things has one source, and an app cannot restyle a shared part.
+
+## 2026-12-25 · A menu opens in the browser's top layer
+The open list of `Menu` is a manual popover with fixed coordinates from its button. It closes when a parent of the
+button scrolls or the window changes size. A list with no room above or below stays inside the window, may cover its
+button and scrolls if it is taller than the window.
+
+Why: a parent that scrolls cut the list off, and the body of `AppShell` scrolls in every app.
+Rejected: a rule of no menu near an edge.
+
+## 2026-12-25 · A hue is always light
+A hued ground, a notice and a badge set `color-scheme: light`, so everything on them takes its light value. The library
+itself stays light only.
+
+Why: an app with dark values would otherwise put a dark ground under the dark text of a hue.
+Rejected: dark values in the library.
+
+## 2026-12-25 · A wide dialog, and a dialog that scrolls
+`Dialog` takes `size="wide"` for long content: at most 620. A dialog of any size stays 24 inside the top and bottom of
+the window; its children scroll, and the title and the answers stay.
+
+Why: an app lists hundreds of rows in a dialog.
+Rejected: a part of its own in the app.

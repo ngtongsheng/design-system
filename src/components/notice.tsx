@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "../icons/icon.tsx";
 import { Stack } from "../layout/stack.tsx";
 import "./notice.css";
+// For the light colour scheme.
+import "./hue.css";
 
 export type NoticeTone = "waiting" | "done" | "failed";
 
@@ -24,7 +26,7 @@ export function Notice({ tone, text, size, fit = false, children }: NoticeProps)
       direction="row"
       gap={8}
       align="center"
-      role="status"
+      role={tone === "failed" ? "alert" : "status"}
       className="ds-notice"
       data-tone={tone}
       data-small={size === "small" || undefined}

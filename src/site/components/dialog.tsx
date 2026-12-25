@@ -5,9 +5,29 @@ import { TextField } from "../../components/text-field.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
+import { LiveSwitch } from "./parts/live.tsx";
+import { Row } from "./parts/specimen.tsx";
 import "./dialog.css";
 
 const confirm = { title: "Delete this item?", hint: <p>Its files are removed.</p> };
+
+const reports = ["Summary of the spring quarter", "Figures for the northern region", "Notes from the last review"];
+const chapters = Array.from({ length: 12 }, (_, index) => `Chapter ${index + 1}`);
+
+const saveAnswers = (
+  <>
+    <Button label="Cancel" tone="quiet" />
+    <Button label="Save" />
+  </>
+);
+
+function Choice({ name }: { name: string }) {
+  return (
+    <Row name={name}>
+      <LiveSwitch label={name} start />
+    </Row>
+  );
+}
 
 function Quality({ name, detail }: { name: string; detail: string }) {
   return (
@@ -57,15 +77,7 @@ export function DialogPage() {
       </Stack>
       <Section title="With a field">
         <Stack direction="row" gap={24} className="stage scrim-stage">
-          <DialogSurface
-            title="Rename"
-            answers={
-              <>
-                <Button label="Cancel" tone="quiet" />
-                <Button label="Save" />
-              </>
-            }
-          >
+          <DialogSurface title="Rename" answers={saveAnswers}>
             <TextField captioned label="Name" placeholder="Quarterly report" />
           </DialogSurface>
         </Stack>
@@ -97,6 +109,20 @@ export function DialogPage() {
               </>
             }
           />
+        </Stack>
+        <Stack direction="row" gap={24} className="stage scrim-stage">
+          <DialogSurface title="Choose what to keep" size="wide" answers={saveAnswers}>
+            {reports.map((name) => (
+              <Choice key={name} name={name} />
+            ))}
+          </DialogSurface>
+        </Stack>
+        <Stack direction="row" gap={24} className="stage scrim-stage low-stage">
+          <DialogSurface title="Choose the chapters" answers={saveAnswers}>
+            {chapters.map((name) => (
+              <Choice key={name} name={name} />
+            ))}
+          </DialogSurface>
         </Stack>
       </Section>
       <Section title="Motion">
