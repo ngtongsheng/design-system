@@ -8,3 +8,9 @@ is a named token and a named gap of `Stack`. A later design check must allow the
 slider's name row and its bar stays 8px.
 
 Why: the owner chose these three; at 8px the parts read looser than the approved mockup.
+
+## 2026-12-25 · Owner look: go
+go. The owner saw the live site and approved it. Card padding stays 16 (the mockup has 20), popup motion follows the
+mockup, and the blog guide bans work numbers from the day job only.
+
+Why: the owner approves GUI work before component work starts.
