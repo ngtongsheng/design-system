@@ -82,6 +82,6 @@
 @keyframes menu-pop {
   from {
     opacity: 0;
-    transform: translateY(var(--pop-rise)) scale(var(--pop-scale));
+    transform: translateY(var(--menu-rise));
   }
 }

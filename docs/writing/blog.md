@@ -119,8 +119,9 @@ Never:
 - [ ] **Unexplained jargon.** Every term and short form is explained where it first appears, figures included.
 - [ ] **Listicle filler.** No "5 things to know", no list standing in for an argument, no section without a claim.
 - [ ] **Employer details.** No names of an employer, its products, systems, suppliers or customers; no internal
-      numbers, incidents, screenshots or links. Check text, figures, captions, video, comments and file names. A
-      generic label is fine ("ticketing system"). If a detail could still identify them, drop it or ask me.
+      numbers, incidents, screenshots or links. The number ban is for work numbers from the day job only; numbers
+      from my own projects are fine. Check text, figures, captions, video, comments and file names. A generic label
+      is fine ("ticketing system"). If a detail could still identify them, drop it or ask me.
 
 Also:
 

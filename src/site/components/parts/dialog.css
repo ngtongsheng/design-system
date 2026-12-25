@@ -41,12 +41,12 @@
   background: transparent;
   color: inherit;
   opacity: 0;
-  transform: translateY(calc(-1 * var(--pop-rise))) scale(var(--pop-scale));
+  transform: translateY(var(--dialog-rise)) scale(var(--pop-scale));
   transition:
-    opacity var(--motion-pop) var(--motion-ease),
-    transform var(--motion-pop) var(--motion-ease),
-    overlay var(--motion-pop) allow-discrete,
-    display var(--motion-pop) allow-discrete;
+    opacity var(--motion-dialog) var(--motion-ease),
+    transform var(--motion-dialog) var(--motion-ease),
+    overlay var(--motion-dialog) allow-discrete,
+    display var(--motion-dialog) allow-discrete;
 }
 
 .dialog-window[open] {
@@ -57,7 +57,7 @@
 @starting-style {
   .dialog-window[open] {
     opacity: 0;
-    transform: translateY(calc(-1 * var(--pop-rise))) scale(var(--pop-scale));
+    transform: translateY(var(--dialog-rise)) scale(var(--pop-scale));
   }
 }
 

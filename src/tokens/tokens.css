@@ -86,12 +86,15 @@
   --motion-press: 160ms; /* a control answers the pointer */
   --motion-slide: 220ms; /* a value or knob moves */
   --motion-tile: 200ms; /* a state changes colour */
-  --motion-pop: 160ms; /* a popup or dialog arrives */
+  --motion-pop: 160ms; /* a menu or notice arrives */
+  --motion-dialog: 200ms; /* a dialog arrives */
   --motion-sweep: 1400ms; /* one pass of work of unknown length */
   --motion-dots: 900ms; /* one round of the loading dots */
   --motion-ease: ease-out;
   --pop-rise: -6px;
   --pop-scale: 0.98;
+  --menu-rise: -4px;
+  --dialog-rise: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,6 +103,7 @@
     --motion-slide: 0ms;
     --motion-tile: 0ms;
     --motion-pop: 0ms;
+    --motion-dialog: 0ms;
     --motion-sweep: 0ms;
     --motion-dots: 0ms;
   }
