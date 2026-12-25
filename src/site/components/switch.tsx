@@ -1,6 +1,6 @@
+import { Switch } from "../../components/switch.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import { Matrix, OnHue, Pair, Panel, Row } from "./parts/specimen.tsx";
-import { Switch } from "./parts/switch.tsx";
 
 type State = { defaultOn?: boolean; busy?: boolean; disabled?: boolean };
 

@@ -1,68 +1,68 @@
 /* The only source of space between things. No specificity, so a class can still place and size a Stack. */
 
-:where(.stack) {
+:where(.ds-stack) {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-:where(.stack[data-direction="row"]) {
+:where(.ds-stack[data-direction="row"]) {
   flex-direction: row;
 }
 
-:where(.stack[data-wrap]) {
+:where(.ds-stack[data-wrap]) {
   flex-wrap: wrap;
 }
 
-:where(.stack[data-align="start"]) {
+:where(.ds-stack[data-align="start"]) {
   align-items: flex-start;
 }
 
-:where(.stack[data-align="center"]) {
+:where(.ds-stack[data-align="center"]) {
   align-items: center;
 }
 
-:where(.stack[data-align="end"]) {
+:where(.ds-stack[data-align="end"]) {
   align-items: flex-end;
 }
 
-:where(.stack[data-align="stretch"]) {
+:where(.ds-stack[data-align="stretch"]) {
   align-items: stretch;
 }
 
-:where(.stack[data-align="baseline"]) {
+:where(.ds-stack[data-align="baseline"]) {
   align-items: baseline;
 }
 
-:where(.grid) {
+:where(.ds-grid) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
 }
 
-:where(.stack, .grid):where([data-gap="8"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="8"]) {
   gap: var(--space-8);
 }
 
-:where(.stack, .grid):where([data-gap="16"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="16"]) {
   gap: var(--space-16);
 }
 
-:where(.stack, .grid):where([data-gap="24"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="24"]) {
   gap: var(--space-24);
 }
 
-:where(.stack, .grid):where([data-gap="dots"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="dots"]) {
   gap: var(--space-dots);
 }
 
-:where(.stack, .grid):where([data-gap="dots-tight"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="dots-tight"]) {
   gap: var(--space-dots-tight);
 }
 
-:where(.stack, .grid):where([data-gap="segments"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="segments"]) {
   gap: var(--space-segments);
 }
 
-:where(.stack, .grid):where([data-gap="menu-rows"]) {
+:where(.ds-stack, .ds-grid):where([data-gap="menu-rows"]) {
   gap: var(--space-menu-rows);
 }

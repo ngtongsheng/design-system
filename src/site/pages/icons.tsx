@@ -1,20 +1,36 @@
+import { Icon, type IconName } from "../../icons/icon.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
-import { Icon, type IconName } from "../icon.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import "./icons.css";
 
-const groups: { title: string; names: IconName[] }[] = [
+const groups = [
   { title: "Window", names: ["minimise", "maximise", "close"] },
   {
     title: "Get around",
-    names: ["back", "chevron-down", "chevron-right", "search", "settings", "list", "grid", "more", "info"],
+    names: [
+      "back",
+      "chevron-down",
+      "chevron-right",
+      "search",
+      "settings",
+      "list",
+      "grid",
+      "more",
+      "info",
+      "clock",
+      "warning",
+    ],
   },
   {
     title: "Act",
-    names: ["plus", "minus", "edit", "trash", "upload", "download", "undo", "redo", "tick", "play", "pause"],
+    names: ["plus", "minus", "edit", "trash", "upload", "download", "undo", "redo", "tick", "play", "pause", "copy"],
   },
-];
+] as const satisfies readonly { title: string; names: readonly IconName[] }[];
+
+/** The type check fails here when an icon is missing from this page. */
+type Nothing<T extends never> = T;
+export type UnlistedIcons = Nothing<Exclude<IconName, (typeof groups)[number]["names"][number]>>;
 
 export function Icons() {
   return (

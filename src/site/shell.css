@@ -103,11 +103,11 @@
     padding-left: 0;
   }
 
-  .bar .segments[data-fit] {
+  .bar .ds-segments[data-fit] {
     width: 100%;
   }
 
-  .bar .segments[data-fit] .segment-face {
+  .bar .ds-segments[data-fit] .ds-segment-face {
     padding: 0 4px;
   }
 

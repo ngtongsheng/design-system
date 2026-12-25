@@ -1,11 +1,11 @@
+import { Badge, type BadgeState } from "../../components/badge.tsx";
+import { Button } from "../../components/button.tsx";
+import { ProgressBar } from "../../components/progress-bar.tsx";
+import { Switch } from "../../components/switch.tsx";
+import { TextField } from "../../components/text-field.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Badge, type BadgeState } from "./parts/badge.tsx";
-import { Button } from "./parts/button.tsx";
-import { ProgressBar } from "./parts/progress-bar.tsx";
 import { Matrix, OnHue, Pair, Panel, Row, Sample } from "./parts/specimen.tsx";
-import { Switch } from "./parts/switch.tsx";
-import { TextField } from "./parts/text-field.tsx";
 
 const states: { state: BadgeState; word: string }[] = [
   { state: "ready", word: "Ready" },
@@ -78,7 +78,7 @@ export function BadgePage() {
             </Panel>
           </OnHue>
           <OnHue hue="green">
-            <Stack gap={16} className="badge-storage">
+            <Stack gap={16} className="storage-sample">
               <Row name="Storage">
                 <Badge state="ready" dot="grey">
                   3 left

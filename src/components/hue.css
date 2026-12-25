@@ -35,17 +35,3 @@
   background: var(--hue);
   color: var(--on-hue);
 }
-
-.panel {
-  --field-edge: var(--track);
-  --segments-ground: var(--neutral);
-  --segments-chosen: var(--surface);
-  --segments-hover: var(--track);
-  --badge-ground: var(--page);
-  --progress-track: var(--track);
-
-  width: 100%;
-  padding: var(--space-16);
-  border-radius: var(--radius-group);
-  background: var(--surface);
-}

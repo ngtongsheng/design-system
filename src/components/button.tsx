@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
-import { Stack } from "../../../layout/stack.tsx";
-import { Icon, type IconName } from "../../icon.tsx";
+import { Icon, type IconName } from "../icons/icon.tsx";
+import { Stack } from "../layout/stack.tsx";
 import { Dots } from "./dots.tsx";
 import "./button.css";
 
@@ -32,10 +32,10 @@ export function Button({
   onClick,
   ...rest
 }: ButtonProps) {
-  const classes = ["button", `button-${tone}`];
-  if (small) classes.push("button-small");
-  if (wide) classes.push("button-wide");
-  if (iconOnly) classes.push("button-icon");
+  const classes = ["ds-button", `ds-button-${tone}`];
+  if (small) classes.push("ds-button-small");
+  if (wide) classes.push("ds-button-wide");
+  if (iconOnly) classes.push("ds-button-icon");
   if (className) classes.push(className);
   const dots = iconOnly ? (small ? 1 : 2) : 3;
 
@@ -50,13 +50,13 @@ export function Button({
       aria-disabled={busy || undefined}
       onClick={busy ? undefined : onClick}
     >
-      <Stack as="span" direction="row" gap={8} align="center" className="button-content">
+      <Stack as="span" direction="row" gap={8} align="center" className="ds-button-content">
         {icon && <Icon name={icon} size={16} />}
         {!iconOnly && <span>{label}</span>}
         {iconAfter && <Icon name={iconAfter} size={16} />}
       </Stack>
       {busy && (
-        <span className="button-dots">
+        <span className="ds-button-dots">
           <Dots count={dots} tight={iconOnly} />
         </span>
       )}

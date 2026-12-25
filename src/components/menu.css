@@ -1,4 +1,4 @@
-.menu {
+.ds-menu {
   --menu-item: 36px;
   --menu-width: 176px;
 
@@ -6,24 +6,24 @@
   flex: none;
 }
 
-.menu[data-small] {
+.ds-menu[data-small] {
   --menu-item: 26px;
 }
 
-.menu[data-wide] {
+.ds-menu[data-wide] {
   width: 100%;
 }
 
-.menu-choice svg {
+.ds-menu-choice svg {
   transition: transform var(--motion-press) var(--motion-ease);
 }
 
-.menu-choice[aria-expanded="true"] svg {
+.ds-menu-choice[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 
 /* Out of the flow, so opening it moves nothing. */
-.menu-list {
+.ds-menu-list {
   position: absolute;
   top: calc(100% + var(--space-8));
   left: calc(50% - var(--menu-width) / 2);
@@ -34,24 +34,24 @@
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-float);
-  animation: menu-pop var(--motion-pop) var(--motion-ease);
+  animation: ds-menu-pop var(--motion-pop) var(--motion-ease);
 }
 
-.menu[data-align="start"] .menu-list {
+.ds-menu[data-align="start"] .ds-menu-list {
   left: 0;
 }
 
-.menu[data-wide] .menu-list {
+.ds-menu[data-wide] .ds-menu-list {
   left: 0;
   width: 100%;
 }
 
-.menu[data-pinned] .menu-list {
+.ds-menu[data-pinned] .ds-menu-list {
   position: static;
   animation: none;
 }
 
-.menu-item {
+.ds-menu-item {
   flex: none;
   height: var(--menu-item);
   padding: 0 var(--space-16);
@@ -63,23 +63,23 @@
   transition: background-color var(--motion-press) var(--motion-ease);
 }
 
-.menu-item:hover {
+.ds-menu-item:hover {
   background: var(--page);
 }
 
-.menu-item[aria-checked="true"] {
+.ds-menu-item[aria-checked="true"] {
   background: var(--neutral);
 }
 
-.menu-item[data-danger] {
+.ds-menu-item[data-danger] {
   color: var(--danger);
 }
 
-.menu-item-name {
+.ds-menu-item-name {
   flex: 1;
 }
 
-@keyframes menu-pop {
+@keyframes ds-menu-pop {
   from {
     opacity: 0;
     transform: translateY(var(--menu-rise));

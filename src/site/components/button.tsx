@@ -1,7 +1,7 @@
+import { Button, type ButtonTone } from "../../components/button.tsx";
+import type { IconName } from "../../icons/icon.tsx";
 import { Stack } from "../../layout/stack.tsx";
-import type { IconName } from "../icon.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button, type ButtonTone } from "./parts/button.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
 
 const tones: { tone: ButtonTone; label: string; icon: IconName }[] = [
@@ -14,7 +14,7 @@ type State = { small?: boolean; busy?: boolean; disabled?: boolean };
 
 function Tones(state: State) {
   return (
-    <Stack direction="row" gap={8} wrap className="button-tones">
+    <Stack direction="row" gap={8} wrap className="tone-row">
       {tones.map(({ tone, label }) => (
         <Button key={tone} tone={tone} label={label} {...state} />
       ))}

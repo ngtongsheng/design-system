@@ -1,4 +1,4 @@
-.button {
+.ds-button {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -18,100 +18,100 @@
     transform var(--motion-press) var(--motion-ease);
 }
 
-.button:hover {
+.ds-button:hover {
   transform: translateY(-1px);
 }
 
-.button:active {
+.ds-button:active {
   transform: scale(0.96);
 }
 
-.button-small {
+.ds-button-small {
   height: var(--size-control-small);
   border-radius: var(--radius-pill);
 }
 
-.button-wide {
+.ds-button-wide {
   flex-shrink: 1;
   width: 100%;
   min-width: 0;
 }
 
-.button-icon {
+.ds-button-icon {
   width: var(--size-control);
   padding: 0;
 }
 
-.button-icon.button-small {
+.ds-button-icon.ds-button-small {
   width: var(--size-control-small);
 }
 
-.button-black {
+.ds-button-black {
   background: var(--ink);
   color: var(--on-ink);
 }
 
-.button-black:hover {
+.ds-button-black:hover {
   background: var(--ink-soft);
 }
 
-.button-black:active {
+.ds-button-black:active {
   background: var(--ink-pressed);
 }
 
-.button-quiet {
+.ds-button-quiet {
   background: var(--neutral);
 }
 
-.button-quiet:hover {
+.ds-button-quiet:hover {
   background: var(--track);
 }
 
-.button-quiet:active {
+.ds-button-quiet:active {
   background: var(--track-off);
 }
 
-.button-danger {
+.ds-button-danger {
   background: var(--danger);
   color: var(--on-danger);
 }
 
-.button-danger:hover {
+.ds-button-danger:hover {
   background: var(--danger-hover);
 }
 
-.button-danger:active {
+.ds-button-danger:active {
   background: var(--danger-pressed);
 }
 
-.button-white {
+.ds-button-white {
   background: var(--surface);
 }
 
-.button-white:hover {
+.ds-button-white:hover {
   background: var(--page);
 }
 
-.button-white:active {
+.ds-button-white:active {
   background: var(--neutral);
 }
 
-.button:disabled {
+.ds-button:disabled {
   background: var(--page);
   color: var(--ink-disabled);
   transform: none;
 }
 
 /* The label keeps its place, so the width does not change. */
-.button[aria-busy="true"] {
+.ds-button[aria-busy="true"] {
   pointer-events: none;
 }
 
-.button[aria-busy="true"] .button-content {
+.ds-button[aria-busy="true"] .ds-button-content {
   visibility: hidden;
 }
 
-.button-dots {
+.ds-button-dots {
   position: absolute;
   inset: 0;
   display: grid;
@@ -119,7 +119,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button:is(:hover, :active) {
+  .ds-button:is(:hover, :active) {
     transform: none;
   }
 }

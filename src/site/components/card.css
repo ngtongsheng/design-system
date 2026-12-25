@@ -1,12 +1,12 @@
 /* A short card keeps its own height beside a tall one. */
-.card-pair {
+.own-height {
   align-items: start;
 }
 
-.card-actions {
+.end-actions {
   justify-content: flex-end;
 }
 
-.matrix-cell > .card {
+.matrix-cell > .ds-card {
   width: 100%;
 }

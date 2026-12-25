@@ -1,6 +1,6 @@
+import { Menu, type MenuItem } from "../../components/menu.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Menu, type MenuItem } from "./parts/menu.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
 
 const orders: MenuItem[] = [{ name: "Newest" }, { name: "Oldest" }, { name: "Name" }];

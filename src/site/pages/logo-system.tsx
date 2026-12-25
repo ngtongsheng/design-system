@@ -21,7 +21,7 @@ const examples: Stroke[][] = [
 export function LogoSystem() {
   return (
     <Page title="Logo system" lead="A logo is chosen, not drawn.">
-      <Grid min={96} gap={24} className="card logo-examples">
+      <Grid min={96} gap={24} className="ds-card logo-examples">
         {examples.map((strokes, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the list is fixed
           <LogoSvg key={index} strokes={strokes} size={96} />

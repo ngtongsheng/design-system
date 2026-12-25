@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { Segments } from "../components/segments.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { BrandMark } from "./brand-mark.tsx";
-import { Segments } from "./components/parts/segments.tsx";
 import { pages, sections } from "./pages.ts";
 
 function subscribeToHash(onChange: () => void) {
@@ -46,7 +46,7 @@ export function App() {
           {siblings.map((sibling) => (
             <a
               key={sibling.id}
-              className="button button-small side-link"
+              className="ds-button ds-button-small side-link"
               href={`#${sibling.id}`}
               aria-current={sibling.id === page.id ? "page" : undefined}
             >

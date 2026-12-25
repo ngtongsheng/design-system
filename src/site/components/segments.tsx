@@ -1,6 +1,6 @@
+import { Button } from "../../components/button.tsx";
+import { type Choice, Segments } from "../../components/segments.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button } from "./parts/button.tsx";
-import { type Choice, Segments } from "./parts/segments.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
 
 const two: Choice[] = [{ name: "Day" }, { name: "Week" }];

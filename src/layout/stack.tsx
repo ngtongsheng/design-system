@@ -22,7 +22,7 @@ export function Stack({
   return (
     <Element
       {...rest}
-      className={className ? `stack ${className}` : "stack"}
+      className={className ? `ds-stack ${className}` : "ds-stack"}
       data-direction={direction}
       data-gap={gap}
       data-align={align}

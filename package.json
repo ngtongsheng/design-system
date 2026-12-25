@@ -4,6 +4,19 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens/tokens.css",
+    "./base.css": "./src/tokens/base.css"
+  },
+  "files": [
+    "src",
+    "!src/site",
+    "!src/**/*.test.ts"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "vite",

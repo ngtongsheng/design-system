@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Button } from "../../components/button.tsx";
+import { Dots } from "../../components/dots.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
-import { Dots } from "../components/parts/dots.tsx";
 import { Page, Rules } from "../page.tsx";
 import "./motion.css";
 
@@ -15,16 +16,14 @@ const motions = [
 function MotionCard({ kind, title, spec }: (typeof motions)[number]) {
   const [run, setRun] = useState(0);
   return (
-    <Stack gap={8} align="start" className="card">
+    <Stack gap={8} align="start" className="ds-card">
       <p>
         <b>{title}</b> <small>{spec}</small>
       </p>
       <div className="motion-demo">
         <div key={run} className={`motion-box motion-${kind}`} />
       </div>
-      <button type="button" className="button button-small button-quiet" onClick={() => setRun(run + 1)}>
-        Replay
-      </button>
+      <Button label="Replay" small tone="quiet" onClick={() => setRun(run + 1)} />
     </Stack>
   );
 }
@@ -36,7 +35,7 @@ export function Motion() {
         {motions.map((motion) => (
           <MotionCard key={motion.kind} {...motion} />
         ))}
-        <Stack gap={8} align="start" className="card">
+        <Stack gap={8} align="start" className="ds-card">
           <p>
             <b>Dots: something you pressed is working</b> <small>900ms, repeats</small>
           </p>

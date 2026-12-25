@@ -1,25 +1,25 @@
-.dots {
+.ds-dots {
   justify-content: center;
 }
 
-.dots span {
+.ds-dots span {
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: currentColor;
-  animation: dot var(--motion-dots) ease-in-out infinite;
+  animation: ds-dot var(--motion-dots) ease-in-out infinite;
 }
 
-.dots span:nth-child(2) {
+.ds-dots span:nth-child(2) {
   animation-delay: 150ms;
 }
 
-.dots span:nth-child(3) {
+.ds-dots span:nth-child(3) {
   animation-delay: 300ms;
 }
 
-@keyframes dot {
+@keyframes ds-dot {
   0%,
   60%,
   100% {
@@ -34,7 +34,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dots span {
+  .ds-dots span {
     animation: none;
   }
 }

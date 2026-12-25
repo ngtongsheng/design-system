@@ -1,4 +1,4 @@
-.dialog {
+.ds-dialog {
   width: 100%;
   max-width: 380px;
   padding: var(--space-16);
@@ -7,29 +7,29 @@
   text-align: left;
 }
 
-.dialog:not([data-hue]) {
+.ds-dialog:not([data-hue]) {
   background: var(--surface);
 }
 
-.dialog[data-narrow] {
+.ds-dialog[data-narrow] {
   max-width: 280px;
 }
 
-.dialog-title {
+.ds-dialog-title {
   font-size: var(--text-title);
   line-height: var(--leading-heading);
 }
 
-.dialog-answers {
+.ds-dialog-answers {
   justify-content: flex-end;
 }
 
-.dialog[data-narrow] .dialog-answers {
+.ds-dialog[data-narrow] .ds-dialog-answers {
   flex-direction: column-reverse;
 }
 
 /* The shadow falls outside the window's box, so nothing may clip it. */
-.dialog-window {
+.ds-dialog-window {
   position: fixed;
   inset: 0;
   width: min(380px, 100% - 2 * var(--space-16));
@@ -49,34 +49,34 @@
     display var(--motion-dialog) allow-discrete;
 }
 
-.dialog-window[open] {
+.ds-dialog-window[open] {
   opacity: 1;
   transform: none;
 }
 
 @starting-style {
-  .dialog-window[open] {
+  .ds-dialog-window[open] {
     opacity: 0;
     transform: translateY(var(--dialog-rise)) scale(var(--pop-scale));
   }
 }
 
-.dialog-window::backdrop {
+.ds-dialog-window::backdrop {
   background: var(--scrim);
 }
 
 @media (max-width: 480px) {
-  .dialog-answers {
+  .ds-dialog-answers {
     flex-direction: column-reverse;
   }
 
-  .dialog-answers .button {
+  .ds-dialog-answers .ds-button {
     width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dialog-window {
+  .ds-dialog-window {
     transform: none;
   }
 }

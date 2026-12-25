@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Button } from "../components/button.tsx";
 import { Grid } from "../layout/grid.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { canConnect, type Hue, hueColours, pointCentre, points, type Stroke } from "./logo-mark.ts";
@@ -84,16 +85,8 @@ export function LogoMaker() {
             ))}
           </Stack>
           <Stack direction="row" gap={8}>
-            <button
-              type="button"
-              className="button button-small button-quiet"
-              onClick={() => replace(strokes.slice(0, -1))}
-            >
-              Undo
-            </button>
-            <button type="button" className="button button-small button-quiet" onClick={() => replace([])}>
-              Clear
-            </button>
+            <Button label="Undo" small tone="quiet" onClick={() => replace(strokes.slice(0, -1))} />
+            <Button label="Clear" small tone="quiet" onClick={() => replace([])} />
           </Stack>
         </Stack>
       </Stack>
@@ -115,9 +108,7 @@ export function LogoMaker() {
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
-          <button type="button" className="button button-small button-black" onClick={copy}>
-            {copyLabel}
-          </button>
+          <Button label={copyLabel} small onClick={copy} />
         </Stack>
         <div hidden>
           <LogoSvg ref={exported} strokes={strokes} size={1024} />

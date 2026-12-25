@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./switch.css";
+// For the keyframes of the busy dot.
+import "./dots.css";
 
 type SwitchProps = { label: string; defaultOn?: boolean; small?: boolean; busy?: boolean; disabled?: boolean };
 
@@ -9,7 +11,7 @@ export function Switch({ label, defaultOn = false, small = false, busy = false, 
     <button
       type="button"
       role="switch"
-      className="switch"
+      className="ds-switch"
       data-small={small || undefined}
       aria-label={label}
       aria-checked={on}
@@ -18,7 +20,7 @@ export function Switch({ label, defaultOn = false, small = false, busy = false, 
       disabled={disabled}
       onClick={busy ? undefined : () => setOn(!on)}
     >
-      <span className="switch-knob" />
+      <span className="ds-switch-knob" />
     </button>
   );
 }

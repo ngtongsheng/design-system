@@ -1,14 +1,15 @@
+import { Badge } from "../../components/badge.tsx";
+import { Block } from "../../components/block.tsx";
+import { Button } from "../../components/button.tsx";
+import { Card, CardButton } from "../../components/card.tsx";
+import type { Hue } from "../../components/hue.ts";
+import { ProgressBar } from "../../components/progress-bar.tsx";
+import { Switch } from "../../components/switch.tsx";
+import { TextField } from "../../components/text-field.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Badge } from "./parts/badge.tsx";
-import { Button } from "./parts/button.tsx";
-import { Block, Card, CardButton } from "./parts/card.tsx";
-import type { Hue } from "./parts/hue.ts";
-import { ProgressBar } from "./parts/progress-bar.tsx";
 import { Matrix, Row } from "./parts/specimen.tsx";
-import { Switch } from "./parts/switch.tsx";
-import { TextField } from "./parts/text-field.tsx";
 import "./card.css";
 
 const hues: Hue[] = ["yellow", "green", "blue", "coral"];
@@ -29,7 +30,7 @@ function Options({ small }: { small?: boolean }) {
 export function CardPage() {
   return (
     <Page title="Card" lead="Things that belong together.">
-      <Grid min={300} gap={16} className="card-pair">
+      <Grid min={300} gap={16} className="own-height">
         <Card title="Options">
           <Options />
         </Card>
@@ -59,7 +60,7 @@ export function CardPage() {
         />
       </Section>
       <Section title="Shades together">
-        <Grid min={300} gap={16} className="card-pair">
+        <Grid min={300} gap={16} className="own-height">
           <Card title="Saving" hue="yellow">
             <Block>
               <Row name="Quarterly report">
@@ -75,7 +76,7 @@ export function CardPage() {
           </Card>
           <Card title="Add" hue="blue">
             <TextField label="Link" placeholder="Paste a link" small />
-            <Stack direction="row" gap={8} className="card-actions">
+            <Stack direction="row" gap={8} className="end-actions">
               <Button label="Add" small />
             </Stack>
           </Card>
@@ -87,7 +88,7 @@ export function CardPage() {
                 </Badge>
               </Row>
             </Block>
-            <Stack direction="row" gap={8} className="card-actions">
+            <Stack direction="row" gap={8} className="end-actions">
               <Button label="Open" small tone="white" />
             </Stack>
           </Card>

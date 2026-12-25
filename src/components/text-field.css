@@ -1,11 +1,11 @@
-.field {
+.ds-field {
   position: relative;
   display: block;
   width: 100%;
   min-width: 0;
 }
 
-.field input {
+.ds-field input {
   display: block;
   width: 100%;
   height: var(--size-control);
@@ -19,12 +19,12 @@
     background-color var(--motion-press) var(--motion-ease);
 }
 
-.field[data-small] input {
+.ds-field[data-small] input {
   height: var(--size-control-small);
   border-radius: var(--radius-pill);
 }
 
-.field > svg {
+.ds-field > svg {
   position: absolute;
   top: 50%;
   left: var(--space-16);
@@ -33,35 +33,35 @@
   pointer-events: none;
 }
 
-.field[data-icon] input {
+.ds-field[data-icon] input {
   padding-left: 40px;
 }
 
-.field input:hover {
+.ds-field input:hover {
   border-color: var(--track-off);
 }
 
-.field input:focus {
+.ds-field input:focus {
   border-color: var(--ink);
   outline: 0;
 }
 
-.field input[aria-busy="true"] {
+.ds-field input[aria-busy="true"] {
   padding-right: 56px;
 }
 
-.field input[aria-invalid="true"] {
+.ds-field input[aria-invalid="true"] {
   padding-right: 120px;
   border-color: var(--danger);
 }
 
-.field input:disabled {
+.ds-field input:disabled {
   border-color: var(--page);
   background: var(--page);
   color: var(--ink-disabled);
 }
 
-.field-end {
+.ds-field-end {
   position: absolute;
   top: 50%;
   right: var(--space-16);
@@ -69,13 +69,13 @@
   pointer-events: none;
 }
 
-.field-error {
+.ds-field-error {
   color: var(--danger);
   font-size: var(--text-small);
   font-weight: var(--weight-label);
 }
 
-.field-label {
+.ds-field-label {
   display: block;
   width: 100%;
 }

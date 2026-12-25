@@ -12,7 +12,7 @@ type ProgressBarProps = {
 export function ProgressBar({ label, state = "working", value, small = false }: ProgressBarProps) {
   return (
     <progress
-      className="progress"
+      className="ds-progress"
       data-state={state}
       data-small={small || undefined}
       aria-label={label}

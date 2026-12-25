@@ -1,4 +1,4 @@
-.segments {
+.ds-segments {
   flex: none;
   width: 100%;
   min-width: 0;
@@ -8,26 +8,26 @@
   background: var(--segments-ground, var(--neutral));
 }
 
-.segments[data-small] {
+.ds-segments[data-small] {
   border-radius: var(--radius-pill);
 }
 
-.segments[data-fit] {
+.ds-segments[data-fit] {
   width: max-content;
   max-width: 100%;
 }
 
-.segment {
+.ds-segment {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
 }
 
-.segments[data-fit] .segment {
+.ds-segments[data-fit] .ds-segment {
   flex: 1 0 auto;
 }
 
-.segment input {
+.ds-segment input {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -37,7 +37,7 @@
   cursor: pointer;
 }
 
-.segment-face {
+.ds-segment-face {
   position: relative;
   display: flex;
   align-items: center;
@@ -52,61 +52,61 @@
     color var(--motion-press) var(--motion-ease);
 }
 
-.segments[data-small] .segment-face {
+.ds-segments[data-small] .ds-segment-face {
   height: 26px;
   border-radius: var(--radius-pill);
 }
 
-.segments[data-fit] .segment-face {
+.ds-segments[data-fit] .ds-segment-face {
   padding: 0 18px;
 }
 
 @media (max-width: 700px) {
-  .segments[data-fit] .segment-face {
+  .ds-segments[data-fit] .ds-segment-face {
     padding: 0 12px;
   }
 }
 
-.segment input:hover + .segment-face {
+.ds-segment input:hover + .ds-segment-face {
   background: var(--segments-hover, var(--track));
 }
 
-.segment input:checked + .segment-face {
+.ds-segment input:checked + .ds-segment-face {
   background: var(--segments-chosen, var(--surface));
   color: var(--ink);
 }
 
-.segment input:focus-visible + .segment-face {
+.ds-segment input:focus-visible + .ds-segment-face {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-.segments:has(input:disabled) {
+.ds-segments:has(input:disabled) {
   background: var(--page);
 }
 
-.segment input:disabled {
+.ds-segment input:disabled {
   cursor: not-allowed;
 }
 
-.segment input:disabled + .segment-face {
+.ds-segment input:disabled + .ds-segment-face {
   background: transparent;
   color: var(--ink-disabled);
 }
 
-.segment input:disabled:checked + .segment-face {
+.ds-segment input:disabled:checked + .ds-segment-face {
   background: var(--track);
 }
 
-.segments[aria-busy="true"] {
+.ds-segments[aria-busy="true"] {
   pointer-events: none;
 }
 
-.segment-content:has(+ .segment-dots) {
+.ds-segment-content:has(+ .ds-segment-dots) {
   visibility: hidden;
 }
 
-.segment-dots {
+.ds-segment-dots {
   position: absolute;
   inset: 0;
   display: grid;

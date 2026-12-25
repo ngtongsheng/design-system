@@ -1,3 +1,4 @@
+import { Button } from "../../components/button.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
@@ -30,9 +31,7 @@ export function Spacing() {
           <Stack gap={16} className="demo-body">
             <Stack direction="row" gap={8} align="center" className="demo-head">
               <b>Items</b>
-              <button type="button" className="button button-small button-black">
-                Add
-              </button>
+              <Button label="Add" small />
             </Stack>
             <div className="demo-card">
               <Stack gap={8} className="demo-group">

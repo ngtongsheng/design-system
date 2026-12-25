@@ -1,3 +1,4 @@
+import { Button } from "../../components/button.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { AppWindow } from "../app-window.tsx";
 import { Page, Rules } from "../page.tsx";
@@ -9,12 +10,8 @@ export function AppScreen() {
       <AppWindow
         actions={
           <Stack direction="row" gap={8} className="screen-actions">
-            <button type="button" className="button button-quiet">
-              Settings
-            </button>
-            <button type="button" className="button button-black">
-              Add item
-            </button>
+            <Button label="Settings" tone="quiet" />
+            <Button label="Add item" />
           </Stack>
         }
         rows={[

@@ -11,5 +11,7 @@ type GridProps = HTMLAttributes<HTMLElement> & {
 
 export function Grid({ min, gap, as: Element = "div", className, style, ...rest }: GridProps) {
   const columns: CSSProperties & Record<"--grid-min", string> = { ...style, "--grid-min": `${min}px` };
-  return <Element {...rest} className={className ? `grid ${className}` : "grid"} data-gap={gap} style={columns} />;
+  return (
+    <Element {...rest} className={className ? `ds-grid ${className}` : "ds-grid"} data-gap={gap} style={columns} />
+  );
 }

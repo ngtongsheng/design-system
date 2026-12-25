@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { Stack } from "../../../layout/stack.tsx";
-import { Icon, type IconName } from "../../icon.tsx";
+import { Icon, type IconName } from "../icons/icon.tsx";
+import { Stack } from "../layout/stack.tsx";
 import { Dots } from "./dots.tsx";
 import "./segments.css";
 
@@ -40,14 +40,14 @@ export function Segments({
       as="fieldset"
       direction="row"
       gap="segments"
-      className="segments"
+      className="ds-segments"
       aria-label={label}
       aria-busy={busy ? true : undefined}
       data-small={small || undefined}
       data-fit={fit || undefined}
     >
       {choices.map(({ name, icon }) => (
-        <label key={name} className="segment" title={iconOnly ? name : undefined}>
+        <label key={name} className="ds-segment" title={iconOnly ? name : undefined}>
           <input
             type="radio"
             name={group}
@@ -57,13 +57,13 @@ export function Segments({
             disabled={disabled}
             onChange={onChoose && (() => onChoose(name))}
           />
-          <span className="segment-face">
-            <Stack as="span" direction="row" gap={8} align="center" className="segment-content">
+          <span className="ds-segment-face">
+            <Stack as="span" direction="row" gap={8} align="center" className="ds-segment-content">
               {icon && <Icon name={icon} size={16} />}
               {!iconOnly && <span>{name}</span>}
             </Stack>
             {busy === name && (
-              <span className="segment-dots">
+              <span className="ds-segment-dots">
                 <Dots count={small ? 1 : 2} tight />
               </span>
             )}

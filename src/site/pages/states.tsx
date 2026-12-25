@@ -1,6 +1,7 @@
+import { Button } from "../../components/button.tsx";
+import { ProgressBar } from "../../components/progress-bar.tsx";
+import { TextField } from "../../components/text-field.tsx";
 import { Stack } from "../../layout/stack.tsx";
-import { ProgressBar } from "../components/parts/progress-bar.tsx";
-import { TextField } from "../components/parts/text-field.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import "./states.css";
 
@@ -10,9 +11,7 @@ export function States() {
       <Section title="Empty">
         <Stack gap={8} align="center" className="stage">
           <b className="empty-title">No items yet</b>
-          <button type="button" className="button button-black">
-            Add item
-          </button>
+          <Button label="Add item" />
         </Stack>
       </Section>
       <Section title="Loading">

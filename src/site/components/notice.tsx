@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
+import { Button } from "../../components/button.tsx";
+import { Notice } from "../../components/notice.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button } from "./parts/button.tsx";
-import { Notice } from "./parts/notice.tsx";
 import { Matrix, Pair, Sample } from "./parts/specimen.tsx";
 import "./notice.css";
 
@@ -25,7 +25,7 @@ function LiveNotice() {
   return (
     <Stack gap={16} align="center" className="stage">
       <Button ref={show} label="Show notice" onClick={() => setShown(true)} />
-      <div className="notice-pop" data-shown={shown || undefined}>
+      <div className="pop-slot" data-shown={shown || undefined}>
         <Notice {...saved}>
           <Dismiss
             onClick={() => {

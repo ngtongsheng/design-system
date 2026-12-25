@@ -1,5 +1,5 @@
 import { type ReactNode, type Ref, useId } from "react";
-import { Stack } from "../../../layout/stack.tsx";
+import { Stack } from "../layout/stack.tsx";
 import type { Hue } from "./hue.ts";
 import "./dialog.css";
 import "./hue.css";
@@ -26,15 +26,15 @@ export function DialogSurface({
   children,
 }: DialogProps & { titleId?: string }) {
   return (
-    <Stack gap={16} className="dialog" data-hue={hue} data-narrow={narrow || undefined}>
+    <Stack gap={16} className="ds-dialog" data-hue={hue} data-narrow={narrow || undefined}>
       <Stack gap={8}>
-        <b id={titleId} className="dialog-title">
+        <b id={titleId} className="ds-dialog-title">
           {title}
         </b>
         {detail}
       </Stack>
       {children}
-      <Stack direction="row" gap={8} className="dialog-answers">
+      <Stack direction="row" gap={8} className="ds-dialog-answers">
         {answers}
       </Stack>
     </Stack>
@@ -45,7 +45,7 @@ export function DialogSurface({
 export function Dialog({ ref, ...surface }: DialogProps & { ref: Ref<HTMLDialogElement> }) {
   const titleId = useId();
   return (
-    <dialog ref={ref} className="dialog-window" aria-labelledby={titleId}>
+    <dialog ref={ref} className="ds-dialog-window" aria-labelledby={titleId}>
       <DialogSurface {...surface} titleId={titleId} />
     </dialog>
   );

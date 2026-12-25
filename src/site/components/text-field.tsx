@@ -1,8 +1,8 @@
+import { Button } from "../../components/button.tsx";
+import { LabelledField, TextField } from "../../components/text-field.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button } from "./parts/button.tsx";
 import { Matrix, OnHue, Pair, Sample } from "./parts/specimen.tsx";
-import { LabelledField, TextField } from "./parts/text-field.tsx";
 
 type State = { defaultValue?: string; error?: string; busy?: boolean; disabled?: boolean };
 

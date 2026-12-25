@@ -32,20 +32,20 @@ export function Slider({
 
   return (
     <span
-      className="slider"
+      className="ds-slider"
       style={position}
       data-small={small || undefined}
       data-disabled={disabled || undefined}
       data-dragging={(dragging && dots.length === 0) || undefined}
     >
-      <span className="slider-track">
-        <span className="slider-fill" />
+      <span className="ds-slider-track">
+        <span className="ds-slider-fill" />
         {dots.map((dot) => {
           const place: CSSProperties & Record<"--dot", number> = { "--dot": dot };
-          return <span key={dot} className="slider-dot" style={place} data-passed={dot <= share || undefined} />;
+          return <span key={dot} className="ds-slider-dot" style={place} data-passed={dot <= share || undefined} />;
         })}
       </span>
-      <span className="slider-knob" />
+      <span className="ds-slider-knob" />
       <input
         type="range"
         aria-label={label}

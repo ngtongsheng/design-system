@@ -1,8 +1,8 @@
 import { type ComponentProps, useState } from "react";
+import { Button } from "../../components/button.tsx";
+import { Slider } from "../../components/slider.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button } from "./parts/button.tsx";
-import { Slider } from "./parts/slider.tsx";
 import { Matrix, OnHue, Pair, Panel, Row } from "./parts/specimen.tsx";
 import "./slider.css";
 

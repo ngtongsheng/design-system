@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { Stack } from "../../../layout/stack.tsx";
-import { Icon, type IconName } from "../../icon.tsx";
+import { Icon, type IconName } from "../icons/icon.tsx";
+import { Stack } from "../layout/stack.tsx";
 import { Button } from "./button.tsx";
 import "./menu.css";
 
@@ -37,7 +37,7 @@ export function Menu({
 
   useEffect(() => {
     if (!opened) return;
-    const items = [...(root.current?.querySelectorAll<HTMLElement>(".menu-item") ?? [])];
+    const items = [...(root.current?.querySelectorAll<HTMLElement>(".ds-menu-item") ?? [])];
     const current = items.find((item) => item.ariaChecked === "true") ?? items[0];
     current?.focus({ preventScroll: true });
     const closeOutside = (event: PointerEvent) => {
@@ -71,7 +71,7 @@ export function Menu({
   return (
     <div
       ref={root}
-      className="menu"
+      className="ds-menu"
       data-small={small || undefined}
       data-align={align}
       data-wide={wide || undefined}
@@ -89,13 +89,13 @@ export function Menu({
           icon={chosen === undefined ? "more" : undefined}
           iconOnly={chosen === undefined}
           iconAfter={chosen === undefined ? undefined : "chevron-down"}
-          className={chosen === undefined ? undefined : "menu-choice"}
+          className={chosen === undefined ? undefined : "ds-menu-choice"}
           aria-haspopup="menu"
           aria-expanded={open}
           onClick={() => setOpened(!opened)}
         />
         {open && (
-          <Stack gap="menu-rows" role="menu" className="menu-list" onKeyDown={onKeyDown}>
+          <Stack gap="menu-rows" role="menu" className="ds-menu-list" onKeyDown={onKeyDown}>
             {items.map(({ name, icon, danger }) => (
               <button
                 key={name}
@@ -104,13 +104,13 @@ export function Menu({
                   ? { role: "menuitem" }
                   : { role: "menuitemradio", "aria-checked": name === chosen })}
                 tabIndex={-1}
-                className="menu-item"
+                className="ds-menu-item"
                 data-danger={danger || undefined}
                 onClick={() => choose(name)}
               >
                 <Stack as="span" direction="row" gap={8} align="center">
                   {icon && <Icon name={icon} size={16} />}
-                  <span className="menu-item-name">{name}</span>
+                  <span className="ds-menu-item-name">{name}</span>
                   {name === chosen && <Icon name="tick" size={16} />}
                 </Stack>
               </button>

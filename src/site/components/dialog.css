@@ -1,8 +1,8 @@
-.dialog-stage {
+.scrim-stage {
   background: var(--scrim);
 }
 
-.dialog-option {
+.quality-option {
   padding: var(--space-16);
   border: 0;
   border-radius: var(--radius-control);
@@ -13,22 +13,22 @@
     transform var(--motion-press) var(--motion-ease);
 }
 
-.dialog-option b {
+.quality-option b {
   font-size: var(--text-large);
   line-height: var(--leading-heading);
 }
 
-.dialog-option:hover {
+.quality-option:hover {
   transform: translateY(-2px);
 }
 
-.dialog-option:active {
+.quality-option:active {
   background: var(--neutral);
   transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dialog-option:is(:hover, :active) {
+  .quality-option:is(:hover, :active) {
     transform: none;
   }
 }

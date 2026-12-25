@@ -1,5 +1,5 @@
 /* It keeps its room while hidden, so showing it moves nothing. */
-.notice-pop {
+.pop-slot {
   width: 100%;
   visibility: hidden;
   opacity: 0;
@@ -10,14 +10,14 @@
     visibility var(--motion-pop);
 }
 
-.notice-pop[data-shown] {
+.pop-slot[data-shown] {
   visibility: visible;
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .notice-pop {
+  .pop-slot {
     transform: none;
   }
 }

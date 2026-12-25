@@ -1,29 +1,23 @@
-.card {
+.ds-card {
   padding: var(--space-16);
   border-radius: var(--radius-card);
 }
 
-.card:not([data-hue]) {
+.ds-card:not([data-hue]) {
   background: var(--surface);
 }
 
-.card[data-pressed] {
+.ds-card[data-pressed] {
   background: var(--hue-deep);
 }
 
-.card-title {
+.ds-card-title {
   font-size: var(--text-large);
   line-height: var(--leading-heading);
 }
 
-.block {
-  padding: var(--space-16);
-  border-radius: var(--radius-control);
-  background: var(--hue-soft, var(--page));
-}
-
 /* It takes the press at once and lets go slowly, so a quick tap is seen. */
-.card-button {
+.ds-card-button {
   display: block;
   border: 0;
   text-align: left;
@@ -32,22 +26,22 @@
     transform var(--motion-tile) var(--motion-ease);
 }
 
-.card-button small {
+.ds-card-button small {
   color: inherit;
 }
 
-.card-button:hover {
+.ds-card-button:hover {
   transform: translateY(-2px);
 }
 
-.card-button:active {
+.ds-card-button:active {
   background: var(--hue-deep);
   transform: scale(0.97);
   transition-duration: 0ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-button:is(:hover, :active) {
+  .ds-card-button:is(:hover, :active) {
     transform: none;
   }
 }

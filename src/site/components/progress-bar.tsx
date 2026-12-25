@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
+import { Badge } from "../../components/badge.tsx";
+import { Button } from "../../components/button.tsx";
+import { ProgressBar } from "../../components/progress-bar.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Badge } from "./parts/badge.tsx";
-import { Button } from "./parts/button.tsx";
-import { ProgressBar } from "./parts/progress-bar.tsx";
 import { Matrix, OnHue, Pair, Panel, Row, Sample } from "./parts/specimen.tsx";
 import "./progress-bar.css";
 

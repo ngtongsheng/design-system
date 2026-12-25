@@ -8,7 +8,7 @@
 }
 
 .progress-beside > b,
-.row:has(> .progress) > b {
+.row:has(> .ds-progress) > b {
   flex: none;
   width: 64px;
 }

@@ -1,4 +1,4 @@
-.switch {
+.ds-switch {
   --knob: 24px;
   --knob-pressed: 28px;
   --knob-room: 3px;
@@ -13,7 +13,7 @@
   transition: background-color var(--motion-press) var(--motion-ease);
 }
 
-.switch[data-small] {
+.ds-switch[data-small] {
   --knob: 18px;
   --knob-pressed: 20px;
   --knob-room: 2px;
@@ -21,15 +21,15 @@
   width: 36px;
 }
 
-.switch[aria-checked="true"] {
+.ds-switch[aria-checked="true"] {
   background: var(--ink);
 }
 
-.switch:hover {
+.ds-switch:hover {
   filter: brightness(0.95);
 }
 
-.switch-knob {
+.ds-switch-knob {
   position: relative;
   left: 0;
   display: grid;
@@ -43,48 +43,48 @@
     width var(--motion-press) var(--motion-ease);
 }
 
-.switch:disabled .switch-knob {
+.ds-switch:disabled .ds-switch-knob {
   background: var(--track-off);
 }
 
-.switch[aria-checked="true"] .switch-knob {
+.ds-switch[aria-checked="true"] .ds-switch-knob {
   left: calc(100% - var(--knob));
 }
 
 /* The knob stretches towards the middle and stays inside its track. */
-.switch:active:not(:disabled) .switch-knob {
+.ds-switch:active:not(:disabled) .ds-switch-knob {
   width: var(--knob-pressed);
 }
 
-.switch[aria-checked="true"]:active:not(:disabled) .switch-knob {
+.ds-switch[aria-checked="true"]:active:not(:disabled) .ds-switch-knob {
   left: calc(100% - var(--knob-pressed));
 }
 
-.switch:disabled {
+.ds-switch:disabled {
   background: var(--page);
   filter: none;
 }
 
-.switch[aria-busy="true"] {
+.ds-switch[aria-busy="true"] {
   pointer-events: none;
 }
 
-.switch[aria-busy="true"] .switch-knob::after {
+.ds-switch[aria-busy="true"] .ds-switch-knob::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--ink);
   content: "";
-  animation: dot var(--motion-dots) ease-in-out infinite;
+  animation: ds-dot var(--motion-dots) ease-in-out infinite;
 }
 
-.switch[data-small][aria-busy="true"] .switch-knob::after {
+.ds-switch[data-small][aria-busy="true"] .ds-switch-knob::after {
   width: 6px;
   height: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch[aria-busy="true"] .switch-knob::after {
+  .ds-switch[aria-busy="true"] .ds-switch-knob::after {
     animation: none;
   }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card as SharedCard } from "../components/card.tsx";
 import { Stack } from "../layout/stack.tsx";
 
 export function Page({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
@@ -38,14 +39,14 @@ export function Rules({ items }: { items: string[] }) {
 
 export function Card({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <Stack gap={8} className="card">
+    <SharedCard>
       <h4>{title}</h4>
       <Stack gap={16}>
         {lines.map((line) => (
           <p key={line}>{line}</p>
         ))}
       </Stack>
-    </Stack>
+    </SharedCard>
   );
 }
 

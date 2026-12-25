@@ -1,8 +1,8 @@
 import { type CSSProperties, Fragment, type ReactNode } from "react";
+import type { Hue } from "../../../components/hue.ts";
 import { Grid } from "../../../layout/grid.tsx";
 import { Stack } from "../../../layout/stack.tsx";
-import type { Hue } from "./hue.ts";
-import "./hue.css";
+import "../../../components/hue.css";
 import "./specimen.css";
 
 type MatrixProps = {

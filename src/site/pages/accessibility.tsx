@@ -1,3 +1,4 @@
+import { Button } from "../../components/button.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
@@ -30,9 +31,7 @@ export function Accessibility() {
       </Section>
       <Section title="Focus">
         <Stack direction="row" gap={24} align="center" className="stage">
-          <button type="button" className="button button-quiet focus-sample">
-            Settings
-          </button>
+          <Button label="Settings" tone="quiet" className="focus-sample" />
         </Stack>
       </Section>
       <Rules

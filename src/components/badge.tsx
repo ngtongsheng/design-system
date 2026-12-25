@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import { Stack } from "../../../layout/stack.tsx";
+import { Stack } from "../layout/stack.tsx";
 import "./badge.css";
+// For the keyframes of the dot.
+import "./dots.css";
 
 export type BadgeState = "ready" | "waiting" | "working" | "done" | "failed";
 
@@ -18,7 +20,7 @@ type BadgeProps = {
 export function Badge({ state, dot, white = false, fixed = false, children }: BadgeProps) {
   return (
     <span
-      className="badge"
+      className="ds-badge"
       data-state={state}
       data-dot={dot}
       data-white={white || undefined}
@@ -26,7 +28,7 @@ export function Badge({ state, dot, white = false, fixed = false, children }: Ba
     >
       {dot ? (
         <Stack as="span" direction="row" gap={8} align="center">
-          <span className="badge-dot" />
+          <span className="ds-badge-dot" />
           {children}
         </Stack>
       ) : (

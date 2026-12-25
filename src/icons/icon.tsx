@@ -1,3 +1,5 @@
+import { Drawing } from "./drawing.tsx";
+
 const paths = {
   minimise: "M5 12h14",
   maximise: "M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
@@ -30,24 +32,11 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
+export const iconNames = Object.keys(paths) as IconName[];
+
 /** Only play and pause are filled; every other drawing is a 2px line. */
 const filled: IconName[] = ["play", "pause"];
 
-export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
-  const solid = filled.includes(name);
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill={solid ? "currentColor" : "none"}
-      stroke={solid ? "none" : "currentColor"}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={paths[name]} />
-    </svg>
-  );
+export function Icon({ name, size }: { name: IconName; size?: number }) {
+  return <Drawing path={paths[name]} size={size} filled={filled.includes(name)} />;
 }

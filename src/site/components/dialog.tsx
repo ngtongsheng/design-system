@@ -1,17 +1,17 @@
 import { useRef } from "react";
+import { Button } from "../../components/button.tsx";
+import { Dialog, DialogSurface } from "../../components/dialog.tsx";
+import { LabelledField } from "../../components/text-field.tsx";
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
-import { Button } from "./parts/button.tsx";
-import { Dialog, DialogSurface } from "./parts/dialog.tsx";
-import { LabelledField } from "./parts/text-field.tsx";
 import "./dialog.css";
 
 const confirm = { title: "Delete this item?", detail: <p>Its files are removed.</p> };
 
 function Quality({ name, detail }: { name: string; detail: string }) {
   return (
-    <button type="button" className="dialog-option">
+    <button type="button" className="quality-option">
       <Stack as="span" gap={8}>
         <b>{name}</b>
         <small>{detail}</small>
@@ -43,7 +43,7 @@ function LiveDialog() {
 export function DialogPage() {
   return (
     <Page title="Dialog" lead="Only when we cannot decide for you.">
-      <Stack direction="row" gap={24} className="stage dialog-stage">
+      <Stack direction="row" gap={24} className="stage scrim-stage">
         <DialogSurface
           {...confirm}
           answers={
@@ -55,7 +55,7 @@ export function DialogPage() {
         />
       </Stack>
       <Section title="With a field">
-        <Stack direction="row" gap={24} className="stage dialog-stage">
+        <Stack direction="row" gap={24} className="stage scrim-stage">
           <DialogSurface
             title="Rename"
             answers={
@@ -70,7 +70,7 @@ export function DialogPage() {
         </Stack>
       </Section>
       <Section title="In a hue">
-        <Stack direction="row" gap={24} className="stage dialog-stage">
+        <Stack direction="row" gap={24} className="stage scrim-stage">
           <DialogSurface
             title="Choose a quality"
             hue="yellow"
@@ -85,7 +85,7 @@ export function DialogPage() {
         </Stack>
       </Section>
       <Section title="Width">
-        <Stack direction="row" gap={24} className="stage dialog-stage">
+        <Stack direction="row" gap={24} className="stage scrim-stage">
           <DialogSurface
             {...confirm}
             narrow

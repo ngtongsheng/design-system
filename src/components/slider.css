@@ -1,6 +1,6 @@
 /* The input is unseen and keeps the keyboard and the press area. The knob and bar follow --share, from 0 to 1. */
 
-.slider {
+.ds-slider {
   --knob: 20px;
   --bar: 8px;
 
@@ -12,12 +12,12 @@
   height: var(--knob);
 }
 
-.slider[data-small] {
+.ds-slider[data-small] {
   --knob: 14px;
   --bar: 4px;
 }
 
-.slider-track {
+.ds-slider-track {
   position: absolute;
   top: calc(50% - var(--bar) / 2);
   right: 0;
@@ -27,7 +27,7 @@
   background: var(--track);
 }
 
-.slider-fill {
+.ds-slider-fill {
   position: absolute;
   inset: 0 auto 0 0;
   width: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--share));
@@ -36,7 +36,7 @@
   transition: width var(--motion-slide) var(--motion-ease);
 }
 
-.slider-dot {
+.ds-slider-dot {
   position: absolute;
   top: calc(50% - 2px);
   left: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--dot) - 2px);
@@ -47,11 +47,11 @@
   transition: background-color var(--motion-slide) var(--motion-ease);
 }
 
-.slider-dot[data-passed] {
+.ds-slider-dot[data-passed] {
   background: var(--surface);
 }
 
-.slider-knob {
+.ds-slider-knob {
   position: absolute;
   top: 0;
   left: calc((100% - var(--knob)) * var(--share));
@@ -67,13 +67,13 @@
 }
 
 /* While dragging, the knob stays under the pointer. */
-.slider[data-dragging] :is(.slider-fill, .slider-knob) {
+.ds-slider[data-dragging] :is(.ds-slider-fill, .ds-slider-knob) {
   transition:
     transform var(--motion-press) var(--motion-ease),
     box-shadow var(--motion-press) var(--motion-ease);
 }
 
-.slider input {
+.ds-slider input {
   position: absolute;
   inset: -8px 0;
   width: 100%;
@@ -83,53 +83,53 @@
   cursor: grab;
 }
 
-.slider input::-webkit-slider-thumb {
+.ds-slider input::-webkit-slider-thumb {
   width: var(--knob);
   height: calc(var(--knob) + 16px);
   appearance: none;
 }
 
-.slider input::-moz-range-thumb {
+.ds-slider input::-moz-range-thumb {
   width: var(--knob);
   height: calc(var(--knob) + 16px);
   border: 0;
 }
 
-.slider input:active {
+.ds-slider input:active {
   cursor: grabbing;
 }
 
-.slider:hover .slider-knob {
+.ds-slider:hover .ds-slider-knob {
   box-shadow: var(--halo-hover);
   transform: scale(1.15);
 }
 
-.slider:active .slider-knob {
+.ds-slider:active .ds-slider-knob {
   box-shadow: var(--halo-pressed);
   transform: scale(1.3);
 }
 
-.slider[data-disabled] .slider-knob {
+.ds-slider[data-disabled] .ds-slider-knob {
   border-color: var(--ink-disabled);
   box-shadow: none;
   transform: none;
 }
 
-.slider:has(input:focus-visible) .slider-knob {
+.ds-slider:has(input:focus-visible) .ds-slider-knob {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-.slider[data-disabled] .slider-fill {
+.ds-slider[data-disabled] .ds-slider-fill {
   background: var(--ink-disabled);
 }
 
-.slider[data-disabled] input {
+.ds-slider[data-disabled] input {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slider:is(:hover, :active) .slider-knob {
+  .ds-slider:is(:hover, :active) .ds-slider-knob {
     transform: none;
   }
 }
