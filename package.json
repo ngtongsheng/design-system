@@ -9,8 +9,14 @@
     "./tokens.css": "./src/tokens/tokens.css",
     "./base.css": "./src/tokens/base.css"
   },
+  "bin": {
+    "check-design": "./bin/check-design.mjs"
+  },
   "files": [
+    "bin",
+    "check-design",
     "src",
+    "!check-design/*.test*.mjs",
     "!src/site",
     "!src/**/*.test.ts"
   ],
@@ -22,6 +28,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "check": "biome check .",
+    "check:design": "node bin/check-design.mjs --library src",
     "typecheck": "tsc",
     "test": "vitest run --passWithNoTests"
   },

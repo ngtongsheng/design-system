@@ -14,6 +14,7 @@ need pnpm "mise install"
   cd "."
   pnpm install --frozen-lockfile
   pnpm run check
+  pnpm run check:design
   pnpm run typecheck
   pnpm run test
   pnpm run build

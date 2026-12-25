@@ -9,6 +9,7 @@ A shared library that apps install from this repo as source, and a static Vite s
 - `src/components/`: the shared parts, one exported component per file with its CSS beside it. Every class starts with `ds-`, so it cannot clash with a class of an app.
 - `src/icons/`: `Icon` draws a shared icon by name; `Drawing` draws any path the same way, for an icon only one app needs.
 - `src/index.ts`: what an app imports by package name. `package.json` also exports `tokens.css` and `base.css`. A part that needs a style or keyframes imports the CSS itself, because apps drop modules they do not use.
+- `check-design/`, `bin/check-design.mjs`: the command `check-design <src>` that an app runs on its own source. `read-source.mjs` reads a file, one file per kind of rule finds things in it, `check-app.mjs` and `check-library.mjs` say which rules hold where. Plain `.mjs`, because Node does not strip types inside `node_modules`. `pnpm check:design` runs it on this repo with `--library`.
 - `src/site/`: the documentation site, built from the library by relative path. Entry: `index.html`. `app.tsx` is the shell, `pages.ts` the page list, one file per page in `pages/` and, for the shared components, in `components/`; the URL hash picks the page. `components/parts/` holds the specimen layout those pages use.
 - `.github/workflows/pages.yml`: a push to `main` builds the site and publishes it to GitHub Pages under `/design-system/`.
 

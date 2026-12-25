@@ -21,10 +21,10 @@ const neutrals = [
 
 function Band({ name, hex, token, className }: { name: string; hex: string; token: string; className: string }) {
   return (
-    <div className={`band ${className}`} style={{ background: `var(--${token})` }}>
+    <Stack direction="row" gap={8} className={`band ${className}`} style={{ background: `var(--${token})` }}>
       <span>{name}</span>
       <span>{hex}</span>
-    </div>
+    </Stack>
   );
 }
 
