@@ -1,0 +1,9 @@
+.icon-grid {
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.icon-cell {
+  padding: 12px 4px;
+}

@@ -1,0 +1,30 @@
+.type-row {
+  justify-content: space-between;
+}
+
+.type-row span {
+  line-height: var(--leading-heading);
+}
+
+.type-display {
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+}
+
+.type-title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+}
+
+.type-large {
+  font-size: var(--text-large);
+  font-weight: var(--weight-label);
+}
+
+.type-label {
+  font-weight: var(--weight-label);
+}
+
+.type-small {
+  font-size: var(--text-small);
+}

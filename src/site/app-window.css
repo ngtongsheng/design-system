@@ -1,0 +1,33 @@
+.app-ground {
+  background: var(--neutral);
+}
+
+.app-window {
+  width: 480px;
+  max-width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-control);
+  background: var(--page);
+  box-shadow: var(--shadow-float);
+}
+
+.app-title {
+  justify-content: space-between;
+  font-size: var(--text-title);
+}
+
+.app-title b {
+  font-weight: var(--weight-title);
+}
+
+.app-row {
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.app-row b {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--weight-label);
+}

@@ -1,0 +1,10 @@
+.flow-step {
+  padding: var(--space-8);
+  border-radius: var(--radius-control);
+  background: var(--neutral);
+  font-weight: var(--weight-label);
+}
+
+.flow-step.first {
+  background: var(--yellow);
+}

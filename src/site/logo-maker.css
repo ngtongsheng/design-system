@@ -1,0 +1,92 @@
+.maker-card {
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.maker-pad {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+}
+
+.maker-pad svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.maker-point {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.maker-point:hover {
+  border-color: rgb(255 255 255 / 50%);
+}
+
+.maker-point[aria-pressed="true"] {
+  border-color: var(--surface);
+  background: rgb(255 255 255 / 20%);
+}
+
+.maker-hue {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: var(--radius-control);
+}
+
+.maker-hue[data-hue="white"] {
+  border: 1px solid var(--track);
+}
+
+.maker-hue[aria-pressed="true"] {
+  border: 3px solid var(--ink);
+}
+
+.maker-hue:active {
+  transform: scale(0.96);
+}
+
+.maker-preview {
+  align-self: stretch;
+  flex: 1;
+  justify-content: center;
+  min-height: 280px;
+  border-radius: var(--radius-group);
+  background: var(--page);
+}
+
+.maker-lockup {
+  max-width: 100%;
+  padding: 0 var(--space-16);
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+  overflow-wrap: anywhere;
+}
+
+.maker-lockup span {
+  min-width: 0;
+}
+
+.maker-name {
+  align-self: stretch;
+}
+
+.maker-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--size-control);
+  padding: 0 var(--space-16);
+  border: var(--border-control) solid var(--track);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}

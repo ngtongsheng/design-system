@@ -1,0 +1,21 @@
+.contrast {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16);
+  border: 1px solid rgb(22 33 30 / 8%);
+  border-radius: var(--radius-group);
+}
+
+.contrast b {
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+}
+
+.contrast small {
+  color: inherit;
+}
+
+.focus-sample {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}

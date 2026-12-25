@@ -1,0 +1,25 @@
+.corner {
+  display: block;
+  width: 96px;
+  background: var(--ink);
+}
+
+.depth {
+  border: 1px solid var(--track);
+  background: var(--page);
+}
+
+.depth-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 110px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-weight: var(--weight-label);
+}
+
+.floating {
+  box-shadow: var(--shadow-float);
+}

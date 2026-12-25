@@ -1,0 +1,5 @@
+.window-outline {
+  border: 1px solid var(--track);
+  border-radius: var(--radius-control);
+  background: var(--page);
+}

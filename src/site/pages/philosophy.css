@@ -1,0 +1,5 @@
+.motto {
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-heading);
+}

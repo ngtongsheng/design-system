@@ -1,0 +1,184 @@
+/* Header, side menu and the text of a page. */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 max(var(--space-24), (100% - 1040px) / 2);
+  background: var(--page);
+}
+
+.brand {
+  padding-left: var(--space-16);
+  color: var(--ink);
+  font-size: var(--text-large);
+  font-weight: var(--weight-title);
+  text-decoration: none;
+}
+
+.segments {
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--neutral);
+}
+
+.segment {
+  position: relative;
+  flex: 1 0 auto;
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-weight: var(--weight-label);
+  pointer-events: none;
+  transition:
+    background-color var(--motion-press) var(--motion-ease),
+    color var(--motion-press) var(--motion-ease);
+}
+
+.segment input:checked + span {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.segment input:disabled {
+  cursor: default;
+}
+
+.segment input:focus-visible + span {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.segment input:hover:not(:checked, :disabled) + span {
+  background: var(--track);
+}
+
+.shell {
+  display: flex;
+  max-width: 1040px;
+  min-height: calc(100vh - 64px);
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: 64px;
+  flex: none;
+  width: 216px;
+  height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 32px var(--space-24) var(--space-24) 0;
+}
+
+.side-link {
+  flex: none;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.side-link:hover {
+  color: var(--ink);
+}
+
+.side-link[aria-current="page"] {
+  background: var(--neutral);
+  color: var(--ink);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 0 64px 32px;
+}
+
+.content h1 {
+  font-size: var(--text-display);
+}
+
+.content h2 {
+  font-size: var(--text-title);
+}
+
+.content h4 {
+  font-weight: var(--weight-label);
+}
+
+.content small {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.lead {
+  font-size: var(--text-large);
+}
+
+.statement {
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+}
+
+.rules {
+  padding-left: var(--space-16);
+  line-height: 1.8;
+}
+
+@media (max-width: 1090px) {
+  .shell {
+    padding: 0 var(--space-24);
+  }
+}
+
+@media (max-width: 700px) {
+  .bar {
+    position: static;
+    padding: var(--space-16);
+  }
+
+  .brand {
+    padding-left: 0;
+  }
+
+  .segments {
+    width: 100%;
+  }
+
+  .segment span {
+    padding: 0 4px;
+  }
+
+  .shell {
+    display: block;
+    padding: 0 var(--space-16);
+  }
+
+  .side {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
+  .content {
+    padding: var(--space-24) 0;
+  }
+}

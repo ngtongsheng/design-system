@@ -1,0 +1,54 @@
+.shell-diagram {
+  overflow: hidden;
+  border: 1px solid var(--track);
+  border-radius: var(--radius-group);
+  background: var(--page);
+}
+
+.shell-bar {
+  justify-content: space-between;
+  padding: var(--space-16);
+}
+
+.shell-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+.shell-controls i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--track);
+}
+
+.shell-main {
+  height: 192px;
+  padding: 0 var(--space-16) var(--space-16);
+}
+
+.shell-body {
+  flex: 1;
+}
+
+.shell-body i {
+  flex: 1;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.shell-side {
+  width: 80px;
+}
+
+.shell-side i {
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.shell-side i:first-child {
+  background: var(--neutral);
+}

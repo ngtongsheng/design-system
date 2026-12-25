@@ -1,0 +1,8 @@
+.rewrite > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.rewrite s {
+  color: var(--ink-soft);
+}

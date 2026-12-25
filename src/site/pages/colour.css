@@ -1,0 +1,56 @@
+.swatch {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.swatch-danger {
+  max-width: 200px;
+}
+
+.swatch-name {
+  font-size: var(--text-large);
+  font-weight: var(--weight-title);
+}
+
+.band {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px var(--space-16);
+  color: var(--on-hue);
+  font-weight: var(--weight-label);
+}
+
+.band-edge {
+  height: 56px;
+}
+
+.band-base {
+  height: 128px;
+}
+
+.band-danger {
+  height: 72px;
+  color: var(--on-danger);
+}
+
+.neutrals {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--track);
+  border-radius: var(--radius-card);
+}
+
+.band-neutral {
+  flex: 1 0 96px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  height: 110px;
+}
+
+.band-neutral.dark {
+  color: var(--on-ink);
+}

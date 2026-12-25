@@ -1,0 +1,52 @@
+/* The only source of space between things. No specificity, so a class can still place and size a Stack. */
+
+:where(.stack) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:where(.stack[data-direction="row"]) {
+  flex-direction: row;
+}
+
+:where(.stack[data-wrap]) {
+  flex-wrap: wrap;
+}
+
+:where(.stack[data-align="start"]) {
+  align-items: flex-start;
+}
+
+:where(.stack[data-align="center"]) {
+  align-items: center;
+}
+
+:where(.stack[data-align="end"]) {
+  align-items: flex-end;
+}
+
+:where(.stack[data-align="stretch"]) {
+  align-items: stretch;
+}
+
+:where(.stack[data-align="baseline"]) {
+  align-items: baseline;
+}
+
+:where(.grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
+}
+
+:where(.stack, .grid):where([data-gap="8"]) {
+  gap: var(--space-8);
+}
+
+:where(.stack, .grid):where([data-gap="16"]) {
+  gap: var(--space-16);
+}
+
+:where(.stack, .grid):where([data-gap="24"]) {
+  gap: var(--space-24);
+}

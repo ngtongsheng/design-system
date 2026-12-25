@@ -1,0 +1,92 @@
+.spacing-demo {
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.demo-window {
+  width: 440px;
+  max-width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--coral-soft);
+}
+
+.demo-body {
+  background: repeating-linear-gradient(45deg, var(--blue-soft) 0 4px, var(--surface) 4px 8px);
+}
+
+.demo-head {
+  justify-content: space-between;
+  padding: var(--space-8);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: var(--text-title);
+}
+
+.demo-head b {
+  font-weight: var(--weight-title);
+}
+
+.demo-card {
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--blue-soft);
+}
+
+.demo-group {
+  background: var(--yellow-soft);
+}
+
+.demo-item {
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.demo-item b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-item i {
+  flex: none;
+  width: 28px;
+  height: 12px;
+  border-radius: var(--radius-bar);
+  background: var(--track);
+}
+
+.spacing-key {
+  flex: 1;
+  min-width: 180px;
+}
+
+.spacing-step b {
+  flex: none;
+  width: 32px;
+}
+
+.spacing-step i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-bar);
+}
+
+.layout-demo {
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.demo-block {
+  display: block;
+  min-width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  background: var(--blue);
+}

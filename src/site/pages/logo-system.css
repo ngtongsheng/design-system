@@ -1,0 +1,9 @@
+.logo-examples {
+  grid-template-columns: repeat(4, minmax(0, 96px));
+  justify-content: center;
+}
+
+.logo-examples svg {
+  width: 100%;
+  height: auto;
+}
