@@ -61,6 +61,13 @@ that hue. A `Menu` shows the icon of the chosen option in its button.
 `onClose`, which Escape and a press outside call. A press on the anchor or on something marked `data-keeps-popup`
 leaves it open. In a view that the app draws scaled, `Popup` and `Menu` take the scale of their button.
 
+`Stepper` is a value between minus and plus. With `read` and `step` the value is a field: Enter sends it or keeps a bad
+text with its error, leaving drops a bad text, Escape restores and the arrow keys step. Without them it takes `onStep`
+and only the buttons step. `useTyping` puts the same rules on an app's own field.
+
+`Heading` takes `level`, its place in the outline, and `size`, its look. `DropZone` is a button that browses; it takes no
+drag events, so the app passes `over` from what the window reports.
+
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.

@@ -1,0 +1,40 @@
+.ds-drop-zone {
+  flex: none;
+  width: 100%;
+  padding: var(--space-24) var(--space-16);
+  border: var(--border-control) dashed var(--hue-deep, var(--track-off));
+  border-radius: var(--radius-group);
+  background: transparent;
+  transition:
+    border-color var(--motion-press) var(--motion-ease),
+    background-color var(--motion-press) var(--motion-ease);
+}
+
+.ds-drop-zone[data-roomy] {
+  padding-block: 40px;
+}
+
+.ds-drop-zone:hover {
+  border-color: var(--ink);
+}
+
+.ds-drop-zone[data-over] {
+  border-color: var(--ink);
+  background: var(--hue-soft, var(--page));
+}
+
+.ds-drop-zone-title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-large);
+  font-weight: var(--weight-label);
+}
+
+.ds-drop-zone-hint {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+/* Text on a hue is black. */
+[data-hue] .ds-drop-zone-hint {
+  color: inherit;
+}

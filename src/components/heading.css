@@ -1,0 +1,34 @@
+/* Two parts, so that an app's own rule for its headings does not reach it. */
+
+.ds-heading[data-size] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: var(--leading-heading);
+}
+
+.ds-heading[data-size="display"] {
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+  letter-spacing: -0.02em;
+}
+
+.ds-heading[data-size="title"] {
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+}
+
+.ds-heading[data-size="large"] {
+  font-size: var(--text-large);
+  font-weight: var(--weight-label);
+}
+
+.ds-heading[data-size="body"] {
+  font-size: var(--text-body);
+  font-weight: var(--weight-label);
+}
+
+.ds-heading[data-one-line] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

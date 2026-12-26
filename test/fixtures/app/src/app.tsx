@@ -9,8 +9,11 @@ import {
   Dialog,
   Dots,
   Drawing,
+  DropZone,
+  Figure,
   type Gap,
   Grid,
+  Heading,
   type Hue,
   Icon,
   type IconName,
@@ -23,6 +26,7 @@ import {
   Message,
   Notice,
   type NoticeTone,
+  Paragraph,
   PartIcon,
   Popup,
   ProgressBar,
@@ -30,6 +34,7 @@ import {
   Segments,
   Slider,
   Stack,
+  Stepper,
   Switch,
   TextField,
   type WindowActions,
@@ -169,6 +174,34 @@ export function App() {
             <Dots />
             <span>Checking the soil</span>
           </Stack>
+        </Card>
+
+        <Card>
+          <Heading level={2} size="large">
+            Harvest
+          </Heading>
+          <Figure value={`${depth}`} note="cm deep" />
+          <Paragraph>The depth of the next sowing.</Paragraph>
+          <Stepper
+            label="Depth"
+            text={`${depth} cm`}
+            read={(text) => {
+              const value = Number.parseInt(text, 10);
+              return value >= 1 && value <= 6 ? { ok: true, value } : { ok: false, error: "Type 1 to 6" };
+            }}
+            step={(text, direction) => {
+              const next = Number.parseInt(text, 10) + direction;
+              return next >= 1 && next <= 6 ? next : null;
+            }}
+            onSend={setDepth}
+          />
+          <Stepper
+            label="Spacing"
+            text={`${spacing} cm`}
+            canStep={(direction) => spacing + direction >= 0 && spacing + direction <= 40}
+            onStep={(direction) => setSpacing(spacing + direction)}
+          />
+          <DropZone title="Drop a sowing list" hint="CSV" onBrowse={() => say("Browsing")} />
         </Card>
 
         <Card title="Icons">

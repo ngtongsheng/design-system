@@ -1,0 +1,29 @@
+.ds-stepper {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ds-stepper > .ds-field,
+.ds-stepper-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The error is the red edge and the title: its words have no room here. */
+.ds-stepper .ds-field input[type="text"] {
+  padding-inline: var(--space-8);
+  font-weight: var(--weight-label);
+  text-align: center;
+}
+
+.ds-stepper-text {
+  font-weight: var(--weight-label);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ds-stepper:disabled .ds-stepper-text {
+  color: var(--ink-disabled);
+}
