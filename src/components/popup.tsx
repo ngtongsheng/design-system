@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useEffectEvent, useId, useLayoutEffect, useR
 import { createPortal } from "react-dom";
 import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
-import { menuPlace } from "./menu-place.ts";
+import { menuPlace, standingBox } from "./menu-place.ts";
 import { openOverlays } from "./open-overlays.ts";
 import { ownSize, restingBox } from "./resting-box.ts";
 import "./popup.css";
@@ -34,6 +34,8 @@ export function PopupSurface({ title, titleId, size, children }: PopupSurfacePro
 type PopupProps = Omit<PopupSurfaceProps, "titleId"> & {
   /** What opened it. It gets the keyboard back, and a press on it is left to the app. */
   anchor: HTMLElement;
+  /** What it stands above or below instead, such as the bar around the anchor. Across it still follows the anchor. */
+  placeBy?: HTMLElement | undefined;
   /** Which edges stand in line. It moves when the window would cut it off. */
   align?: "end" | "centre";
   /** Draws a ring round the anchor. */
@@ -46,7 +48,7 @@ type PopupProps = Omit<PopupSurfaceProps, "titleId"> & {
  * A small window by the button that opened it. Mounting opens it, and the rest of the app stays usable. A child that
  * wants the keyboard takes it in an effect: `autoFocus` comes before the popup is shown.
  */
-export function Popup({ anchor, align = "end", ring = false, onClose, ...surface }: PopupProps) {
+export function Popup({ anchor, placeBy = anchor, align = "end", ring = false, onClose, ...surface }: PopupProps) {
   const titleId = useId();
   const popup = useRef<HTMLDialogElement>(null);
 
@@ -68,9 +70,9 @@ export function Popup({ anchor, align = "end", ring = false, onClose, ...surface
     const element = popup.current;
     if (!element) return;
     const place = () => {
-      // An anchor that is gone has no place to stand by.
-      if (!anchor.isConnected) return;
-      const box = restingBox(anchor);
+      // What is gone has no place to stand by.
+      if (!anchor.isConnected || !placeBy.isConnected) return;
+      const box = standingBox(restingBox(anchor), restingBox(placeBy));
       // Before measuring: how high it may be depends on it.
       element.style.setProperty("--view-scale", String(box.scale));
       const { clientWidth, clientHeight } = document.documentElement;
@@ -98,7 +100,7 @@ export function Popup({ anchor, align = "end", ring = false, onClose, ...surface
       frame = requestAnimationFrame(place);
     };
     const onScroll = ({ target }: Event) => {
-      if (target instanceof Node && target.contains(anchor)) placeSoon();
+      if (target instanceof Node && (target.contains(anchor) || target.contains(placeBy))) placeSoon();
     };
     const resized = new ResizeObserver(place);
     resized.observe(element);
@@ -111,7 +113,7 @@ export function Popup({ anchor, align = "end", ring = false, onClose, ...surface
       window.removeEventListener("resize", placeSoon);
       document.removeEventListener("scroll", onScroll, true);
     };
-  }, [anchor, align]);
+  }, [anchor, placeBy, align]);
 
   useLayoutEffect(() => {
     if (!ring) return;

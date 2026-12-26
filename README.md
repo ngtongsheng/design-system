@@ -63,7 +63,8 @@ that hue. A `Menu` shows the icon of the chosen option in its button.
 
 `Popup` is a small window by the button that opened it, its `anchor`. The app renders it while it is open and stops in
 `onClose`, which Escape and a press outside call. A press on the anchor or on something marked `data-keeps-popup`
-leaves it open. In a view that the app draws scaled, `Popup` and `Menu` take the scale of their button.
+leaves it open. With `placeBy`, such as the bar around
+the anchor, it stands above or below that element and stays in line with the anchor. In a view that the app draws scaled, `Popup` and `Menu` take the scale of their button.
 
 `Stepper` is a value between minus and plus. With `read` and `step` the value is a field: Enter sends it or keeps a bad
 text with its error, leaving drops a bad text, Escape restores and the arrow keys step. Without them it takes `onStep`

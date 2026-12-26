@@ -20,7 +20,7 @@ function Size() {
   return <LabelledSlider label="Size" text={`${value} %`} value={value} max={100} onChange={setValue} />;
 }
 
-type LivePopupProps = Pick<ComponentProps<typeof Popup>, "size" | "align" | "ring"> & {
+type LivePopupProps = Pick<ComponentProps<typeof Popup>, "placeBy" | "size" | "align" | "ring"> & {
   label: string;
   tone?: ButtonTone;
   children?: ReactNode;
@@ -38,6 +38,17 @@ function LivePopup({ label, tone = "quiet", children = <Size />, ...popup }: Liv
         </Popup>
       )}
     </>
+  );
+}
+
+function BarPopup() {
+  const [bar, setBar] = useState<HTMLDivElement | null>(null);
+  return (
+    <div ref={setBar}>
+      <Stack direction="row" gap={16} className="stage">
+        {bar && <LivePopup label="By the bar" placeBy={bar} />}
+      </Stack>
+    </div>
   );
 }
 
@@ -66,6 +77,7 @@ export function PopupPage() {
           <LivePopup label="Centred" align="centre" />
           <LivePopup label="With a ring" ring />
         </Stack>
+        <BarPopup />
       </Section>
       <Section title="With a menu">
         <Stack direction="row" gap={16} className="stage">
@@ -88,6 +100,7 @@ export function PopupPage() {
       <Rules
         items={[
           "It opens by its button, above it where there is no room below.",
+          "A button in a bar passes the bar as `placeBy`, so the popup does not cover it.",
           "The rest of the page stays usable.",
           "Esc and a press outside close it. The button gets the keyboard back.",
           "Changes count at once. A question that must be answered is a Dialog.",

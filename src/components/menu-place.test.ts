@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { menuPlace } from "./menu-place.ts";
+import { menuPlace, standingBox } from "./menu-place.ts";
 
 const list = { width: 176, height: 120 };
 const view = { width: 400, height: 400 };
@@ -47,6 +47,13 @@ test("with room on no side it stays inside the window", () => {
 test("a list larger than the window starts at its corner", () => {
   const tiny = { width: 150, height: 100 };
   expect(menuPlace(button(50, 30), list, tiny, { align: "center", gap: 8 })).toMatchObject({ top: 0, left: 0 });
+});
+
+test("standing by another box, only above and below come from it", () => {
+  const bar = { left: 0, top: 328, right: 400, bottom: 400, scale: 1 };
+  const box = standingBox(button(180, 344), bar);
+  expect(box).toEqual({ left: 180, top: 328, right: 220, bottom: 400, scale: 1 });
+  expect(menuPlace(box, list, view, { align: "end", gap: 8 })).toMatchObject({ side: "up", top: 200, left: 44 });
 });
 
 test("in a scaled view the list, its gap and the edge have the scale of the button", () => {

@@ -14,6 +14,11 @@ type Placing = {
   edge?: number;
 };
 
+/** Across from the button, above and below from the box it stands by. */
+export function standingBox(button: Box, by: Box): Box {
+  return { ...button, top: by.top, bottom: by.bottom };
+}
+
 /**
  * Where a menu's list or a popup stands. It opens down where it was asked to, or the other way when the window would cut
  * it off there and not here. With room on neither side it covers its button rather than leave the window.
