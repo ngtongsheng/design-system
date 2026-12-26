@@ -11,6 +11,7 @@ import { MenuPage } from "./components/menu.tsx";
 import { MessagePage } from "./components/message.tsx";
 import { NoticePage } from "./components/notice.tsx";
 import { ParagraphPage } from "./components/paragraph.tsx";
+import { PictureCardPage } from "./components/picture-card.tsx";
 import { PopupPage } from "./components/popup.tsx";
 import { ProgressBarPage } from "./components/progress-bar.tsx";
 import { SegmentsPage } from "./components/segments.tsx";
@@ -73,6 +74,7 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "badge", title: "Badge", section: "Components", Page: BadgePage },
   { id: "progress-bar", title: "Progress bar", section: "Components", Page: ProgressBarPage },
   { id: "card", title: "Card", section: "Components", Page: CardPage },
+  { id: "picture-card", title: "Picture card", section: "Components", Page: PictureCardPage },
   { id: "dialog", title: "Dialog", section: "Components", Page: DialogPage },
   { id: "menu", title: "Menu", section: "Components", Page: MenuPage },
   { id: "popup", title: "Popup", section: "Components", Page: PopupPage },

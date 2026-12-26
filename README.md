@@ -80,6 +80,9 @@ one number of a card, with its unit or fact.
 
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.
 
+`PictureCard` is a square picture, flush to the edge, over its caption. It is an option: the app gives the `listbox`
+around it, the roving `tabIndex` and the keys. `selected` puts a neutral ground behind the caption.
+
 `Grid` takes `min`, the smallest column width, or `columns`, a number of equal columns.
 
 Space between things comes from the `gap` of `Stack` and `Grid` (8, 16 or 24), not from margins. Every part and its

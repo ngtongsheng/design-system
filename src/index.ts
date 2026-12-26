@@ -13,6 +13,7 @@ export { Menu, type MenuOption } from "./components/menu.tsx";
 export { Message } from "./components/message.tsx";
 export { Notice, type NoticeTone } from "./components/notice.tsx";
 export { Paragraph } from "./components/paragraph.tsx";
+export { PictureCard } from "./components/picture-card.tsx";
 export { Popup } from "./components/popup.tsx";
 export { ProgressBar } from "./components/progress-bar.tsx";
 export { type SegmentOption, Segments } from "./components/segments.tsx";
