@@ -4,8 +4,12 @@
   /* The text colour, so it shows on white and on a hue. */
   --scroll-thumb: color-mix(in srgb, currentColor 50%, transparent);
   --scroll-thumb-held: color-mix(in srgb, currentColor 70%, transparent);
+  /* Round the thumb, for content that is as light or as dark as the thumb, such as a hue on a dark page. */
+  --scroll-thumb-edge: var(--surface);
   --scroll-bar: 10px; /* where a press counts; the thumb is thinner */
   --scroll-ends: 2px; /* kept free at both ends of the track, more where the corners are round */
+  /* How far the view reaches past the area on every side. A part whose view has a padding of its own sets 0px. */
+  --scroll-room: var(--focus-room);
 
   position: relative;
   display: flex;
@@ -14,13 +18,23 @@
   min-height: 0;
 }
 
-/* Positioned, so hidden inputs inside scroll with it and never stretch the document. */
+/* Positioned, so hidden inputs inside scroll with it and never stretch the document.
+   The margin takes back what the padding adds: a focus ring at the edge is whole and the content stays in its place. */
 .ds-scroll-area-view {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
+  margin: calc(-1 * var(--scroll-room));
+  padding: var(--scroll-room);
+  /* A control that gets the focus stops short of the edge, so its ring stays whole. */
+  scroll-padding: var(--focus-room);
   overflow: auto;
   scrollbar-width: none;
+}
+
+/* The ring of the view itself, at the same distance from the area as any other. */
+.ds-scroll-area-view:focus-visible {
+  outline-offset: calc(var(--focus-offset) - var(--scroll-room));
 }
 
 /* For a WebKit that does not know `scrollbar-width`. */
@@ -56,8 +70,8 @@
   right: max(var(--scroll-bar), var(--scroll-ends));
 }
 
-.ds-scroll-area[data-bar-shown][data-scrolls-y] > .ds-scroll-area-bar[data-way="y"],
-.ds-scroll-area[data-bar-shown][data-scrolls-x] > .ds-scroll-area-bar[data-way="x"] {
+.ds-scroll-area:is([data-bar-shown], [data-bar-kept])[data-scrolls-y] > .ds-scroll-area-bar[data-way="y"],
+.ds-scroll-area:is([data-bar-shown], [data-bar-kept])[data-scrolls-x] > .ds-scroll-area-bar[data-way="x"] {
   opacity: 1;
   pointer-events: auto;
 }
@@ -68,6 +82,7 @@
   position: absolute;
   border-radius: var(--radius-pill);
   background: var(--scroll-thumb);
+  box-shadow: 0 0 0 1px var(--scroll-thumb-edge);
   transition: background-color var(--motion-press) var(--motion-ease);
 }
 

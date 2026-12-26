@@ -26,11 +26,15 @@ function addsNoSpace(value) {
     .every((part) => ZERO_OR_AUTO.test(part));
 }
 
-/** `allowsGap` gets the value of a gap and says whether this file may write it. */
-export function cssSpacing(css, allowsGap = () => false) {
+const nothing = () => false;
+
+/** `allowsGap` and `allowsMargin` get a value and say whether this file may write it. */
+export function cssSpacing(css, allowsGap = nothing, allowsMargin = nothing) {
   return cssDeclarations(css)
     .filter(({ property, value }) =>
-      CSS_GAP.test(property) ? !allowsGap(value.trim()) : CSS_MARGIN.test(property) && !addsNoSpace(value),
+      CSS_GAP.test(property)
+        ? !allowsGap(value.trim())
+        : CSS_MARGIN.test(property) && !addsNoSpace(value) && !allowsMargin(value.trim()),
     )
     .map(({ index, property, written }) => ({ index, value: instead(`${property}: ${written}`) }));
 }

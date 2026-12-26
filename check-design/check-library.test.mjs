@@ -35,6 +35,13 @@ describe("the library", () => {
     ]);
   });
 
+  it("takes a padding back with a margin only in scroll-area.css", () => {
+    const css = ".ds-a { margin: calc(-1 * var(--scroll-room)); --scroll-room: 4px }";
+    expect(found({ "layout/scroll-area.css": css, "layout/app-shell.css": css })).toEqual([
+      "layout/app-shell.css:1 margin",
+    ]);
+  });
+
   it("has ds- classes, and colours only in tokens.css", () => {
     expect(
       found({

@@ -48,6 +48,7 @@
 /* The rows are cut off along the round corners, and the bar stays clear of them. */
 .ds-menu-scroll {
   --scroll-ends: var(--radius-control);
+  --scroll-room: 0px;
 
   border-radius: inherit;
 }

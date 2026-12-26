@@ -18,6 +18,7 @@
 /* The bar stays clear of the round corners. */
 .ds-popup-scroll {
   --scroll-ends: var(--radius-group);
+  --scroll-room: 0px;
 }
 
 .ds-popup-scroll > .ds-scroll-area-view {

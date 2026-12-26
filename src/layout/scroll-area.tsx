@@ -16,10 +16,19 @@ type ScrollAreaProps = HTMLAttributes<HTMLElement> & {
   as?: LayoutElement;
   /** Places and sizes the area, such as its greatest height. Padding goes on the content. */
   className?: string | undefined;
+  /** Keeps the bar shown while there is more than fits, where a cut-off end does not show that it scrolls. */
+  keepBar?: boolean;
 };
 
 /** Content that scrolls when it does not fit, under a thin bar that lies over it and shows only when needed. */
-export function ScrollArea({ ref, as: Element = "div", className, children, ...rest }: ScrollAreaProps) {
+export function ScrollArea({
+  ref,
+  as: Element = "div",
+  className,
+  keepBar = false,
+  children,
+  ...rest
+}: ScrollAreaProps) {
   const area = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLElement>(null);
   const barY = useRef<HTMLDivElement>(null);
@@ -32,7 +41,11 @@ export function ScrollArea({ ref, as: Element = "div", className, children, ...r
   }, []);
 
   return (
-    <div ref={area} className={className ? `ds-scroll-area ${className}` : "ds-scroll-area"}>
+    <div
+      ref={area}
+      className={className ? `ds-scroll-area ${className}` : "ds-scroll-area"}
+      data-bar-kept={keepBar || undefined}
+    >
       <Element
         {...rest}
         // A ref for any of the elements it can be.

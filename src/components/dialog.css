@@ -37,6 +37,8 @@
 
 /* The room is inside the part that scrolls. */
 .ds-dialog > .ds-dialog-body {
+  --scroll-room: 0px;
+
   padding: 0;
 }
 

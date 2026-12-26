@@ -10,6 +10,9 @@ import { undeclaredTokens } from "./tokens.mjs";
 const TOKENS_FILE = "tokens/tokens.css";
 /** The only file that writes a gap. */
 const LAYOUT_FILE = "layout/layout.css";
+/** Its margin takes back its own padding, so it puts no space between two things. */
+const SCROLL_FILE = "layout/scroll-area.css";
+const PADDING_TAKEN_BACK = "calc(-1 * var(--scroll-room))";
 const SPACE_TOKEN = /^var\(--space-[\w-]+\)$/;
 
 const isSite = ({ file }) => file.startsWith("site/");
@@ -37,7 +40,11 @@ function libraryFindings({ file, css, script }) {
 
 function spacing({ file, css, script }) {
   if (script) return scriptSpacing(script);
-  return cssSpacing(css, (gap) => file === LAYOUT_FILE && SPACE_TOKEN.test(gap));
+  return cssSpacing(
+    css,
+    (gap) => file === LAYOUT_FILE && SPACE_TOKEN.test(gap),
+    (margin) => file === SCROLL_FILE && margin === PADDING_TAKEN_BACK,
+  );
 }
 
 /** Every finding under the `src` folder of this repo, by file and line. */

@@ -143,3 +143,13 @@ owns the card.
 
 Why: apps may not style `ds-` classes.
 Rejected: restyling in the app.
+
+## 2026-12-26 · ScrollArea keeps room for a focus ring
+The view of `ScrollArea` reaches `--focus-room` past the area on every side and pads its content by the same, so a ring at
+the edge is whole and the content stays in its place. `AppShell`, `Dialog`, `Menu` and `Popup` pad their view themselves
+and set `--scroll-room: 0px`. The negative margin is the only one `check-design` allows in the library. An area flush with
+the edge of a parent that scrolls itself, such as the bare page, makes that parent scroll by 4px: put it in `AppShell`.
+`keepBar` keeps the bar shown while there is more than fits. The thumb has a thin edge in the colour of the surface.
+
+Why: apps drew their rings inward, a cut-off end gave no sign that it scrolls, and a light thumb was faint on a hue.
+Rejected: padding in every app, which shifts the content; `contain: layout`, which would hold an app's fixed parts.

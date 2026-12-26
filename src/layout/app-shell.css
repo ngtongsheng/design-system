@@ -88,6 +88,11 @@
   min-height: 0;
 }
 
+.ds-app-shell-side,
+.ds-app-shell-body {
+  --scroll-room: 0px;
+}
+
 .ds-app-shell-side > .ds-scroll-area-view,
 .ds-app-shell-body > .ds-scroll-area-view {
   padding: var(--space-8) var(--focus-room);
