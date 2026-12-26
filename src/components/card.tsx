@@ -9,6 +9,8 @@ type CardProps = {
   title?: string | undefined;
   /** 3 for a card under an `h2` of the screen. */
   titleLevel?: 2 | 3;
+  /** The accessible name of the card. */
+  label?: string;
   /** A quieter line under the title. */
   hint?: string;
   hue?: Hue;
@@ -23,7 +25,18 @@ type CardProps = {
 };
 
 /** A card, white or in a hue. */
-export function Card({ title, titleLevel = 2, hint, hue, pressed, onClick, gap = 8, className, children }: CardProps) {
+export function Card({
+  title,
+  titleLevel = 2,
+  label,
+  hint,
+  hue,
+  pressed,
+  onClick,
+  gap = 8,
+  className,
+  children,
+}: CardProps) {
   // A button holds no heading.
   const Title = onClick ? "b" : (`h${titleLevel}` as const);
   const content = (
@@ -45,6 +58,7 @@ export function Card({ title, titleLevel = 2, hint, hue, pressed, onClick, gap =
         data-hue={hue}
         data-pressed={pressed || undefined}
         aria-pressed={pressed}
+        aria-label={label}
         onClick={onClick}
       >
         <Stack as="span" gap={gap} className="ds-card-button-content">
@@ -59,6 +73,8 @@ export function Card({ title, titleLevel = 2, hint, hue, pressed, onClick, gap =
       className={className ? `ds-card ${className}` : "ds-card"}
       data-hue={hue}
       data-pressed={pressed || undefined}
+      role={label ? "group" : undefined}
+      aria-label={label}
     >
       {content}
     </Stack>

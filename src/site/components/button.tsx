@@ -68,6 +68,17 @@ export function ButtonPage() {
           ]}
         />
       </Section>
+      <Section title="Round">
+        <Stack direction="row" gap={8} align="center" wrap className="stage">
+          <Button label="Play" icon="play" iconOnly round />
+          <Button label="Pause" icon="pause" iconOnly round />
+          <Button label="Play" icon="play" iconOnly round tone="quiet" />
+          <Button label="Delete" icon="trash" iconOnly round tone="danger" />
+          <Button label="Play" icon="play" iconOnly round busy />
+          <Button label="Play" icon="play" iconOnly round disabled />
+          <Button label="Play all" icon="play" round />
+        </Stack>
+      </Section>
       <Section title="Width">
         <Pair>
           <Sample name="Fit to content">
@@ -116,6 +127,7 @@ export function ButtonPage() {
           "Words first. An icon alone only when it cannot mean two things.",
           "Red only inside a confirm.",
           "No hues. Colour is for things, not actions.",
+          "Round is for the one press that starts or stops something, such as play.",
           "While loading, dots replace the label. The width does not change.",
         ]}
       />

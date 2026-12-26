@@ -136,6 +136,9 @@ export function CardPage() {
           </Card>
         </Grid>
       </Section>
+      <Section title="Without a title">
+        <Card label="Storage">12 items, named Storage for a screen reader</Card>
+      </Section>
       <Section title="Can be pressed">
         <Choices />
       </Section>
@@ -143,6 +146,7 @@ export function CardPage() {
         items={[
           "Base is the card. Soft is a block inside it. Deep is that hue pressed.",
           "Text on a hue is black.",
+          "A card without a title takes a label, so it still has a name.",
           "A card you can press is one choice. It holds no buttons.",
           "One level inside a card, never two.",
           "Card and block pad 16 on every side.",

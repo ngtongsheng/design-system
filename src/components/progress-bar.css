@@ -29,6 +29,14 @@
   --progress-fill: var(--ink);
 }
 
+.ds-progress[data-tone="waiting"] {
+  --progress-fill: var(--yellow);
+}
+
+.ds-progress[data-tone="idle"] {
+  --progress-fill: var(--neutral-mark);
+}
+
 .ds-progress::-webkit-progress-bar {
   background: transparent;
 }
@@ -54,6 +62,10 @@
     linear-gradient(var(--progress-fill), var(--progress-fill)) 50% 0 / 33% 100% no-repeat
     var(--progress-track, var(--track));
   animation: ds-progress-sweep var(--motion-sweep) linear infinite;
+}
+
+.ds-progress:is([data-tone="waiting"], [data-tone="idle"]):indeterminate {
+  animation: none;
 }
 
 .ds-progress:indeterminate::-moz-progress-bar {

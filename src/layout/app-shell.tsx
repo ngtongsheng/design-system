@@ -24,7 +24,7 @@ export type WindowActions = Record<WindowAction, () => void> & {
 type AppShellProps = {
   /** The `h1` of the app. Its screens start at `h2`. */
   name: string;
-  logo?: ReactElement;
+  logo: ReactElement;
   /** Makes the logo and the name one button. */
   onHome?: () => void;
   /** The app's own controls in the bar. They end at the window buttons, or fill the bar if one of them grows. */

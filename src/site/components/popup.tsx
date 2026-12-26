@@ -102,6 +102,7 @@ export function PopupPage() {
           "It opens by its button, above it where there is no room below.",
           "A button in a bar passes the bar as `placeBy`, so the popup does not cover it.",
           "The rest of the page stays usable.",
+          "Wide has at least 304 inside its padding.",
           "Esc and a press outside close it. The button gets the keyboard back.",
           "Changes count at once. A question that must be answered is a Dialog.",
           "A list of choices is a Menu.",

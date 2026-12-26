@@ -31,6 +31,10 @@
   border-radius: var(--radius-pill);
 }
 
+.ds-button-round {
+  border-radius: var(--radius-pill);
+}
+
 .ds-button-wide {
   flex-shrink: 1;
   width: 100%;

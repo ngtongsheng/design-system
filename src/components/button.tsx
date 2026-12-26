@@ -12,6 +12,8 @@ type ButtonProps = Omit<ComponentProps<"button">, "children"> & {
   size?: "small" | undefined;
   /** Fills the width it is given. */
   wide?: boolean;
+  /** A pill at the normal size, mostly with `iconOnly`. A small button is one already. */
+  round?: boolean;
   busy?: boolean;
   icon?: IconSlot | undefined;
   iconAfter?: IconSlot | undefined;
@@ -24,6 +26,7 @@ export function Button({
   tone = "black",
   size,
   wide = false,
+  round = false,
   busy = false,
   icon,
   iconAfter,
@@ -38,6 +41,7 @@ export function Button({
   if (small) classes.push("ds-button-small");
   if (wide) classes.push("ds-button-wide");
   if (iconOnly) classes.push("ds-button-icon");
+  if (round) classes.push("ds-button-round");
   if (className) classes.push(className);
   // Unlike `disabled`, the button keeps the focus, so the click has to be stopped here.
   const inert = busy || ariaDisabled === true || ariaDisabled === "true";

@@ -26,7 +26,7 @@ window buttons and the places that drag the window. Leave it out in a browser. T
 and on the right elsewhere; `side` in `windowActions` says otherwise.
 
 ```tsx
-import { AppShell, Button, Card, Stack, type WindowActions } from "@ngtongsheng/design-system";
+import { AppShell, Button, Card, Icon, Stack, type WindowActions } from "@ngtongsheng/design-system";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const windowActions: WindowActions = {
@@ -37,7 +37,8 @@ const windowActions: WindowActions = {
 
 export function App() {
   return (
-    <AppShell name="Seed shelf" windowActions={windowActions} tools={<Button label="New packet" icon="plus" size="small" />}>
+    <AppShell name="Seed shelf" logo={<Icon name="grid" />}
+      windowActions={windowActions} tools={<Button label="New packet" icon="plus" size="small" />}>
       <Stack gap={24}>
         <Card title="Lantern beans" hint="Sown 3 March">
           The body is the app's own.

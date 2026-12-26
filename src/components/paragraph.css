@@ -4,3 +4,21 @@
   font-size: var(--text-body);
   font-weight: var(--weight-body);
 }
+
+/* Soft ink is too faint on some hues, so hue.css turns it black there. */
+.ds-paragraph[data-tone="soft"] {
+  color: var(--paragraph-soft, var(--ink-soft));
+}
+
+.ds-paragraph[data-keep-lines] {
+  white-space: pre-line;
+}
+
+/* A 16 px drawing stands level with the words. */
+.ds-paragraph svg {
+  vertical-align: -3px;
+}
+
+.ds-paragraph a {
+  color: inherit;
+}

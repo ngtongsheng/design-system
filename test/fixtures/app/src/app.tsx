@@ -169,9 +169,10 @@ export function App() {
           <PathField text="Documents\\Sowing lists" action="Change" onBrowse={() => say("Browsing")} />
           <Stack direction="row" gap={8} align="center">
             <Button label="Save packet" onClick={() => say(`Saved ${name || "a packet"}`)} />
+            <Button label="Water" icon="play" iconOnly round onClick={() => say("Watering")} />
             <Button ref={setSoilButton} label="Soil" tone="quiet" aria-expanded={mixing} onClick={() => setMixing(!mixing)} />
             {mixing && soilButton && (
-              <Popup anchor={soilButton} title="Soil" align="centre" ring onClose={() => setMixing(false)}>
+              <Popup anchor={soilButton} title="Soil" size="wide" align="centre" ring onClose={() => setMixing(false)}>
                 <LabelledSlider label="Spacing" text={`${spacing} cm`} value={spacing} onChange={setSpacing} max={40} />
               </Popup>
             )}
@@ -186,6 +187,11 @@ export function App() {
           </Heading>
           <Figure value={`${depth}`} note="cm deep" />
           <Paragraph>The depth of the next sowing.</Paragraph>
+          <Paragraph tone="soft" keepLines>
+            {"Deeper in summer.\nShallower in spring."}
+          </Paragraph>
+          <ProgressBar label="Next watering" tone="waiting" value={0.5} />
+          <ProgressBar label="Resting bed" tone="idle" value={0.2} />
           <Stepper
             label="Depth"
             text={`${depth} cm`}
@@ -216,6 +222,10 @@ export function App() {
               <span key={packet.name}>{`${packet.name}: ${packet.sown}`}</span>
             ))}
           </SowingDates>
+        </Card>
+
+        <Card label="Shed">
+          <Paragraph>The shed is shut.</Paragraph>
         </Card>
 
         <Card title="Icons">

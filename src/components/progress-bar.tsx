@@ -2,8 +2,8 @@ import "./progress-bar.css";
 
 type ProgressBarProps = {
   label: string;
-  /** `saving` is black, for a block of a hue. */
-  tone?: "working" | "done" | "failed" | "saving";
+  /** `saving` is black, for a block of a hue. `waiting` and `idle` stand still. */
+  tone?: "working" | "done" | "failed" | "saving" | "waiting" | "idle";
   /** From 0 to 1. Absent when the length is unknown. */
   value?: number;
   size?: "small" | undefined;

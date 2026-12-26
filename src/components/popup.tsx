@@ -10,7 +10,7 @@ import "./popup.css";
 type PopupSurfaceProps = {
   title: string;
   titleId?: string;
-  /** Left out: 256 wide. `wide` is 320. */
+  /** Left out: 256 wide. `wide` is 336. */
   size?: "wide" | undefined;
   children?: ReactNode;
 };

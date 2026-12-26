@@ -47,6 +47,7 @@
   --neutral-fill: var(--surface);
   --neutral-fill-hover: var(--page);
   --neutral-fill-pressed: var(--neutral);
+  --paragraph-soft: var(--on-hue);
 
   background: var(--hue);
   color: var(--on-hue);
@@ -62,4 +63,5 @@
   --neutral-fill: initial;
   --neutral-fill-hover: initial;
   --neutral-fill-pressed: initial;
+  --paragraph-soft: initial;
 }

@@ -70,6 +70,7 @@ export function WindowPage() {
       <Rules
         items={[
           "No system title bar.",
+          "The bar always shows the app's logo.",
           "Window buttons stand on the left on a Mac and on the right elsewhere.",
           "The top bar and edges drag the window. Cards and controls never do.",
           "Every app uses the same shell: bar, optional side, body. Only the body is its own.",

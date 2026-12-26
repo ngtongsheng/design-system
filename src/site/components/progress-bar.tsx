@@ -7,7 +7,7 @@ import { Page, Rules, Section } from "../page.tsx";
 import { Matrix, OnHue, Pair, Panel, Row, Sample } from "./parts/specimen.tsx";
 import "./progress-bar.css";
 
-type Bar = { tone?: "working" | "done" | "failed"; value?: number };
+type Bar = { tone?: "working" | "done" | "failed" | "waiting" | "idle"; value?: number };
 
 const sizes = (label: string, bar: Bar) => [
   <ProgressBar key="normal" label={label} {...bar} />,
@@ -45,6 +45,8 @@ export function ProgressBarPage() {
           { name: "Working", cells: sizes("Working", { value: 0.62 }) },
           { name: "Done", cells: sizes("Done", { tone: "done", value: 1 }) },
           { name: "Failed", cells: sizes("Failed", { tone: "failed", value: 0.4 }) },
+          { name: "Waiting", cells: sizes("Waiting", { tone: "waiting", value: 0.6 }) },
+          { name: "Idle", cells: sizes("Idle", { tone: "idle", value: 0.4 }) },
           { name: "Unknown", cells: sizes("Unknown length", {}) },
         ]}
       />
@@ -98,6 +100,12 @@ export function ProgressBarPage() {
               <Row name="Videos">
                 <ProgressBar label="Videos" value={0.2} size="small" />
               </Row>
+              <Row name="Music">
+                <ProgressBar label="Music" tone="waiting" value={0.6} />
+              </Row>
+              <Row name="Notes">
+                <ProgressBar label="Notes" tone="idle" value={0.4} />
+              </Row>
             </Panel>
           </OnHue>
         </Pair>
@@ -108,6 +116,7 @@ export function ProgressBarPage() {
           "A badge only when the bar cannot say it, such as Failed or Waiting.",
           "With a badge, both take the same hue.",
           "Unknown length keeps moving.",
+          "Waiting and idle never move.",
           "On a hue it sits on white.",
         ]}
       />
