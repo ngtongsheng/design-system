@@ -28,11 +28,13 @@
 .ds-menu-list {
   position: fixed;
   inset: auto;
+  display: flex;
+  flex-direction: column;
   width: var(--menu-width);
   max-height: calc(100% / var(--view-scale));
   margin: 0;
-  padding: 4px;
-  overflow: auto;
+  padding: 0;
+  overflow: visible;
   border: 0;
   border-radius: var(--radius-group);
   background: var(--surface);
@@ -41,6 +43,18 @@
   scale: var(--view-scale);
   transform-origin: 0 0;
   animation: ds-menu-pop var(--motion-pop) var(--motion-ease);
+}
+
+/* The rows are cut off along the round corners, and the bar stays clear of them. */
+.ds-menu-scroll {
+  --scroll-ends: var(--radius-control);
+
+  border-radius: inherit;
+}
+
+.ds-menu-scroll > .ds-scroll-area-view {
+  padding: 4px;
+  border-radius: inherit;
 }
 
 .ds-menu[data-side="up"] {

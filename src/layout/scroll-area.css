@@ -1,0 +1,88 @@
+/* A column, so the view gives way when the area is lower than its content, and fills an area that is higher.
+   No specificity, so a class can still place and size it. */
+:where(.ds-scroll-area) {
+  /* The text colour, so it shows on white and on a hue. */
+  --scroll-thumb: color-mix(in srgb, currentColor 50%, transparent);
+  --scroll-thumb-held: color-mix(in srgb, currentColor 70%, transparent);
+  --scroll-bar: 10px; /* where a press counts; the thumb is thinner */
+  --scroll-ends: 2px; /* kept free at both ends of the track, more where the corners are round */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Positioned, so hidden inputs inside scroll with it and never stretch the document. */
+.ds-scroll-area-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+/* For a WebKit that does not know `scrollbar-width`. */
+.ds-scroll-area-view::-webkit-scrollbar {
+  display: none;
+}
+
+/* Over content that has a layer of its own. Hidden, it lets every press through. */
+.ds-scroll-area-bar {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity var(--motion-tile) var(--motion-ease);
+}
+
+.ds-scroll-area-bar[data-way="y"] {
+  inset: var(--scroll-ends) 0 var(--scroll-ends) auto;
+  width: var(--scroll-bar);
+}
+
+.ds-scroll-area-bar[data-way="x"] {
+  inset: auto var(--scroll-ends) 0 var(--scroll-ends);
+  height: var(--scroll-bar);
+}
+
+.ds-scroll-area[data-scrolls-y][data-scrolls-x] > .ds-scroll-area-bar[data-way="y"] {
+  bottom: max(var(--scroll-bar), var(--scroll-ends));
+}
+
+.ds-scroll-area[data-scrolls-y][data-scrolls-x] > .ds-scroll-area-bar[data-way="x"] {
+  right: max(var(--scroll-bar), var(--scroll-ends));
+}
+
+.ds-scroll-area[data-bar-shown][data-scrolls-y] > .ds-scroll-area-bar[data-way="y"],
+.ds-scroll-area[data-bar-shown][data-scrolls-x] > .ds-scroll-area-bar[data-way="x"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The thumb. ScrollArea sets where it starts and how long it is. */
+.ds-scroll-area-bar::before {
+  content: "";
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: var(--scroll-thumb);
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+.ds-scroll-area-bar[data-way="y"]::before {
+  inset: 0 2px auto;
+  height: var(--thumb-length, 0);
+  transform: translateY(var(--thumb-from, 0));
+}
+
+.ds-scroll-area-bar[data-way="x"]::before {
+  inset: 2px auto 2px 0;
+  width: var(--thumb-length, 0);
+  transform: translateX(var(--thumb-from, 0));
+}
+
+.ds-scroll-area-bar:is(:hover, [data-dragged])::before {
+  background: var(--scroll-thumb-held);
+}

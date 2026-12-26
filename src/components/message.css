@@ -8,13 +8,5 @@
 .ds-message-lines {
   max-width: 60ch;
   max-height: 150px;
-  overflow: auto;
   white-space: pre-line;
-  scrollbar-width: thin;
-  scrollbar-color: var(--on-hue) transparent;
-}
-
-/* A line keeps its height, so that lines scroll rather than shrink. */
-.ds-message-lines > * {
-  flex-shrink: 0;
 }

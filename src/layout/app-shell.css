@@ -83,14 +83,9 @@
   min-height: 0;
 }
 
-/* Positioned, so hidden inputs inside scroll with the part and never stretch the document. */
-.ds-app-shell-side,
-.ds-app-shell-body {
-  position: relative;
-  overflow: auto;
+.ds-app-shell-side > .ds-scroll-area-view,
+.ds-app-shell-body > .ds-scroll-area-view {
   padding: var(--space-8) var(--focus-room);
-  scrollbar-width: thin;
-  scrollbar-color: var(--track-off) transparent;
 }
 
 .ds-app-shell-side {

@@ -1,4 +1,5 @@
 import { type ReactNode, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
+import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
 import type { Hue } from "./hue.ts";
 import { openOverlays } from "./open-overlays.ts";
@@ -34,9 +35,11 @@ export function DialogSurface({ title, titleId, hint, answers, hue, size, childr
         </b>
         {hint}
       </Stack>
-      <Stack gap={16} className="ds-dialog-body">
-        {children}
-      </Stack>
+      <ScrollArea className="ds-dialog-body">
+        <Stack gap={16} className="ds-dialog-content">
+          {children}
+        </Stack>
+      </ScrollArea>
       <Stack direction="row" gap={8} className="ds-dialog-answers">
         {answers}
       </Stack>

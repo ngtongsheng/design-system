@@ -41,6 +41,7 @@ import {
 } from "@ngtongsheng/design-system";
 import { useState } from "react";
 import { PacketLabel, sprout } from "./design/packet-label.tsx";
+import { SowingDates } from "./design/sowing-dates.tsx";
 
 type Packet = { name: string; sown: string; hue: Hue; tone: BadgeTone; state: string; grown: number };
 type Season = "spring" | "summer" | "autumn";
@@ -202,6 +203,14 @@ export function App() {
             onStep={(direction) => setSpacing(spacing + direction)}
           />
           <DropZone title="Drop a sowing list" hint="CSV" onBrowse={() => say("Browsing")} />
+        </Card>
+
+        <Card title="Sowing dates">
+          <SowingDates>
+            {packets.map((packet) => (
+              <span key={packet.name}>{`${packet.name}: ${packet.sown}`}</span>
+            ))}
+          </SowingDates>
         </Card>
 
         <Card title="Icons">

@@ -1,0 +1,5 @@
+@import "./tokens.css";
+
+.ui-sowing-dates {
+  max-height: var(--sowing-dates-height);
+}

@@ -1,6 +1,7 @@
 import { type KeyboardEvent, type Ref, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../icons/icon.tsx";
 import { type IconSlot, PartIcon } from "../icons/part-icon.tsx";
+import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { Button } from "./button.tsx";
 import { nextRow } from "./menu-next-row.ts";
@@ -89,8 +90,7 @@ export function MenuSurface<Id extends string | number>({
           onClick={onPress}
         />
         {opened && (
-          <Stack
-            gap="menu-rows"
+          <div
             role="menu"
             aria-label={label}
             // A press beside the rows keeps the focus, and so the keys, in the menu.
@@ -101,25 +101,31 @@ export function MenuSurface<Id extends string | number>({
             style={place && { top: place.top, left: place.left, width: place.width }}
             onKeyDown={onKeyDown}
           >
-            {options.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                {...(choice ? { role: "menuitemradio", "aria-checked": option.id === value } : { role: "menuitem" })}
-                tabIndex={-1}
-                disabled={option.disabled}
-                className="ds-menu-item"
-                data-danger={option.danger || undefined}
-                onClick={() => onPick?.(option.id)}
-              >
-                <Stack as="span" direction="row" gap={8} align="center">
-                  {option.icon && <PartIcon icon={option.icon} />}
-                  <span className="ds-menu-item-name">{option.label}</span>
-                  {option.id === value && <Icon name="tick" size={16} />}
-                </Stack>
-              </button>
-            ))}
-          </Stack>
+            <ScrollArea className="ds-menu-scroll">
+              <Stack gap="menu-rows">
+                {options.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    {...(choice
+                      ? { role: "menuitemradio", "aria-checked": option.id === value }
+                      : { role: "menuitem" })}
+                    tabIndex={-1}
+                    disabled={option.disabled}
+                    className="ds-menu-item"
+                    data-danger={option.danger || undefined}
+                    onClick={() => onPick?.(option.id)}
+                  >
+                    <Stack as="span" direction="row" gap={8} align="center">
+                      {option.icon && <PartIcon icon={option.icon} />}
+                      <span className="ds-menu-item-name">{option.label}</span>
+                      {option.id === value && <Icon name="tick" size={16} />}
+                    </Stack>
+                  </button>
+                ))}
+              </Stack>
+            </ScrollArea>
+          </div>
         )}
       </Stack>
     </div>

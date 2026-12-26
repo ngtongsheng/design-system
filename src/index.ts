@@ -28,4 +28,5 @@ export { type IconSlot, PartIcon } from "./icons/part-icon.tsx";
 export { AppShell, type WindowActions } from "./layout/app-shell.tsx";
 export type { Gap, LayoutElement } from "./layout/gap.ts";
 export { Grid } from "./layout/grid.tsx";
+export { ScrollArea } from "./layout/scroll-area.tsx";
 export { Stack } from "./layout/stack.tsx";

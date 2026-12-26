@@ -70,6 +70,8 @@ drag events, so the app passes `over` from what the window reports.
 
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 
+`ScrollArea` scrolls what does not fit, under a thin bar that lies over the content; its `ref` is the element that scrolls.
+
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.
 
 `Grid` takes `min`, the smallest column width, or `columns`, a number of equal columns.

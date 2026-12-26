@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { Card } from "./card.tsx";
 import type { Hue } from "./hue.ts";
@@ -28,12 +29,14 @@ export function Message({ tone, title, lines, children, announce = true }: Messa
     <div role={announce ? role : undefined} className="ds-message">
       <Card hue={hueByTone[tone]} title={title}>
         {lines.length > 0 && (
-          <Stack gap={8} className="ds-message-lines">
-            {/* The place is the key, because two lines can say the same. */}
-            {Object.entries(lines).map(([place, line]) => (
-              <p key={place}>{line}</p>
-            ))}
-          </Stack>
+          <ScrollArea className="ds-message-lines">
+            <Stack gap={8}>
+              {/* The place is the key, because two lines can say the same. */}
+              {Object.entries(lines).map(([place, line]) => (
+                <p key={place}>{line}</p>
+              ))}
+            </Stack>
+          </ScrollArea>
         )}
         {children && (
           <Stack direction="row" gap={8} wrap>

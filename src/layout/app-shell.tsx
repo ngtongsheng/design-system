@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "../components/button.tsx";
+import { ScrollArea } from "./scroll-area.tsx";
 import { Stack } from "./stack.tsx";
 import "./app-shell.css";
 
@@ -83,8 +84,10 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
           )}
         </Stack>
         <Stack direction="row" gap={8} className="ds-app-shell-main" data-tauri-drag-region={dragSelf}>
-          {side && <div className="ds-app-shell-side">{side}</div>}
-          <main className="ds-app-shell-body">{children}</main>
+          {side && <ScrollArea className="ds-app-shell-side">{side}</ScrollArea>}
+          <ScrollArea as="main" className="ds-app-shell-body">
+            {children}
+          </ScrollArea>
         </Stack>
       </Stack>
     </div>

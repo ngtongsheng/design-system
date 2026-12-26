@@ -35,33 +35,26 @@
   line-height: var(--leading-heading);
 }
 
-.ds-dialog-body {
-  min-height: 0;
-  overflow: auto;
+/* The room is inside the part that scrolls. */
+.ds-dialog > .ds-dialog-body {
+  padding: 0;
+}
+
+.ds-dialog-body > .ds-scroll-area-view {
+  padding: var(--space-8) var(--focus-room);
   /* A row that gets the focus stops short of the edge, so its ring stays whole. */
   scroll-padding: var(--space-8) var(--focus-room);
-  scrollbar-width: thin;
-  scrollbar-color: var(--track-off) transparent;
 }
 
-/* They scroll; none is squeezed to fit, whatever its own class says. */
-.ds-dialog > .ds-dialog-body > * {
-  flex-shrink: 0;
-}
-
-.ds-dialog > .ds-dialog-body {
-  padding-block: var(--space-8);
-}
-
-.ds-dialog > :has(+ .ds-dialog-body:not(:empty)) {
+.ds-dialog > :has(+ .ds-dialog-body > .ds-scroll-area-view > .ds-dialog-content:not(:empty)) {
   padding-bottom: 0;
 }
 
-.ds-dialog > .ds-dialog-body:not(:empty) + * {
+.ds-dialog > .ds-dialog-body:has(> .ds-scroll-area-view > .ds-dialog-content:not(:empty)) + * {
   padding-top: 0;
 }
 
-.ds-dialog-body:empty {
+.ds-dialog-body:has(> .ds-scroll-area-view > .ds-dialog-content:empty) {
   display: none;
 }
 
