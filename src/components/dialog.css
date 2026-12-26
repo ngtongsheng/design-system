@@ -1,5 +1,6 @@
 /* Its three parts each keep room for a focus ring, because the body scrolls and cuts off what leaves it. So the edge
-   is that much smaller, and a gap of 8 with the room on both sides shows as 16. */
+   is that much smaller, and a gap of 8 with the room on both sides shows as 16. A body with content keeps 8 above and
+   below, because a slider's knob reaches past its bar; its two neighbours then keep none towards it. */
 .ds-dialog {
   width: 100%;
   max-width: 380px;
@@ -38,7 +39,7 @@
   min-height: 0;
   overflow: auto;
   /* A row that gets the focus stops short of the edge, so its ring stays whole. */
-  scroll-padding: var(--focus-room);
+  scroll-padding: var(--space-8) var(--focus-room);
   scrollbar-width: thin;
   scrollbar-color: var(--track-off) transparent;
 }
@@ -46,6 +47,18 @@
 /* They scroll; none is squeezed to fit, whatever its own class says. */
 .ds-dialog > .ds-dialog-body > * {
   flex-shrink: 0;
+}
+
+.ds-dialog > .ds-dialog-body {
+  padding-block: var(--space-8);
+}
+
+.ds-dialog > :has(+ .ds-dialog-body:not(:empty)) {
+  padding-bottom: 0;
+}
+
+.ds-dialog > .ds-dialog-body:not(:empty) + * {
+  padding-top: 0;
 }
 
 .ds-dialog-body:empty {

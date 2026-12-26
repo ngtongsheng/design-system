@@ -3,6 +3,7 @@ import { BadgePage } from "./components/badge.tsx";
 import { ButtonPage } from "./components/button.tsx";
 import { CardPage } from "./components/card.tsx";
 import { DialogPage } from "./components/dialog.tsx";
+import { LabelledSliderPage } from "./components/labelled-slider.tsx";
 import { MenuPage } from "./components/menu.tsx";
 import { MessagePage } from "./components/message.tsx";
 import { NoticePage } from "./components/notice.tsx";
@@ -57,6 +58,7 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "switch", title: "Switch", section: "Components", Page: SwitchPage },
   { id: "segments", title: "Segments", section: "Components", Page: SegmentsPage },
   { id: "slider", title: "Slider", section: "Components", Page: SliderPage },
+  { id: "labelled-slider", title: "Labelled slider", section: "Components", Page: LabelledSliderPage },
   { id: "badge", title: "Badge", section: "Components", Page: BadgePage },
   { id: "progress-bar", title: "Progress bar", section: "Components", Page: ProgressBarPage },
   { id: "card", title: "Card", section: "Components", Page: CardPage },

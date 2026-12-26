@@ -1,5 +1,6 @@
 /* Bar, side and body each keep room for a focus ring inside their own box, because a part that scrolls cuts off what
-   leaves it. So the edge is that much smaller, and a gap of 8 with the room on both sides shows as 16. */
+   leaves it. So the edge is that much smaller, and a gap of 8 with the room on both sides shows as 16. Side and body
+   keep 8 above and below, because a slider's knob reaches past its bar; the bar above them then keeps none below. */
 
 /* No specificity, so a class can set another height. */
 :where(.ds-app-shell) {
@@ -14,12 +15,13 @@
 .ds-app-shell-frame {
   height: 100%;
   padding: calc(var(--space-24) - var(--focus-room));
+  padding-bottom: calc(var(--space-24) - var(--space-8));
 }
 
 .ds-app-shell-bar {
   flex: none;
   justify-content: space-between;
-  padding: var(--focus-room);
+  padding: var(--focus-room) var(--focus-room) 0;
 }
 
 /* The name gives way long before the tools do, but the logo and an ellipsis stay. */
@@ -86,7 +88,7 @@
 .ds-app-shell-body {
   position: relative;
   overflow: auto;
-  padding: var(--focus-room);
+  padding: var(--space-8) var(--focus-room);
   scrollbar-width: thin;
   scrollbar-color: var(--track-off) transparent;
 }
@@ -105,6 +107,7 @@
 @container (width < 480px) {
   .ds-app-shell-frame {
     padding: calc(var(--space-16) - var(--focus-room));
+    padding-bottom: calc(var(--space-16) - var(--space-8));
   }
 
   /* Rather a second row than controls under the window buttons. */

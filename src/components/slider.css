@@ -1,4 +1,5 @@
-/* The input is unseen and keeps the keyboard and the press area. The knob and bar follow --share, from 0 to 1. */
+/* The input is unseen and keeps the keyboard and the press area. The knob and bar follow --share, from 0 to 1.
+   The slider takes the room of its bar alone: knob, halo and press area reach past it. */
 
 .ds-slider {
   --knob: 20px;
@@ -9,7 +10,9 @@
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  height: var(--knob);
+  height: var(--bar);
+  /* A column would stretch it away from its bar. */
+  max-height: var(--bar);
 }
 
 .ds-slider[data-small] {
@@ -19,12 +22,16 @@
 
 .ds-slider-track {
   position: absolute;
-  top: calc(50% - var(--bar) / 2);
+  top: 0;
   right: 0;
   left: 0;
   height: var(--bar);
   border-radius: var(--radius-pill);
   background: var(--track);
+}
+
+[data-hue] .ds-slider-track {
+  background: var(--hue-soft);
 }
 
 .ds-slider-fill {
@@ -51,9 +58,20 @@
   background: var(--surface);
 }
 
+.ds-slider-mark {
+  position: absolute;
+  top: calc((var(--bar) - var(--knob)) / 2);
+  left: calc((100% - var(--knob)) * var(--mark));
+  width: var(--knob);
+  height: var(--knob);
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
 .ds-slider-knob {
   position: absolute;
-  top: 0;
+  top: calc((var(--bar) - var(--knob)) / 2);
   left: calc((100% - var(--knob)) * var(--share));
   width: var(--knob);
   height: var(--knob);
@@ -75,6 +93,7 @@
 
 .ds-slider input {
   position: absolute;
+  /* 8 past the bar and no more, so that a slider 8 away keeps its own bar. */
   inset: -8px 0;
   width: 100%;
   height: calc(100% + 16px);
@@ -85,13 +104,13 @@
 
 .ds-slider input::-webkit-slider-thumb {
   width: var(--knob);
-  height: calc(var(--knob) + 16px);
+  height: calc(var(--bar) + 16px);
   appearance: none;
 }
 
 .ds-slider input::-moz-range-thumb {
   width: var(--knob);
-  height: calc(var(--knob) + 16px);
+  height: calc(var(--bar) + 16px);
   border: 0;
 }
 
@@ -122,6 +141,10 @@
 
 .ds-slider[data-disabled] .ds-slider-fill {
   background: var(--ink-disabled);
+}
+
+.ds-slider[data-disabled] .ds-slider-mark {
+  border-color: var(--ink-disabled);
 }
 
 .ds-slider[data-disabled] input {

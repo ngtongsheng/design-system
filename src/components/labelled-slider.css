@@ -1,0 +1,42 @@
+/* A head of 20, a gap of 8 and the bar. */
+
+.ds-labelled-slider {
+  width: 100%;
+}
+
+.ds-labelled-slider-head {
+  justify-content: space-between;
+  height: 20px;
+  line-height: 20px;
+}
+
+.ds-labelled-slider-name {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-labelled-slider-value {
+  flex: none;
+  height: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-label);
+  white-space: nowrap;
+}
+
+button.ds-labelled-slider-value {
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--radius-bar);
+  background: var(--hue-soft, var(--page));
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+button.ds-labelled-slider-value:disabled {
+  color: var(--ink-disabled);
+}
+
+button.ds-labelled-slider-value:enabled:hover {
+  background: var(--hue-deep, var(--neutral));
+}

@@ -42,7 +42,7 @@ function SpeedNames() {
   );
 }
 
-const sizes = (state: { start: number; step?: number; disabled?: boolean }) => [
+const sizes = (state: { start: number; step?: number; mark?: number; disabled?: boolean }) => [
   <LiveSlider key="normal" label="Value" {...state} />,
   <LiveSlider key="small" label="Value, small" size="small" {...state} />,
 ];
@@ -64,6 +64,21 @@ export function SliderPage() {
             { name: "Five", cells: sizes({ start: 50, step: 25 }) },
             { name: "Three", cells: sizes({ start: 50, step: 50 }) },
             { name: "Disabled", cells: sizes({ start: 25, step: 25, disabled: true }) },
+          ]}
+        />
+      </Section>
+      <Section title="Marked and unknown">
+        <Matrix
+          columns={["Normal", "Small"]}
+          rows={[
+            { name: "Marked", cells: sizes({ start: 70, mark: 40 }) },
+            {
+              name: "Unknown",
+              cells: [
+                <Slider key="normal" label="Value" value={null} onChange={() => {}} />,
+                <Slider key="small" label="Value, small" size="small" value={null} onChange={() => {}} />,
+              ],
+            },
           ]}
         />
       </Section>
@@ -114,6 +129,7 @@ export function SliderPage() {
           "The result follows while you drag.",
           "The app decides whether to show a value, and how.",
           "Dots only for five stops or fewer.",
+          "A dashed mark shows a second place, such as the value before.",
         ]}
       />
     </Page>

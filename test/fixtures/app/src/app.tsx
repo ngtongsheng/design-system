@@ -16,6 +16,7 @@ import {
   type IconName,
   type IconSlot,
   iconNames,
+  LabelledSlider,
   type LayoutElement,
   Menu,
   type MenuOption,
@@ -77,6 +78,7 @@ export function App() {
   const [season, setSeason] = useState<Season>("spring");
   const [name, setName] = useState("");
   const [depth, setDepth] = useState(3);
+  const [spacing, setSpacing] = useState(10);
   const [remind, setRemind] = useState(true);
   const [removing, setRemoving] = useState<string>();
 
@@ -148,6 +150,7 @@ export function App() {
             <b>Depth: {depth} cm</b>
             <Slider label="Depth in cm" value={depth} onChange={setDepth} min={1} max={6} />
           </Block>
+          <LabelledSlider label="Spacing" text={`${spacing} cm`} value={spacing} onChange={setSpacing} max={40} />
           <Stack direction="row" gap={8} align="center">
             <Switch label="Remind me to water" on={remind} onFlip={() => setRemind(!remind)} />
             <span>Remind me to water</span>

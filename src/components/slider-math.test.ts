@@ -7,6 +7,15 @@ test("share is the place between min and max, held inside the track", () => {
   expect(sliderShare(120, 0, 100)).toBe(1);
 });
 
+test("a mark takes its share like a value", () => {
+  expect(sliderShare(56, 8, 104)).toBe(0.5);
+  expect(sliderShare(200, 8, 104)).toBe(1);
+});
+
+test("null has no share, which is not 0", () => {
+  expect(sliderShare(null, 0, 100)).toBeNull();
+});
+
 test("a range with no length draws at 0 and has no stops", () => {
   expect(sliderShare(5, 5, 5)).toBe(0);
   expect(sliderStops(5, 5, 1)).toEqual([]);

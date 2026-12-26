@@ -1,7 +1,8 @@
 const mostDots = 5;
 
-/** Where the value sits on the track, from 0 to 1. */
-export function sliderShare(value: number, min: number, max: number): number {
+/** Where a value or a mark sits on the track, from 0 to 1. `null`: there is none. */
+export function sliderShare(value: number | null, min: number, max: number): number | null {
+  if (value === null) return null;
   return max > min ? Math.min(Math.max((value - min) / (max - min), 0), 1) : 0;
 }
 
