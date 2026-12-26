@@ -42,6 +42,11 @@ small.matrix-head {
   --segments-hover: var(--track);
   --badge-ground: var(--page);
   --progress-track: var(--track);
+  --switch-off: initial;
+  --switch-none: initial;
+  --button-soft: initial;
+  --button-soft-hover: initial;
+  --button-soft-pressed: initial;
 
   width: 100%;
   padding: var(--space-16);

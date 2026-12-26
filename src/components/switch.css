@@ -9,7 +9,7 @@
   padding: var(--knob-room);
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--track-off);
+  background: var(--switch-off, var(--track-off));
   transition: background-color var(--motion-press) var(--motion-ease);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .ds-switch:disabled .ds-switch-knob {
-  background: var(--track-off);
+  background: var(--switch-off, var(--track-off));
 }
 
 .ds-switch[aria-checked="true"] .ds-switch-knob {
@@ -61,7 +61,7 @@
 }
 
 .ds-switch:disabled {
-  background: var(--page);
+  background: var(--switch-none, var(--page));
   filter: none;
 }
 

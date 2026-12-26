@@ -14,11 +14,12 @@
   width: 100%;
 }
 
-.ds-menu-choice svg {
+/* The chevron, which is last. The icon of the choice stays still. */
+.ds-menu-choice .ds-button-content > svg:last-child {
   transition: transform var(--motion-press) var(--motion-ease);
 }
 
-.ds-menu-choice[aria-expanded="true"] svg {
+.ds-menu-choice[aria-expanded="true"] .ds-button-content > svg:last-child {
   transform: rotate(180deg);
 }
 

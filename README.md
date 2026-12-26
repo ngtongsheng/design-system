@@ -54,6 +54,9 @@ The Tauri window then needs `"decorations": false` and four permissions: `core:w
 `Slider` takes the room of its bar; the knob reaches past it. `LabelledSlider` adds the name and the value above, and
 with `onTextPress` the value is a button. With `onStep` an arrow key calls it and the app moves the value.
 
+On a `data-hue` ground, a `Switch` that is off or disabled and a `Button` or `Menu` with `tone="soft"` take shades of
+that hue. A `Menu` shows the icon of the chosen option in its button.
+
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.

@@ -46,6 +46,7 @@ export function MenuPage() {
       <Section title="With icons">
         <Stack direction="row" gap={24} className="stage">
           <MenuSurface label="View" options={views} value="list" pinned />
+          <LiveMenu label="View" options={views} start="grid" tone="soft" />
         </Stack>
       </Section>
       <Section title="Actions">
@@ -73,9 +74,11 @@ export function MenuPage() {
         <Pair>
           <OnHue hue="yellow">
             <LiveMenu {...order} start="newest" tone="white" />
+            <LiveMenu label="View" options={views} start="list" tone="soft" />
           </OnHue>
           <OnHue hue="green">
             <LiveMenu {...more} tone="white" />
+            <LiveMenu label="View" options={views} start="grid" tone="soft" size="small" />
           </OnHue>
           <OnHue hue="blue">
             <LiveMenu {...order} start="newest" tone="white" size="small" />

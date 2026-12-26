@@ -38,7 +38,21 @@
   --segments-hover: var(--page);
   --badge-ground: var(--surface);
   --progress-track: var(--surface);
+  --switch-off: var(--hue-deep);
+  --switch-none: var(--hue-soft);
+  --button-soft: var(--hue-soft);
+  --button-soft-hover: var(--hue-deep);
+  --button-soft-pressed: color-mix(in srgb, var(--hue-deep) 88%, var(--ink));
 
   background: var(--hue);
   color: var(--on-hue);
+}
+
+/* A white dialog opened from inside a hue: initial lets each control fall back to its value on white. */
+.ds-dialog:not([data-hue]) {
+  --switch-off: initial;
+  --switch-none: initial;
+  --button-soft: initial;
+  --button-soft-hover: initial;
+  --button-soft-pressed: initial;
 }

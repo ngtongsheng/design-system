@@ -9,6 +9,7 @@ const tones: { tone: ButtonTone; label: string; icon: IconName }[] = [
   { tone: "black", label: "Add item", icon: "plus" },
   { tone: "quiet", label: "Settings", icon: "settings" },
   { tone: "danger", label: "Delete", icon: "trash" },
+  { tone: "soft", label: "Filter", icon: "list" },
 ];
 
 // Stands for a drawing only one app needs.
@@ -60,7 +61,7 @@ export function ButtonPage() {
       <Section title="Icon only">
         <Matrix
           compact
-          columns={["Primary", "Quiet", "Danger", "Loading", "Disabled"]}
+          columns={["Primary", "Quiet", "Danger", "Soft", "Loading", "Disabled"]}
           rows={[
             { name: "Normal", cells: icons() },
             { name: "Small", cells: icons("small") },
@@ -84,15 +85,18 @@ export function ButtonPage() {
           <OnHue hue="yellow">
             <Button label="Add item" icon="plus" />
             <Button label="Cancel" tone="white" />
+            <Button label="Filter" icon="list" tone="soft" size="small" />
           </OnHue>
           <OnHue hue="green">
             <Button label="Undo" icon="undo" iconOnly size="small" tone="white" />
             <Button label="Redo" icon="redo" iconOnly size="small" tone="white" />
             <Button label="Save" size="small" />
+            <Button label="Filter" icon="list" tone="soft" size="small" />
           </OnHue>
           <OnHue hue="blue">
             <Button label="Download" icon="download" tone="white" wide />
             <Button label="Search" icon="search" iconOnly tone="white" />
+            <Button label="Filter" icon="list" tone="soft" />
           </OnHue>
           <OnHue hue="coral">
             <Button label="Edit" icon="edit" iconOnly size="small" tone="white" />
@@ -100,6 +104,7 @@ export function ButtonPage() {
             <Button label="Download" icon="download" iconOnly size="small" tone="white" busy />
             <Button label="Search" icon="search" iconOnly size="small" tone="white" />
             <Button label="Settings" icon="settings" iconOnly size="small" tone="white" />
+            <Button label="Filter" icon="list" iconOnly size="small" tone="soft" />
           </OnHue>
         </Pair>
       </Section>

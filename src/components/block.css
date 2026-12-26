@@ -3,3 +3,10 @@
   border-radius: var(--radius-control);
   background: var(--hue-soft, var(--page));
 }
+
+/* A block on a hue is already the soft shade, so what would be soft on it takes the card's own. */
+.ds-block[data-hue],
+[data-hue] .ds-block {
+  --switch-none: var(--hue);
+  --button-soft: var(--hue);
+}

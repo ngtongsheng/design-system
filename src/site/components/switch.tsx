@@ -1,3 +1,6 @@
+import { Block } from "../../components/block.tsx";
+import type { Hue } from "../../components/hue.ts";
+import { Stack } from "../../layout/stack.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import { LiveSwitch } from "./parts/live.tsx";
 import { Matrix, OnHue, Pair, Panel, Row } from "./parts/specimen.tsx";
@@ -8,6 +11,25 @@ const sizes = (name: string, state: State) => [
   <LiveSwitch key="normal" label={name} {...state} />,
   <LiveSwitch key="small" label={`${name}, small`} size="small" {...state} />,
 ];
+
+const states: { name: string; state: State }[] = [
+  { name: "On", state: { start: true } },
+  { name: "Off", state: {} },
+  { name: "Loading", state: { start: true, busy: true } },
+  { name: "Loading, off", state: { busy: true } },
+  { name: "Disabled", state: { start: true, disabled: true } },
+  { name: "Disabled, off", state: { disabled: true } },
+];
+
+function States({ ground }: { ground: string }) {
+  return (
+    <Stack direction="row" gap={16} wrap>
+      {states.map(({ name, state }) => (
+        <LiveSwitch key={name} label={`${name}, ${ground}`} {...state} />
+      ))}
+    </Stack>
+  );
+}
 
 export function SwitchPage() {
   return (
@@ -58,6 +80,29 @@ export function SwitchPage() {
             </Panel>
           </OnHue>
         </Pair>
+      </Section>
+      <Section title="Every state on each ground">
+        <Matrix
+          columns={["On the hue", "On a block", "On a white panel"]}
+          rows={(["yellow", "green", "blue", "coral"] satisfies Hue[]).map((hue) => ({
+            name: hue,
+            cells: [
+              <OnHue key="hue" hue={hue}>
+                <States ground={hue} />
+              </OnHue>,
+              <OnHue key="block" hue={hue}>
+                <Block>
+                  <States ground={`${hue} block`} />
+                </Block>
+              </OnHue>,
+              <OnHue key="panel" hue={hue}>
+                <Panel>
+                  <States ground={`${hue} panel`} />
+                </Panel>
+              </OnHue>,
+            ],
+          }))}
+        />
       </Section>
       <Rules items={["It applies at once. There is no Save.", "Loading means the change has not landed yet."]} />
     </Page>

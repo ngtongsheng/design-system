@@ -96,6 +96,19 @@
   background: var(--neutral);
 }
 
+/* A shade of the card on a hue, grey on white. */
+.ds-button-soft {
+  background: var(--button-soft, var(--neutral));
+}
+
+.ds-button-soft:hover {
+  background: var(--button-soft-hover, var(--track));
+}
+
+.ds-button-soft:active {
+  background: var(--button-soft-pressed, var(--track-off));
+}
+
 /* A busy button is aria-disabled too, but keeps its own look. */
 .ds-button:is(:disabled, [aria-disabled="true"]:not([aria-busy="true"])) {
   background: var(--page);

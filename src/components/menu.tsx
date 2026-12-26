@@ -21,7 +21,7 @@ type MenuLookProps<Id extends string | number> = {
   options: readonly MenuOption<Id>[];
   /** The current choice. Without it the options are actions behind a More button. */
   value?: Id | undefined;
-  tone?: "quiet" | "white";
+  tone?: "quiet" | "white" | "soft";
   size?: "small" | undefined;
   /** Fills the width it is given. */
   wide?: boolean;
@@ -79,7 +79,7 @@ export function MenuSurface<Id extends string | number>({
           disabled={disabled}
           label={chosen?.label ?? label}
           aria-label={chosen && `${label}: ${chosen.label}`}
-          icon={choice ? undefined : "more"}
+          icon={choice ? chosen?.icon : "more"}
           iconOnly={!choice}
           iconAfter={choice ? "chevron-down" : undefined}
           className={choice ? "ds-menu-choice" : undefined}

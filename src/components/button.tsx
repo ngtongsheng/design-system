@@ -4,7 +4,7 @@ import { Stack } from "../layout/stack.tsx";
 import { Dots } from "./dots.tsx";
 import "./button.css";
 
-export type ButtonTone = "black" | "quiet" | "danger" | "white";
+export type ButtonTone = "black" | "quiet" | "danger" | "white" | "soft";
 
 type ButtonProps = Omit<ComponentProps<"button">, "children"> & {
   label: string;
