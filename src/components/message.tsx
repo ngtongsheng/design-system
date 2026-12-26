@@ -5,10 +5,13 @@ import type { Hue } from "./hue.ts";
 import type { NoticeTone } from "./notice.tsx";
 import "./message.css";
 
-const hueByTone: Record<NoticeTone, Hue> = { waiting: "yellow", done: "green", failed: "coral" };
+/** Danger is one line only, so it is a notice and never a message. */
+type MessageTone = Exclude<NoticeTone, "danger">;
+
+const hueByTone: Record<MessageTone, Hue> = { waiting: "yellow", done: "green", failed: "coral" };
 
 type MessageProps = {
-  tone: NoticeTone;
+  tone: MessageTone;
   title?: string;
   /** They scroll when there are many. */
   lines: string[];

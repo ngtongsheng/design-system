@@ -10,7 +10,9 @@ const slower = { tone: "waiting", text: "Low power: this will be slower" } as co
 const saved = { tone: "done", text: "Saved to Documents" } as const;
 const notOpened = { tone: "failed", text: "The link could not be opened" } as const;
 
-const sizes = (notice: typeof slower | typeof saved | typeof notOpened) => [
+const lost = { tone: "danger", text: "This deletes the file for good" } as const;
+
+const sizes = (notice: typeof slower | typeof saved | typeof notOpened | typeof lost) => [
   <Notice key="normal" {...notice} />,
   <Notice key="small" {...notice} size="small" />,
 ];
@@ -48,6 +50,7 @@ export function NoticePage() {
           { name: "Waiting", cells: sizes(slower) },
           { name: "Done", cells: sizes(saved) },
           { name: "Failed", cells: sizes(notOpened) },
+          { name: "Danger", cells: sizes(lost) },
         ]}
       />
       <Section title="With an action">
@@ -57,6 +60,9 @@ export function NoticePage() {
           </Notice>
           <Notice {...notOpened}>
             <Button label="Retry" size="small" tone="white" busy />
+          </Notice>
+          <Notice {...lost}>
+            <Button label="Keep it" size="small" tone="white" />
           </Notice>
           <Notice {...saved}>
             <Button label="Open" size="small" tone="white" />
@@ -72,6 +78,7 @@ export function NoticePage() {
         <Pair>
           <Sample name="Fit to content">
             <Notice tone="done" text="Saved" fit />
+            <Notice tone="danger" text="Cannot be undone" fit />
             <Notice tone="failed" text="No connection" fit>
               <Button label="Retry" size="small" tone="white" />
             </Notice>
@@ -94,8 +101,9 @@ export function NoticePage() {
           "One line, and at most one action.",
           "Take a message when it needs a title, a second line or more than one action.",
           "A small notice carries no action.",
-          "A notice is one of the hues, never white or grey.",
-          "It sits on neutral ground, never on a hue.",
+          "A notice is one of the hues or danger, never white or grey.",
+          "Danger is for harm and errors that cannot be undone.",
+          "It sits on neutral ground. Only a danger notice may sit on a hue.",
           "It stays until it is dealt with or dismissed.",
           "Never for news, tips or upsell.",
         ]}

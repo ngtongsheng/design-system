@@ -34,6 +34,16 @@
   background: var(--coral);
 }
 
+/* Harm and errors. Its small white button keeps dark text. */
+.ds-notice[data-tone="danger"] {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.ds-notice[data-tone="danger"] .ds-button {
+  color: var(--ink);
+}
+
 .ds-notice > svg {
   flex: none;
 }

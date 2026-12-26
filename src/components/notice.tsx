@@ -5,9 +5,14 @@ import "./notice.css";
 // For the light colour scheme.
 import "./hue.css";
 
-export type NoticeTone = "waiting" | "done" | "failed";
+export type NoticeTone = "waiting" | "done" | "failed" | "danger";
 
-const iconByTone: Record<NoticeTone, IconName> = { waiting: "clock", done: "tick", failed: "warning" };
+const iconByTone: Record<NoticeTone, IconName> = {
+  waiting: "clock",
+  done: "tick",
+  failed: "warning",
+  danger: "warning",
+};
 
 type NoticeProps = {
   tone: NoticeTone;
@@ -26,7 +31,7 @@ export function Notice({ tone, text, size, fit = false, children }: NoticeProps)
       direction="row"
       gap={8}
       align="center"
-      role={tone === "failed" ? "alert" : "status"}
+      role={tone === "failed" || tone === "danger" ? "alert" : "status"}
       className="ds-notice"
       data-tone={tone}
       data-small={size === "small" || undefined}

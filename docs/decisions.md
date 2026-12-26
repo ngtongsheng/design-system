@@ -81,3 +81,10 @@ looks do not change.
 
 Why: a screen reader moves by headings, and a button holds no heading.
 Rejected: a free level on both.
+
+## 2026-12-26 · A danger tone for Notice
+`Notice` takes `tone="danger"`: `--danger` ground, `--on-danger` text, announced as an `alert`. It is for harm
+that cannot be undone, and it alone may sit on a hue.
+
+Why: the owner asked for it for one app, ahead of the two-app rule.
+Rejected: a colour of the app's own.
