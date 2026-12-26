@@ -9,6 +9,7 @@ export { LabelledSlider } from "./components/labelled-slider.tsx";
 export { Menu, type MenuOption } from "./components/menu.tsx";
 export { Message } from "./components/message.tsx";
 export { Notice, type NoticeTone } from "./components/notice.tsx";
+export { Popup } from "./components/popup.tsx";
 export { ProgressBar } from "./components/progress-bar.tsx";
 export { type SegmentOption, Segments } from "./components/segments.tsx";
 export { Slider } from "./components/slider.tsx";

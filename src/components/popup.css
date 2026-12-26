@@ -1,0 +1,74 @@
+.ds-popup {
+  width: 256px;
+  max-width: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-16);
+  border-radius: var(--radius-group);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  text-align: left;
+}
+
+.ds-popup[data-wide] {
+  width: 320px;
+}
+
+/* It scrolls in a low window; none of its parts is squeezed to fit. */
+.ds-popup > * {
+  flex-shrink: 0;
+}
+
+.ds-popup-title {
+  overflow-wrap: anywhere;
+  font-size: var(--text-large);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-heading);
+}
+
+/* In the top layer. Popup sets where it stands and at which scale; the resets undo the browser's popover. The shadow
+   falls outside its box, so nothing may clip it. */
+.ds-popup-window {
+  --view-scale: 1;
+  --popup-from: var(--pop-rise);
+
+  position: fixed;
+  inset: auto;
+  flex-direction: column;
+  max-width: calc(100vw / var(--view-scale) - 2 * var(--space-16));
+  max-height: calc(100vh / var(--view-scale) - 2 * var(--space-16));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  scale: var(--view-scale);
+  transform-origin: 0 0;
+  animation: ds-popup-pop var(--motion-pop) var(--motion-ease);
+}
+
+.ds-popup-window:popover-open {
+  display: flex;
+}
+
+.ds-popup-window[data-side="up"] {
+  --popup-from: calc(-1 * var(--pop-rise));
+}
+
+/* It holds the focus only until the first Tab. */
+.ds-popup-window:focus-visible {
+  outline: none;
+}
+
+[data-popup-ring] {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+}
+
+@keyframes ds-popup-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--popup-from));
+  }
+}

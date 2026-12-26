@@ -5,6 +5,7 @@ import { Stack } from "../layout/stack.tsx";
 import { Button } from "./button.tsx";
 import { nextRow } from "./menu-next-row.ts";
 import { type MenuPlace, menuPlace } from "./menu-place.ts";
+import { ownSize, restingBox } from "./resting-box.ts";
 import "./menu.css";
 
 export type MenuOption<Id extends string | number = string> = {
@@ -131,16 +132,6 @@ type MenuProps<Id extends string | number> = MenuLookProps<Id> & {
   onPick: (id: Id) => void;
 };
 
-/** The box of the button without the motion of a hover or a press, which moves and scales it. */
-function restingBox(button: HTMLElement) {
-  // Only the button gives its row a height, and a scale keeps the middle.
-  const { top, bottom } = (button.parentElement ?? button).getBoundingClientRect();
-  const { left, right } = button.getBoundingClientRect();
-  const middle = (left + right) / 2;
-  const width = Number.parseFloat(getComputedStyle(button).width);
-  return { top, bottom, left: middle - width / 2, right: middle + width / 2 };
-}
-
 /** With a `value` it is a choice, without one a list of actions. */
 export function Menu<Id extends string | number>({ onPick, align = "center", wide = false, ...look }: MenuProps<Id>) {
   const [opened, setOpened] = useState(false);
@@ -154,15 +145,17 @@ export function Menu<Id extends string | number>({ onPick, align = "center", wid
     // Before the focus moves in: a list that is not shown cannot take it.
     list.togglePopover(true);
     const button = restingBox(trigger.current);
+    // Before measuring: how high it may be depends on it.
+    list.style.setProperty("--view-scale", String(button.scale));
+    // Not its rectangle, which the opening motion moves.
+    const { width, height } = ownSize(list);
     const { clientWidth, clientHeight } = document.documentElement;
     setPlace(
       menuPlace(
         button,
-        // Not its rectangle, which the opening motion moves.
-        { width: wide ? button.right - button.left : list.offsetWidth, height: list.offsetHeight },
+        { width: wide ? (button.right - button.left) / button.scale : width, height },
         { width: clientWidth, height: clientHeight },
-        Number.parseFloat(getComputedStyle(list).getPropertyValue("--space-8")),
-        align,
+        { align, gap: Number.parseFloat(getComputedStyle(list).getPropertyValue("--space-8")) },
       ),
     );
   }, [opened, align, wide]);

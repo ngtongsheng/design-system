@@ -1,6 +1,7 @@
 import { type ReactNode, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
 import { Stack } from "../layout/stack.tsx";
 import type { Hue } from "./hue.ts";
+import { openOverlays } from "./open-overlays.ts";
 import "./dialog.css";
 import "./hue.css";
 
@@ -52,9 +53,6 @@ type DialogProps = Omit<DialogSurfaceProps, "titleId"> & {
   open?: boolean;
 };
 
-/** Oldest first: Escape belongs to the last one. */
-const openDialogs: HTMLDialogElement[] = [];
-
 /** A modal window. The rest of the app is inert while it is open, and whatever had the focus gets it back. */
 export function Dialog({ onClose, locked = false, open = true, ...surface }: DialogProps) {
   const titleId = useId();
@@ -62,7 +60,7 @@ export function Dialog({ onClose, locked = false, open = true, ...surface }: Dia
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
-    if (openDialogs.at(-1) !== dialog.current) return;
+    if (openOverlays.at(-1) !== dialog.current) return;
     event.preventDefault();
     // A key held down asks once.
     if (!locked && !event.repeat) onClose();
@@ -74,13 +72,13 @@ export function Dialog({ onClose, locked = false, open = true, ...surface }: Dia
     element.showModal();
     // Not on a button: a ring there would be the first thing seen.
     element.focus({ preventScroll: true });
-    openDialogs.push(element);
+    openOverlays.push(element);
     // On the document, because the focus is on the body after a focused button goes away.
     const listener = (event: KeyboardEvent) => onKeyDown(event);
     document.addEventListener("keydown", listener);
     return () => {
       document.removeEventListener("keydown", listener);
-      openDialogs.splice(openDialogs.indexOf(element), 1);
+      openOverlays.splice(openOverlays.indexOf(element), 1);
       // Closing while still in the page is what hands the focus back.
       element.close();
     };

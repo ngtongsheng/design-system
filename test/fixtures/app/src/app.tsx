@@ -24,6 +24,7 @@ import {
   Notice,
   type NoticeTone,
   PartIcon,
+  Popup,
   ProgressBar,
   type SegmentOption,
   Segments,
@@ -80,6 +81,8 @@ export function App() {
   const [depth, setDepth] = useState(3);
   const [spacing, setSpacing] = useState(10);
   const [remind, setRemind] = useState(true);
+  const [soilButton, setSoilButton] = useState<HTMLButtonElement | null>(null);
+  const [mixing, setMixing] = useState(false);
   const [removing, setRemoving] = useState<string>();
 
   const say = (text: string) => setMessage({ tone: "done", text });
@@ -157,6 +160,12 @@ export function App() {
           </Stack>
           <Stack direction="row" gap={8} align="center">
             <Button label="Save packet" onClick={() => say(`Saved ${name || "a packet"}`)} />
+            <Button ref={setSoilButton} label="Soil" tone="quiet" aria-expanded={mixing} onClick={() => setMixing(!mixing)} />
+            {mixing && soilButton && (
+              <Popup anchor={soilButton} title="Soil" align="centre" ring onClose={() => setMixing(false)}>
+                <LabelledSlider label="Spacing" text={`${spacing} cm`} value={spacing} onChange={setSpacing} max={40} />
+              </Popup>
+            )}
             <Dots />
             <span>Checking the soil</span>
           </Stack>

@@ -2,6 +2,7 @@
   --menu-item: 36px;
   --menu-width: 176px;
   --menu-from: var(--menu-rise);
+  --view-scale: 1;
 
   flex: none;
 }
@@ -23,12 +24,12 @@
   transform: rotate(180deg);
 }
 
-/* Out of the flow, so opening it moves nothing. Menu sets where it stands; the resets undo the browser's popover. */
+/* Out of the flow, so opening it moves nothing. Menu sets where it stands and at which scale; the resets undo the browser's popover. */
 .ds-menu-list {
   position: fixed;
   inset: auto;
   width: var(--menu-width);
-  max-height: 100%;
+  max-height: calc(100% / var(--view-scale));
   margin: 0;
   padding: 4px;
   overflow: auto;
@@ -37,6 +38,8 @@
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-float);
+  scale: var(--view-scale);
+  transform-origin: 0 0;
   animation: ds-menu-pop var(--motion-pop) var(--motion-ease);
 }
 

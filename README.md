@@ -57,6 +57,10 @@ with `onTextPress` the value is a button. With `onStep` an arrow key calls it an
 On a `data-hue` ground, a `Switch` that is off or disabled and a `Button` or `Menu` with `tone="soft"` take shades of
 that hue. A `Menu` shows the icon of the chosen option in its button.
 
+`Popup` is a small window by the button that opened it, its `anchor`. The app renders it while it is open and stops in
+`onClose`, which Escape and a press outside call. A press on the anchor or on something marked `data-keeps-popup`
+leaves it open. In a view that the app draws scaled, `Popup` and `Menu` take the scale of their button.
+
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.
