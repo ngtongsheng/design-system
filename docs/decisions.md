@@ -88,3 +88,10 @@ that cannot be undone, and it alone may sit on a hue.
 
 Why: the owner asked for it for one app, ahead of the two-app rule.
 Rejected: a colour of the app's own.
+
+## 2026-12-26 · Window buttons stand on the left on a Mac
+`windowActions.side` is `"left"` or `"right"`. Left out: left on a Mac, right elsewhere. The left order is close,
+minimise, maximise. This replaces the rule of `docs/architecture.md` that had them at the right on every OS.
+
+Why: the owner wants the app's own buttons where a Mac has them.
+Rejected: the app deciding every time.

@@ -24,6 +24,11 @@
   padding: var(--focus-room) var(--focus-room) 0;
 }
 
+/* The name follows the buttons, also with no tools to fill the bar. */
+.ds-app-shell-bar[data-window-side="left"] {
+  justify-content: flex-start;
+}
+
 /* The name gives way long before the tools do, but the logo and an ellipsis stay. */
 .ds-app-shell-brand {
   flex: 0 9999 auto;

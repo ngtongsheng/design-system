@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Badge } from "../components/badge.tsx";
 import { Button } from "../components/button.tsx";
-import { AppShell } from "../layout/app-shell.tsx";
+import { AppShell, type WindowActions } from "../layout/app-shell.tsx";
 import { Stack } from "../layout/stack.tsx";
 import "./app-window.css";
 
@@ -12,11 +12,19 @@ const windowActions = { minimise() {}, maximise() {}, close() {} };
 
 const badgeByState = { Done: "done", Working: "working", Failed: "failed" } as const;
 
-/** A sample app window on a neutral ground. `actions` sits between the title and the rows. */
-export function AppWindow({ rows, actions }: { rows: Row[]; actions?: ReactNode }) {
+type AppWindowProps = {
+  rows: Row[];
+  /** Sits between the title and the rows. */
+  actions?: ReactNode;
+  /** Left out, the window buttons stand where the reader's system has them. */
+  side?: WindowActions["side"];
+};
+
+/** A sample app window on a neutral ground. */
+export function AppWindow({ rows, actions, side }: AppWindowProps) {
   return (
     <Stack direction="row" gap={24} align="center" className="stage app-ground">
-      <AppShell name="Items" windowActions={windowActions} className="app-window">
+      <AppShell name="Items" windowActions={{ ...windowActions, side }} className="app-window">
         <Stack gap={16}>
           {actions}
           <Stack gap={8}>

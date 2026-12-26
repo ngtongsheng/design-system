@@ -22,7 +22,8 @@ A stylesheet then uses the custom properties instead of raw values. All of them 
 `@ngtongsheng/design-system/tokens.css`.
 
 `AppShell` frames the app: a bar, an optional side and the body. A Tauri app passes `windowActions`, which adds the
-window buttons and the places that drag the window. Leave it out in a browser.
+window buttons and the places that drag the window. Leave it out in a browser. The buttons stand on the left on a Mac
+and on the right elsewhere; `side` in `windowActions` says otherwise.
 
 ```tsx
 import { AppShell, Button, Card, Stack, type WindowActions } from "@ngtongsheng/design-system";

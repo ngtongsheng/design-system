@@ -16,7 +16,7 @@ A shared library that apps install from this repo as source, and a static Vite s
 
 ## Window of an app
 `AppShell` does not import Tauri. The app passes `windowActions`; without them there are no window buttons and no drag places, so the same shell runs in a browser.
-- Buttons: at the right, in the order minimise, maximise, close, on every OS.
+- Buttons: `windowActions.side`, left out: on the left on a Mac (close, minimise, maximise), at the right elsewhere and on an unknown system (minimise, maximise, close). The page has them in the order they are seen. On the left the bar is buttons, 16, logo and name, and the tools still end at its right edge. An app may pass no `windowActions` on a Mac and keep the system's title bar.
 - Drag: the bar has `data-tauri-drag-region="deep"`, which drags from everything in it except controls. The edge and the space between the parts have the empty value, which drags only from the element itself. Side and body have none, so a card never drags the window. A dialog belongs in the body: opened inside the bar, a press on its text would drag.
 
 ## Data and files

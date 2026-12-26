@@ -1,6 +1,6 @@
 import { Grid } from "../../layout/grid.tsx";
 import { Stack } from "../../layout/stack.tsx";
-import { AppWindow } from "../app-window.tsx";
+import { AppWindow, type Row } from "../app-window.tsx";
 import { Page, Rules, Section } from "../page.tsx";
 import "./window.css";
 
@@ -38,15 +38,29 @@ function Shell({ caption, side }: { caption: string; side?: boolean }) {
   );
 }
 
+const sides = [
+  { side: "left", caption: "On a Mac" },
+  { side: "right", caption: "Elsewhere" },
+] as const;
+
+const rows: Row[] = [
+  { name: "Quarterly report", state: "Done" },
+  { name: "Meeting notes", state: "Working" },
+];
+
 export function WindowPage() {
   return (
     <Page title="Window" lead="The app is the whole window.">
-      <AppWindow
-        rows={[
-          { name: "Quarterly report", state: "Done" },
-          { name: "Meeting notes", state: "Working" },
-        ]}
-      />
+      <Section title="Window buttons">
+        <Grid min={360} gap={16}>
+          {sides.map(({ side, caption }) => (
+            <Stack key={side} gap={8}>
+              <AppWindow side={side} rows={rows} />
+              <b>{caption}</b>
+            </Stack>
+          ))}
+        </Grid>
+      </Section>
       <Section title="Shell">
         <Grid min={280} gap={16}>
           <Shell caption="One column" />
@@ -56,6 +70,7 @@ export function WindowPage() {
       <Rules
         items={[
           "No system title bar.",
+          "Window buttons stand on the left on a Mac and on the right elsewhere.",
           "The top bar and edges drag the window. Cards and controls never do.",
           "Every app uses the same shell: bar, optional side, body. Only the body is its own.",
         ]}

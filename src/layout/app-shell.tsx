@@ -2,16 +2,23 @@ import type { ReactElement, ReactNode } from "react";
 import { Button } from "../components/button.tsx";
 import { ScrollArea } from "./scroll-area.tsx";
 import { Stack } from "./stack.tsx";
+import { type WindowSide, windowSide } from "./window-side.ts";
 import "./app-shell.css";
 
-const actions = ["minimise", "maximise", "close"] as const;
+// In the order they are seen, so that Tab goes from left to right.
+const actionsBySide = {
+  left: ["close", "minimise", "maximise"],
+  right: ["minimise", "maximise", "close"],
+} as const;
 const english = { minimise: "Minimise", maximise: "Maximise", close: "Close" };
 
-type WindowAction = (typeof actions)[number];
+type WindowAction = (typeof actionsBySide)[WindowSide][number];
 
 export type WindowActions = Record<WindowAction, () => void> & {
   /** For an app in another language. */
   labels?: Record<WindowAction, string>;
+  /** Left out: left on a Mac, right elsewhere. */
+  side?: WindowSide | undefined;
 };
 
 type AppShellProps = {
@@ -35,6 +42,23 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
   // Tauri reads the attribute. "deep" drags from everything but controls, an empty value from the element alone.
   const dragBar = windowActions && "deep";
   const dragSelf = windowActions && "";
+  const buttonsSide = windowActions && (windowActions.side ?? windowSide(globalThis.navigator?.platform ?? ""));
+
+  const windowButtons = windowActions && buttonsSide && (
+    <Stack direction="row" gap={8} className="ds-app-shell-window">
+      {actionsBySide[buttonsSide].map((action) => (
+        <Button
+          key={action}
+          label={(windowActions.labels ?? english)[action]}
+          icon={action}
+          iconOnly
+          size="small"
+          tone="quiet"
+          onClick={() => windowActions[action]()}
+        />
+      ))}
+    </Stack>
+  );
 
   return (
     <div className={className ? `ds-app-shell ${className}` : "ds-app-shell"}>
@@ -42,11 +66,13 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
         <Stack
           as="header"
           direction="row"
-          gap={8}
+          gap={buttonsSide === "left" ? 16 : 8}
           align="center"
           className="ds-app-shell-bar"
+          data-window-side={buttonsSide}
           data-tauri-drag-region={dragBar}
         >
+          {buttonsSide === "left" && windowButtons}
           {onHome ? (
             <h1 className="ds-app-shell-brand ds-app-shell-heading">
               <button type="button" className="ds-app-shell-home" onClick={onHome}>
@@ -67,21 +93,7 @@ export function AppShell({ name, logo, onHome, tools, side, windowActions, class
               {tools}
             </Stack>
           )}
-          {windowActions && (
-            <Stack direction="row" gap={8} className="ds-app-shell-window">
-              {actions.map((action) => (
-                <Button
-                  key={action}
-                  label={(windowActions.labels ?? english)[action]}
-                  icon={action}
-                  iconOnly
-                  size="small"
-                  tone="quiet"
-                  onClick={() => windowActions[action]()}
-                />
-              ))}
-            </Stack>
-          )}
+          {buttonsSide === "right" && windowButtons}
         </Stack>
         <Stack direction="row" gap={8} className="ds-app-shell-main" data-tauri-drag-region={dragSelf}>
           {side && <ScrollArea className="ds-app-shell-side">{side}</ScrollArea>}
