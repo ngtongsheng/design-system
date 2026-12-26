@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cssColours, scriptColours } from "./colours.mjs";
+import { componentNames, copiedNames } from "./copies.mjs";
 import { cssFonts, scriptFonts } from "./fonts.mjs";
 import { cssLengths, scriptLengths } from "./lengths.mjs";
 import { classesWithout, rawControls, selectorsOf } from "./parts.mjs";
@@ -16,6 +17,9 @@ const TOKENS_FILE = "design/tokens.css";
 /** The stylesheets of design/ that are not parts. */
 const GLOBAL_CSS = new Set(["design/base.css", TOKENS_FILE]);
 const LIBRARY_TOKENS = new URL("../src/tokens/tokens.css", import.meta.url);
+const LIBRARY_INDEX = new URL("../src/index.ts", import.meta.url);
+/** Set by the library in `components/hue.css`, for what lies on a hue. */
+const HUE_TOKENS = ["--hue", "--hue-soft", "--hue-deep"];
 
 /** What a screen may not write itself. The gallery lays parts out with sizes and controls of its own. */
 export function screenFindings({ file, css, script }) {
@@ -28,8 +32,9 @@ export function screenFindings({ file, css, script }) {
   ];
 }
 
-function partFindings({ file, css }) {
-  if (!css || file === TOKENS_FILE) return [];
+function partFindings({ file, css, script }, libraryNames) {
+  if (script) return copiedNames(script, libraryNames);
+  if (file === TOKENS_FILE) return [];
   const colours = cssColours(css).map(({ index, value }) => ({
     index,
     value: `${value} is a colour: make it a token in ${TOKENS_FILE}`,
@@ -61,12 +66,13 @@ export function checkApp(folder) {
   }
   const entries = readTree(folder);
   const library = parse("tokens.css", readFileSync(LIBRARY_TOKENS, "utf8"));
-  const declared = tokensIn([library, ...entries]);
+  const declared = new Set([...tokensIn([library, ...entries]), ...HUE_TOKENS]);
+  const libraryNames = componentNames(parse("index.ts", readFileSync(LIBRARY_INDEX, "utf8")).script);
   const withoutCss = componentsWithoutCss(entries, PARTS).filter(({ file }) => file !== "design/icon.tsx");
   return entries.flatMap((entry) => [
     ...withoutCss.filter(({ file }) => file === entry.file),
     ...locate(entry, [
-      ...(entry.file.startsWith(PARTS) ? partFindings(entry) : screenFindings(entry)),
+      ...(entry.file.startsWith(PARTS) ? partFindings(entry, libraryNames) : screenFindings(entry)),
       ...findingsEverywhere(entry),
       ...undeclaredTokens(textOf(entry), declared),
     ]),

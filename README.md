@@ -112,6 +112,8 @@ It expects the app's own parts in `src/design/`, each with a CSS file and `ui-` 
 - margins other than `0` and `auto`, and a `gap` written by hand
 - colours outside `tokens.css`; in screens also fonts, sizes and plain form controls
 - selectors on the library's `ds-` classes, and tokens that nothing declares
+- a component exported from `src/design/` with the name of a library component: use the library's part, or rename yours
+  when it does another job
 
 There are no ignore comments: a value that is needed becomes a token. It exits 0 with nothing found, 1 with findings
 and 2 for a wrong call.

@@ -155,6 +155,58 @@ describe("space between things", () => {
   });
 });
 
+describe("names of the library in design/", () => {
+  it("are not given to a part of the app, with file and line", () => {
+    expect(
+      found({
+        "design/a.tsx": "\nexport function Card() {}",
+        "design/a.css": "",
+        "design/b.tsx": "export const Heading = () => null;\nexport default function Icon() {}",
+        "design/b.css": "",
+        "design/c.tsx": "function Own() {}\nexport {\n  Own as PathField,\n};",
+        "design/c.css": "",
+      }),
+    ).toEqual([
+      "design/a.tsx:2 Card is a part of the library",
+      "design/b.tsx:1 Heading is a part of the library",
+      "design/b.tsx:2 Icon is a part of the library",
+      "design/c.tsx:3 PathField is a part of the library",
+    ]);
+  });
+
+  it("leave other names, types, hooks, re-exports of the library, and screens alone", () => {
+    expect(
+      found({
+        "design/a.tsx": [
+          "export function CardList() {}",
+          "export type Hue = string;",
+          "export interface Gap {}",
+          "export type { Card };",
+          "export { type Heading };",
+          "export function useTyping() {}",
+          "export const iconNames = [];",
+          "function Dialog() {}",
+          'export { Menu } from "@ngtongsheng/design-system";',
+          "// export function Badge() {}",
+          'const text = "export function Switch() {}";',
+        ].join("\n"),
+        "design/a.css": "",
+        "components/b.tsx": "export function Card() {}",
+      }),
+    ).toEqual([]);
+  });
+});
+
+describe("tokens of a hue", () => {
+  it("may be used, but a misspelt one is found", () => {
+    const css = ".ui-a { color: var(--hue-deep); background: var(--hue-soft); border-color: var(--hue) }";
+    expect(found({ "design/a.css": css })).toEqual([]);
+    expect(found({ "design/a.css": ".ui-a { color: var(--hue-dep) }" })).toEqual([
+      "design/a.css:1 --hue-dep is declared nowhere",
+    ]);
+  });
+});
+
 describe("classes of the library", () => {
   it("are not styled by an app, once per place", () => {
     expect(
