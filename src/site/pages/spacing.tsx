@@ -95,6 +95,7 @@ export function Spacing() {
         items={[
           "Space between things comes from a Stack or a Grid. Never from margin.",
           "The gap is 8, 16 or 24.",
+          "Separate cards are 16 apart.",
           "A Stack is one row or one column. A Grid drops columns when the window narrows, or keeps a set number of equal ones.",
         ]}
       />

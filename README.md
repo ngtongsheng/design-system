@@ -73,11 +73,23 @@ and only the buttons step. `useTyping` puts the same rules on an app's own field
 
 `Heading` takes `level`, its place in the outline, and `size`, its look. `DropZone` is a button that browses; it takes no
 drag events, so the app passes `over` from what the window reports. `Paragraph` is a sentence or two, and `Figure` the
-one number of a card, with its unit or fact.
+one number of a card, with its unit or fact. `tone="soft"` makes a `Paragraph` a quieter note and `keepLines` keeps the
+line breaks of its text.
 
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 
 `ScrollArea` scrolls what does not fit, under a thin bar that lies over the content; its `ref` is the element that scrolls.
+`keepBar` keeps the bar shown while there is more than fits, where a cut-off end does not show that it scrolls.
+
+`AppShell` needs a `logo`. A `round` `Button` is a pill at the normal size, mostly with `iconOnly`.
+
+`EmptyArea` stands where there is nothing yet, with a `title` and, if wanted, a `hint` and an `icon`. Its way on is an
+`action`, or `onClick` makes the whole area one button, which `label` can name. `SettingRow` is a setting: its name at
+the left, with `info` beside it, and its control at the right. `PathField` shows a folder or file as one button that
+calls `onBrowse`; `action` is its word and `tooltip` the full path.
+
+A `ProgressBar` that stands still takes the tone `waiting` or `idle`. A `Card` without a title takes a `label` as its
+name.
 
 A `className` on `Card` places and sizes it, such as its span in a grid. It never changes the look.
 

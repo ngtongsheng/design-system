@@ -153,3 +153,23 @@ the edge of a parent that scrolls itself, such as the bare page, makes that pare
 
 Why: apps drew their rings inward, a cut-off end gave no sign that it scrolls, and a light thumb was faint on a hue.
 Rejected: padding in every app, which shifts the content; `contain: layout`, which would hold an app's fixed parts.
+
+## 2026-12-26 · AppShell requires a logo
+`logo` is no longer optional. The bar of every app starts with its logo and name, after a Mac's window buttons.
+
+Why: apps left it out, and the bar then differed from app to app.
+Rejected: a default logo of the library.
+
+## 2026-12-26 · check-design reports a copied name
+A component that an app exports from `src/design/` may not take the name of a library component. The names are read from
+`src/index.ts`, so a new part is covered without a second list. Types, hooks and re-exports of the library pass.
+
+Why: a copy reads as the shared part and drifts from it.
+Rejected: comparing looks or props; a list written by hand.
+
+## 2026-12-26 · EmptyArea, SettingRow and PathField are shared
+`EmptyArea`, `SettingRow` and `PathField` join the library. `Button` takes `round`, `ProgressBar` the tones `waiting` and
+`idle`, `Paragraph` `tone` and `keepLines`, and `Card` a `label`.
+
+Why: apps need them and may not restyle `ds-` classes.
+Rejected: a copy in each app.
