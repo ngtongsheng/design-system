@@ -4,6 +4,7 @@ import { ButtonPage } from "./components/button.tsx";
 import { CardPage } from "./components/card.tsx";
 import { DialogPage } from "./components/dialog.tsx";
 import { DropZonePage } from "./components/drop-zone.tsx";
+import { EmptyAreaPage } from "./components/empty-area.tsx";
 import { FigurePage } from "./components/figure.tsx";
 import { HeadingPage } from "./components/heading.tsx";
 import { LabelledSliderPage } from "./components/labelled-slider.tsx";
@@ -11,10 +12,12 @@ import { MenuPage } from "./components/menu.tsx";
 import { MessagePage } from "./components/message.tsx";
 import { NoticePage } from "./components/notice.tsx";
 import { ParagraphPage } from "./components/paragraph.tsx";
+import { PathFieldPage } from "./components/path-field.tsx";
 import { PictureCardPage } from "./components/picture-card.tsx";
 import { PopupPage } from "./components/popup.tsx";
 import { ProgressBarPage } from "./components/progress-bar.tsx";
 import { SegmentsPage } from "./components/segments.tsx";
+import { SettingRowPage } from "./components/setting-row.tsx";
 import { SliderPage } from "./components/slider.tsx";
 import { StepperPage } from "./components/stepper.tsx";
 import { SwitchPage } from "./components/switch.tsx";
@@ -67,6 +70,8 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "slider", title: "Slider", section: "Components", Page: SliderPage },
   { id: "labelled-slider", title: "Labelled slider", section: "Components", Page: LabelledSliderPage },
   { id: "stepper", title: "Stepper", section: "Components", Page: StepperPage },
+  { id: "path-field", title: "Path field", section: "Components", Page: PathFieldPage },
+  { id: "setting-row", title: "Setting row", section: "Components", Page: SettingRowPage },
   { id: "drop-zone", title: "Drop zone", section: "Components", Page: DropZonePage },
   { id: "heading", title: "Heading", section: "Components", Page: HeadingPage },
   { id: "paragraph", title: "Paragraph", section: "Components", Page: ParagraphPage },
@@ -78,6 +83,7 @@ export const pages: [SitePage, ...SitePage[]] = [
   { id: "dialog", title: "Dialog", section: "Components", Page: DialogPage },
   { id: "menu", title: "Menu", section: "Components", Page: MenuPage },
   { id: "popup", title: "Popup", section: "Components", Page: PopupPage },
+  { id: "empty-area", title: "Empty area", section: "Components", Page: EmptyAreaPage },
   { id: "notice", title: "Notice", section: "Components", Page: NoticePage },
   { id: "message", title: "Message", section: "Components", Page: MessagePage },
   { id: "ui-writing", title: "UI writing", section: "Content", Page: UiWriting },

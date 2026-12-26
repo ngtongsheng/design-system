@@ -47,6 +47,9 @@ small.matrix-head {
   --button-soft: initial;
   --button-soft-hover: initial;
   --button-soft-pressed: initial;
+  --neutral-fill: initial;
+  --neutral-fill-hover: initial;
+  --neutral-fill-pressed: initial;
 
   width: 100%;
   padding: var(--space-16);

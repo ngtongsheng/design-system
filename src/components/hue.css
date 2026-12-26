@@ -43,6 +43,10 @@
   --button-soft: var(--hue-soft);
   --button-soft-hover: var(--hue-deep);
   --button-soft-pressed: color-mix(in srgb, var(--hue-deep) 88%, var(--ink));
+  /* A control that is neutral on white, such as PathField. */
+  --neutral-fill: var(--surface);
+  --neutral-fill-hover: var(--page);
+  --neutral-fill-pressed: var(--neutral);
 
   background: var(--hue);
   color: var(--on-hue);
@@ -55,4 +59,7 @@
   --button-soft: initial;
   --button-soft-hover: initial;
   --button-soft-pressed: initial;
+  --neutral-fill: initial;
+  --neutral-fill-hover: initial;
+  --neutral-fill-pressed: initial;
 }

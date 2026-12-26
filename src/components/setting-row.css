@@ -1,0 +1,17 @@
+.ds-setting-row {
+  min-height: var(--size-control);
+}
+
+/* Takes the room that is left, so that the control stands at the right edge. */
+.ds-setting-row-name {
+  flex: 1;
+}
+
+.ds-setting-row-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-setting-row-control {
+  flex: none;
+}

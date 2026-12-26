@@ -10,6 +10,7 @@ import {
   Dots,
   Drawing,
   DropZone,
+  EmptyArea,
   Figure,
   type Gap,
   Grid,
@@ -28,10 +29,12 @@ import {
   type NoticeTone,
   Paragraph,
   PartIcon,
+  PathField,
   Popup,
   ProgressBar,
   type SegmentOption,
   Segments,
+  SettingRow,
   Slider,
   Stack,
   Stepper,
@@ -160,10 +163,10 @@ export function App() {
             <Slider label="Depth in cm" value={depth} onChange={setDepth} min={1} max={6} />
           </Block>
           <LabelledSlider label="Spacing" text={`${spacing} cm`} value={spacing} onChange={setSpacing} max={40} />
-          <Stack direction="row" gap={8} align="center">
+          <SettingRow label="Remind me to water" info={<Icon name="info" size={16} />}>
             <Switch label="Remind me to water" on={remind} onFlip={() => setRemind(!remind)} />
-            <span>Remind me to water</span>
-          </Stack>
+          </SettingRow>
+          <PathField text="Documents\\Sowing lists" action="Change" onBrowse={() => say("Browsing")} />
           <Stack direction="row" gap={8} align="center">
             <Button label="Save packet" onClick={() => say(`Saved ${name || "a packet"}`)} />
             <Button ref={setSoilButton} label="Soil" tone="quiet" aria-expanded={mixing} onClick={() => setMixing(!mixing)} />
@@ -204,6 +207,8 @@ export function App() {
           />
           <DropZone title="Drop a sowing list" hint="CSV" onBrowse={() => say("Browsing")} />
         </Card>
+
+        <EmptyArea title="No harvest yet" hint="Press to log one." icon="plus" onClick={() => say("Harvest logged")} />
 
         <Card title="Sowing dates">
           <SowingDates>

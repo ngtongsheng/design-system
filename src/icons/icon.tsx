@@ -28,6 +28,7 @@ const paths = {
   copy: "M9 9h11v11H9zM5 15V4h11",
   clock: "M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2",
   warning: "M12 4l9 16H3zM12 10v4M12 17v.5",
+  folder: "M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z",
 };
 
 export type IconName = keyof typeof paths;

@@ -1,0 +1,38 @@
+.ds-path-field {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: var(--size-control);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--neutral-fill, var(--neutral));
+  font-weight: var(--weight-label);
+  white-space: nowrap;
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+.ds-path-field:hover {
+  background: var(--neutral-fill-hover, var(--track));
+}
+
+.ds-path-field:active {
+  background: var(--neutral-fill-pressed, var(--track-off));
+}
+
+.ds-path-field:disabled {
+  background: var(--page);
+  color: var(--ink-disabled);
+}
+
+.ds-path-field svg {
+  flex: none;
+}
+
+.ds-path-field-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}

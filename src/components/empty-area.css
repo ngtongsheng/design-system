@@ -1,0 +1,56 @@
+/* It grows in a column and takes the height of a block, so it fills either. */
+.ds-empty-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: var(--space-16);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+button.ds-empty-area {
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  transition: background-color var(--motion-press) var(--motion-ease);
+}
+
+button.ds-empty-area:hover {
+  background: var(--hue-soft, var(--page));
+}
+
+button.ds-empty-area:active {
+  background: var(--hue-deep, var(--neutral));
+}
+
+/* It often fills a box that cuts off what leaves it. */
+button.ds-empty-area:focus-visible {
+  outline-offset: calc(-1 * var(--focus-offset));
+}
+
+.ds-empty-area-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-card);
+  background: var(--neutral-fill, var(--neutral));
+}
+
+.ds-empty-area-title {
+  font-size: var(--text-large);
+  font-weight: var(--weight-label);
+}
+
+.ds-empty-area-hint {
+  color: var(--ink-soft);
+}
+
+/* Text on a hue is black. */
+[data-hue] .ds-empty-area-hint {
+  color: inherit;
+}

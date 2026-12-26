@@ -20,6 +20,7 @@ const groups = [
       "info",
       "clock",
       "warning",
+      "folder",
     ],
   },
   {
