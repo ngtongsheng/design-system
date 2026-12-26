@@ -52,6 +52,9 @@ The Tauri window then needs `"decorations": false` and four permissions: `core:w
 `core:window:allow-minimize`, `core:window:allow-toggle-maximize` and `core:window:allow-start-dragging`. Put a
 `Dialog` in the body: in the bar, a press on its text drags the window.
 
+`Dialog` calls `onClose` on Escape and on a press and click outside it; `locked` stops both and `closesOutside={false}`
+the click only.
+
 `Slider` takes the room of its bar; the knob reaches past it. `LabelledSlider` adds the name and the value above, and
 with `onTextPress` the value is a button. With `onStep` an arrow key calls it and the app moves the value.
 

@@ -132,7 +132,7 @@ export function DialogPage() {
         items={[
           "The title is the question. The buttons are the answers.",
           "An answer names the act: Delete, not OK.",
-          "The safe answer is quiet. Esc gives it.",
+          "The safe answer is quiet. Esc and a click outside give it.",
           "Say what will be lost.",
           "White by default. A hue only shows which thing it belongs to.",
           "Narrow window: answers stack at full width, the act on top.",

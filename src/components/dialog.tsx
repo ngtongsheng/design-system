@@ -3,6 +3,7 @@ import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
 import type { Hue } from "./hue.ts";
 import { openOverlays } from "./open-overlays.ts";
+import { outsidePress } from "./outside-press.ts";
 import "./dialog.css";
 import "./hue.css";
 
@@ -48,16 +49,18 @@ export function DialogSurface({ title, titleId, hint, answers, hue, size, childr
 }
 
 type DialogProps = Omit<DialogSurfaceProps, "titleId"> & {
-  /** Escape. The dialog stays until the app closes it. */
+  /** Escape, or a click outside. The dialog stays until the app closes it. */
   onClose: () => void;
-  /** Escape does nothing, for work that closing would not stop. */
+  /** A press and click on the backdrop call `onClose`. Off, for example, once closing would lose a change. */
+  closesOutside?: boolean;
+  /** Escape and a click outside do nothing, for work that closing would not stop. */
   locked?: boolean;
   /** Mounting opens it. Kept mounted, turning this off plays the closing motion. */
   open?: boolean;
 };
 
 /** A modal window. The rest of the app is inert while it is open, and whatever had the focus gets it back. */
-export function Dialog({ onClose, locked = false, open = true, ...surface }: DialogProps) {
+export function Dialog({ onClose, closesOutside = true, locked = false, open = true, ...surface }: DialogProps) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -69,6 +72,15 @@ export function Dialog({ onClose, locked = false, open = true, ...surface }: Dia
     if (!locked && !event.repeat) onClose();
   });
 
+  const backdrop = useEffectEvent(() => ({
+    window: dialog.current,
+    // A menu is not in `openOverlays`, and closes on the same press.
+    isLast: openOverlays.at(-1) === dialog.current && !dialog.current?.querySelector(".ds-menu-list:popover-open"),
+    locked,
+    closesOutside,
+  }));
+  const close = useEffectEvent(() => onClose());
+
   useLayoutEffect(() => {
     const element = dialog.current;
     if (!open || !element) return;
@@ -79,8 +91,16 @@ export function Dialog({ onClose, locked = false, open = true, ...surface }: Dia
     // On the document, because the focus is on the body after a focused button goes away.
     const listener = (event: KeyboardEvent) => onKeyDown(event);
     document.addEventListener("keydown", listener);
+    const outside = outsidePress(
+      () => backdrop(),
+      () => close(),
+    );
+    element.addEventListener("pointerdown", outside.press);
+    element.addEventListener("click", outside.click);
     return () => {
       document.removeEventListener("keydown", listener);
+      element.removeEventListener("pointerdown", outside.press);
+      element.removeEventListener("click", outside.click);
       openOverlays.splice(openOverlays.indexOf(element), 1);
       // Closing while still in the page is what hands the focus back.
       element.close();
