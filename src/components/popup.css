@@ -1,9 +1,10 @@
+/* A column, so it scrolls in a low window. */
 .ds-popup {
+  display: flex;
+  flex-direction: column;
   width: 256px;
   max-width: 100%;
   min-height: 0;
-  overflow: auto;
-  padding: var(--space-16);
   border-radius: var(--radius-group);
   background: var(--surface);
   box-shadow: var(--shadow-float);
@@ -14,9 +15,15 @@
   width: 320px;
 }
 
-/* It scrolls in a low window; none of its parts is squeezed to fit. */
-.ds-popup > * {
-  flex-shrink: 0;
+/* The bar stays clear of the round corners. */
+.ds-popup-scroll {
+  --scroll-ends: var(--radius-group);
+}
+
+.ds-popup-scroll > .ds-scroll-area-view {
+  padding: var(--space-16);
+  /* A control that gets the focus stops short of the edge, so its ring stays whole. */
+  scroll-padding: var(--space-16);
 }
 
 .ds-popup-title {

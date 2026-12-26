@@ -2,7 +2,7 @@
   flex: none;
   width: 100%;
   padding: var(--space-24) var(--space-16);
-  border: var(--border-control) dashed var(--hue-deep, var(--track-off));
+  border: var(--border-control) dashed var(--track-off);
   border-radius: var(--radius-group);
   background: transparent;
   transition:
@@ -12,6 +12,11 @@
 
 .ds-drop-zone[data-roomy] {
   padding-block: 40px;
+}
+
+/* A hue's deep shade is too near it to see. Before hover and over, which win. */
+[data-hue] .ds-drop-zone {
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
 }
 
 .ds-drop-zone:hover {

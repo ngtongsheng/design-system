@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { ScrollArea } from "../layout/scroll-area.tsx";
 import { Stack } from "../layout/stack.tsx";
 import { menuPlace } from "./menu-place.ts";
 import { openOverlays } from "./open-overlays.ts";
@@ -17,12 +18,16 @@ type PopupSurfaceProps = {
 /** The surface of a popup, without the behaviour. */
 export function PopupSurface({ title, titleId, size, children }: PopupSurfaceProps) {
   return (
-    <Stack gap={16} className="ds-popup" data-wide={size === "wide" || undefined}>
-      <b id={titleId} className="ds-popup-title">
-        {title}
-      </b>
-      {children}
-    </Stack>
+    <div className="ds-popup" data-wide={size === "wide" || undefined}>
+      <ScrollArea className="ds-popup-scroll">
+        <Stack gap={16} className="ds-popup-content">
+          <b id={titleId} className="ds-popup-title">
+            {title}
+          </b>
+          {children}
+        </Stack>
+      </ScrollArea>
+    </div>
   );
 }
 

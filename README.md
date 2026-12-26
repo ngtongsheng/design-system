@@ -67,7 +67,8 @@ text with its error, leaving drops a bad text, Escape restores and the arrow key
 and only the buttons step. `useTyping` puts the same rules on an app's own field.
 
 `Heading` takes `level`, its place in the outline, and `size`, its look. `DropZone` is a button that browses; it takes no
-drag events, so the app passes `over` from what the window reports.
+drag events, so the app passes `over` from what the window reports. `Paragraph` is a sentence or two, and `Figure` the
+one number of a card, with its unit or fact.
 
 `Notice` says one line. `Message` is for what one line does not say: a title, several lines and small white buttons.
 

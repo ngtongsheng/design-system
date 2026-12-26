@@ -95,3 +95,32 @@ minimise, maximise. This replaces the rule of `docs/architecture.md` that had th
 
 Why: the owner wants the app's own buttons where a Mac has them.
 Rejected: the app deciding every time.
+
+## 2026-12-26 · A slider is as high as its bar
+`Slider` takes 8 (small 4) of room. The knob reaches 6 (small 5) past the bar and takes none. `AppShell` and `Dialog` keep
+8 above and below what they scroll, so the knob is not cut.
+
+Why: a gap of 8 above a slider looked like 14.
+Rejected: a smaller gap in the apps.
+
+## 2026-12-26 · A switch on a hue takes the shade of its card
+On a `data-hue` ground, off is the deep shade, and disabled the soft shade with a deep knob. On stays black. On white, also
+a white panel inside a hue, off stays grey. An unknown state is `disabled`.
+
+Why: a grey off switch looks bad on a hue.
+Rejected: a `tone` prop.
+
+## 2026-12-26 · Lists and popups take the scale of their button
+`Menu` and `Popup` stand in the top layer, which ignores a scaled parent. Each measures the scale of its button's parent and
+draws itself at that scale.
+
+Why: an app may draw its whole window as one scaled picture.
+Rejected: a portal target per app.
+
+## 2026-12-26 · ScrollArea draws the bar, the browser scrolls
+`ScrollArea` hides the native bar and lays a thin one over the content, shown when needed. Scrolling stays native, so wheel,
+trackpad and keys work as before. `AppShell`, `Dialog`, `Message`, `Menu` and `Popup` use it inside. A dialog in a window
+too low for its title and answers alone still shows the browser's bar.
+
+Why: a bar that takes room shifts the content.
+Rejected: a scroll library, Tauri's `fluentOverlay` (Windows only), CSS alone.

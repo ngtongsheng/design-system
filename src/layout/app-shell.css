@@ -114,4 +114,18 @@
   .ds-app-shell-tools {
     flex-wrap: wrap;
   }
+
+  /* A labelled button does not fit beside the name, so the tools take a row of their own. */
+  .ds-app-shell-bar:has(.ds-app-shell-tools .ds-button:not(.ds-button-icon)) {
+    flex-wrap: wrap;
+  }
+
+  .ds-app-shell-bar:has(.ds-app-shell-tools .ds-button:not(.ds-button-icon)) > .ds-app-shell-brand {
+    flex: 1 1 0;
+  }
+
+  .ds-app-shell-bar:has(.ds-app-shell-tools .ds-button:not(.ds-button-icon)) > .ds-app-shell-tools {
+    order: 1;
+    flex-basis: 100%;
+  }
 }

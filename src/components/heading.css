@@ -28,6 +28,8 @@
 }
 
 .ds-heading[data-one-line] {
+  /* Also where a column does not stretch it, which would leave it as wide as its text. */
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
