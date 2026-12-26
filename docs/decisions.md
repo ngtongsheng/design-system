@@ -124,3 +124,22 @@ too low for its title and answers alone still shows the browser's bar.
 
 Why: a bar that takes room shifts the content.
 Rejected: a scroll library, Tauri's `fluentOverlay` (Windows only), CSS alone.
+
+## 2026-12-26 · A click outside closes a dialog
+`Dialog` calls `onClose` on a press and click that both land on the backdrop. `closesOutside={false}` stops the click,
+for example once closing would lose a change; `locked` stops it and Escape.
+
+Why: the safe answer should not need the keyboard or a button.
+Rejected: closing on the click alone, which a drag from inside also ends in.
+
+## 2026-12-26 · A popup can stand by another element
+`Popup` takes `placeBy`, such as the bar around its anchor. Above and below come from it, across still from the anchor.
+
+Why: a popup by a button in a bar covered the bar.
+
+## 2026-12-26 · PictureCard: no border when selected
+A square picture over its caption. Selected puts a neutral ground behind the caption and draws no border. The library
+owns the card.
+
+Why: apps may not style `ds-` classes.
+Rejected: restyling in the app.
